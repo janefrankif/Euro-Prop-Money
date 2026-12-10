@@ -104,7 +104,7 @@ export default function RootLayout({
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
       name: 'CINE EURO - Studio Grade Prop Money',
-      telephone: '+49 30 8492 1000',
+      telephone: '+61 480 802 872',
       email: 'dispatch@europropmoney.de',
       address: {
         '@type': 'PostalAddress',

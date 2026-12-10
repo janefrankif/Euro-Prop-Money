@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ShieldCheck, ArrowUp, Scale, FileText, Lock, RefreshCw, Truck, MapPin } from 'lucide-react';
+import { ShieldCheck, ArrowUp, Scale, FileText, Lock, RefreshCw, Truck, MapPin, Phone, MessageCircle } from 'lucide-react';
 import { SiteLogo } from './SiteLogo';
 import { Link } from '../router';
 
@@ -40,6 +40,24 @@ export const Footer: React.FC<FooterProps> = ({
                 <span className="font-bold text-slate-900 block">Studio Headquarters &amp; Central Vault:</span>
                 <span className="text-slate-600 font-mono text-[11px]">Stralauer Allee 7, 10245 Berlin-Bezirk Friedrichshain-Kreuzberg, Germany</span>
               </div>
+            </div>
+            <div className="pt-1 flex flex-wrap items-center gap-4 text-xs">
+              <a
+                href="tel:+61480802872"
+                className="inline-flex items-center gap-1.5 font-mono font-bold text-slate-800 hover:text-amber-700 transition-colors py-1"
+              >
+                <Phone className="w-3.5 h-3.5 text-amber-600" />
+                <span>Direct Call: +61 480 802 872</span>
+              </a>
+              <a
+                href="https://wa.me/61480802872"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono font-bold text-emerald-700 hover:text-emerald-800 transition-colors py-1"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
+                <span>WhatsApp: +61 480 802 872</span>
+              </a>
             </div>
             <div className="pt-1 flex items-center gap-3 text-[11px] font-mono text-slate-500">
               <span className="flex items-center gap-1 text-emerald-700 font-semibold">

@@ -229,7 +229,7 @@ export async function POST(req: NextRequest) {
 
             <!-- Footer -->
             <div style="background-color: #f1f5f9; padding: 16px; text-align: center; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0;">
-              Euro Prop Money EU · Studio Headquarters: Stralauer Allee 7, 10245 Berlin · Hotline: +49 30 8492 1000
+              Euro Prop Money EU · Studio Headquarters: Stralauer Allee 7, 10245 Berlin · Direct Call / WhatsApp: +61 480 802 872
             </div>
           </div>
         </body>
@@ -317,7 +317,7 @@ export async function POST(req: NextRequest) {
             <!-- Footer -->
             <div style="background-color: #0f172a; padding: 20px; text-align: center; font-size: 11px; color: #94a3b8;">
               <p style="margin: 0 0 6px 0; font-weight: bold; color: #ffffff;">24/7 Soundstage Dispatch Hotline</p>
-              <p style="margin: 0 0 10px 0;">Germany: +49 30 8492 1000 · UK: +44 20 7946 0192 · Email: dispatch@europropmoney.de</p>
+              <p style="margin: 0 0 10px 0;">Direct Call &amp; WhatsApp: +61 480 802 872 · Email: dispatch@europropmoney.de</p>
               <p style="margin: 0; font-size: 10px; color: #64748b;">Euro Prop Money EU · Stralauer Allee 7, 10245 Berlin-Bezirk Friedrichshain-Kreuzberg</p>
             </div>
           </div>

@@ -156,7 +156,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                   Stralauer Allee 7, 10245 Berlin-Bezirk Friedrichshain-Kreuzberg, Germany
                 </p>
                 <p className="text-slate-500 text-[11px]">
-                  VAT ID: EU8392019482 · Hotline: +49 30 8492 1000 · PO Desk: dispatch@europropmoney.de
+                  VAT ID: EU8392019482 · Direct Call / WhatsApp: +61 480 802 872 · PO Desk: dispatch@europropmoney.de
                 </p>
               </div>
             </div>

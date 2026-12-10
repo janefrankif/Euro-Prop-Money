@@ -235,7 +235,7 @@ export async function POST(req: NextRequest) {
                   Average Response Window: Under 15 Minutes for Active Call Sheets
                 </p>
                 <p style="margin: 4px 0 0 0; font-size: 11px; color: #64748b;">
-                  Need immediate clearance or emergency soundstage delivery? Call our 24/7 hotline directly: +49 30 8492 1000.
+                  Need immediate clearance or emergency soundstage delivery? Call or WhatsApp our 24/7 line directly: +61 480 802 872.
                 </p>
               </div>
 

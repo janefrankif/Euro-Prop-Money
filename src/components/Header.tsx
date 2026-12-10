@@ -381,11 +381,19 @@ export const Header: React.FC<HeaderProps> = ({
               <span>Order Now</span>
             </Link>
             <a
-              href="tel:+493084921000"
-              className="w-full py-2 bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 text-center"
+              href="tel:+61480802872"
+              className="w-full py-2.5 min-h-[44px] bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 text-center"
             >
               <Phone className="w-3.5 h-3.5 text-amber-600" />
-              <span>Call Sheet Hotline: +49 30 8492 1000</span>
+              <span>Direct Call: +61 480 802 872</span>
+            </a>
+            <a
+              href="https://wa.me/61480802872"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2.5 min-h-[44px] bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 text-center"
+            >
+              <span>WhatsApp Live Chat: +61 480 802 872</span>
             </a>
           </div>
         </div>

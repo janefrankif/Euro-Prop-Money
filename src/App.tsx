@@ -30,6 +30,10 @@ const BlogModal = dynamic(() => import('./components/BlogModal').then((m) => m.B
 const LegalModal = dynamic(() => import('./components/LegalModal').then((m) => m.LegalModal), {
   ssr: false,
 });
+const WhatsAppLiveChat = dynamic(
+  () => import('./components/WhatsAppLiveChat').then((m) => m.WhatsAppLiveChat),
+  { ssr: false }
+);
 
 // Distinct WooCommerce Views
 import { HomePage } from './views/HomePage';
@@ -241,6 +245,9 @@ function AppContent() {
           }
         }}
       />
+
+      {/* Floating WhatsApp Live Chat & Direct Call Widget */}
+      <WhatsAppLiveChat hasProductStickyBar={route.view === 'product'} />
     </div>
   );
 }

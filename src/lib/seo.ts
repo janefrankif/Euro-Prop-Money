@@ -103,7 +103,7 @@ export function generateOrganizationSchema(props: OrganizationSchemaProps) {
     name: props.name,
     url: props.url,
     logo: props.logoUrl || `${props.url}/favicon.svg`,
-    telephone: props.telephone || '+49 30 8492 1000',
+    telephone: props.telephone || '+61 480 802 872',
     email: props.email || 'dispatch@europropmoney.de',
     priceRange: '€€',
     address: {

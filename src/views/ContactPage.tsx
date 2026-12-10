@@ -112,23 +112,18 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                   <Clock className="w-3.5 h-3.5" /> 24H Live
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-1">Set Emergency Phone</h3>
-              <p className="text-xs text-slate-600 mb-4">Direct connection to our on-call prop coordinator.</p>
+              <h3 className="text-lg font-bold text-slate-900 mb-1">Direct Call &amp; Set Phone</h3>
+              <p className="text-xs text-slate-600 mb-4">Direct voice call connection to our on-call prop coordinator.</p>
               <a
-                href="tel:+493084921000"
-                className="text-base font-mono font-bold text-amber-600 hover:text-amber-700 transition-colors block"
+                href="tel:+61480802872"
+                className="text-base font-mono font-bold text-amber-600 hover:text-amber-700 transition-colors inline-flex items-center gap-1.5 min-h-[44px]"
               >
-                +49 30 8492 1000
-              </a>
-              <a
-                href="tel:+442079460192"
-                className="text-xs font-mono text-slate-500 hover:text-slate-800 transition-colors block mt-1"
-              >
-                UK: +44 20 7946 0192
+                <Phone className="w-4 h-4 shrink-0" />
+                <span>+61 480 802 872</span>
               </a>
             </div>
             <div className="pt-4 mt-6 border-t border-slate-200 text-[11px] text-slate-500">
-              Immediate call answering for active sets
+              Immediate direct call answering for active sets &amp; orders
             </div>
           </div>
 
@@ -149,7 +144,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
               </a>
             </div>
             <div className="pt-4 mt-6 border-t border-slate-200 text-[11px] text-slate-500">
-              Invoicing & VAT compliance team
+              Invoicing &amp; VAT compliance team
             </div>
           </div>
 
@@ -166,17 +161,22 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                   Toggle Status
                 </button>
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-1">Instant Messaging</h3>
-              <p className="text-xs text-slate-600 mb-4">Send photos of scene setups or location references.</p>
-              <div className="flex items-center gap-2 font-mono font-bold text-slate-900 text-base">
-                <MessageCircle className="w-5 h-5 text-emerald-600" />
-                <span>+44 7700 900842</span>
-              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-1">WhatsApp Live Chat</h3>
+              <p className="text-xs text-slate-600 mb-4">Message us directly on WhatsApp or call this number anytime.</p>
+              <a
+                href="https://wa.me/61480802872"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-mono font-bold text-emerald-700 hover:text-emerald-800 text-base transition-colors min-h-[44px]"
+              >
+                <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0" />
+                <span>+61 480 802 872</span>
+              </a>
             </div>
             <div className="pt-4 mt-6 border-t border-slate-200 flex items-center gap-2 text-[11px] font-mono">
               <span className={`w-2.5 h-2.5 rounded-full ${isWhatsAppOnline ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
               <span className={isWhatsAppOnline ? 'text-emerald-700 font-semibold' : 'text-slate-500'}>
-                {isWhatsAppOnline ? 'Live On-Set Dispatch' : 'Offline · Leave Voice Note'}
+                {isWhatsAppOnline ? 'Live On-Set Dispatch · Tap to Chat' : 'Offline · Leave Voice Note'}
               </span>
             </div>
           </div>
