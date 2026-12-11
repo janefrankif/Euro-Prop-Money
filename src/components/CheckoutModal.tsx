@@ -82,7 +82,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     e.preventDefault();
     setFormError(null);
     if (subtotal < 150.00) {
-      setFormError(`Minimum order requirement is £150.00. Please add £${(150.00 - subtotal).toFixed(2)} more in items before placing your order.`);
+      setFormError(`Minimum order requirement is €150.00. Please add €${(150.00 - subtotal).toFixed(2)} more in items before placing your order.`);
       return;
     }
     if (!termsAccepted) {
@@ -166,7 +166,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50 shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold font-mono text-sm">
-              £
+              €
             </div>
             <div>
               {orderConfirmed && (
@@ -198,10 +198,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <div className="font-bold text-amber-950">
-                  {formError ? 'Please Check Order Requirements' : 'Minimum Order Requirement: £150.00'}
+                  {formError ? 'Please Check Order Requirements' : 'Minimum Order Requirement: €150.00'}
                 </div>
                 <p className="text-[11px] text-amber-800">
-                  {formError || `Your current subtotal is £${subtotal.toFixed(2)}. Please add £${(150.00 - subtotal).toFixed(2)} more in items to meet the £150 minimum order before placing your order.`}
+                  {formError || `Your current subtotal is €${subtotal.toFixed(2)}. Please add €${(150.00 - subtotal).toFixed(2)} more in items to meet the €150 minimum order before placing your order.`}
                 </p>
               </div>
             </div>
@@ -240,7 +240,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">Total:</span>
-                  <span className="text-amber-700 font-bold text-sm">£{grandTotal.toFixed(2)}</span>
+                  <span className="text-amber-700 font-bold text-sm">€{grandTotal.toFixed(2)}</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">Payment Method:</span>
@@ -560,7 +560,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                               </span>
                             </div>
                             <span className="font-mono text-slate-900 tabular-nums shrink-0 font-semibold">
-                              £{(unitPrice * item.quantity).toFixed(2)}
+                              €{(unitPrice * item.quantity).toFixed(2)}
                             </span>
                           </div>
                         );
@@ -570,14 +570,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     {/* Subtotal */}
                     <div className="pt-2 border-t border-slate-200 flex justify-between font-mono">
                       <span className="text-slate-600">Subtotal:</span>
-                      <span className="font-bold text-slate-900">£{subtotal.toFixed(2)}</span>
+                      <span className="font-bold text-slate-900">€{subtotal.toFixed(2)}</span>
                     </div>
 
                     {/* Crypto 15% Discount (USDT TRC20 only) */}
                     {cryptoDiscount > 0 && (
                       <div className="flex justify-between font-mono text-emerald-700">
                         <span>Crypto Discount (USDT TRC20 · 15%):</span>
-                        <span className="font-bold">-£{cryptoDiscount.toFixed(2)}</span>
+                        <span className="font-bold">-€{cryptoDiscount.toFixed(2)}</span>
                       </div>
                     )}
 
@@ -595,7 +595,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           />
                           <span className="text-[11px] text-slate-800">Standard European Courier</span>
                         </div>
-                        <span className="font-bold text-slate-900">£20.00</span>
+                        <span className="font-bold text-slate-900">€20.00</span>
                       </label>
 
                       <label className="min-h-[48px] flex items-center justify-between px-3 py-2 rounded-lg bg-white border border-slate-200 cursor-pointer">
@@ -609,14 +609,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           />
                           <span className="text-[11px] text-slate-800">24H Express Stage Dispatch</span>
                         </div>
-                        <span className="font-bold text-slate-900">£50.00</span>
+                        <span className="font-bold text-slate-900">€50.00</span>
                       </label>
                     </div>
 
                     {/* Total */}
                     <div className="pt-3 border-t-2 border-slate-300 flex justify-between items-baseline font-mono">
                       <span className="text-sm font-extrabold text-slate-900">Total:</span>
-                      <span className="text-xl font-extrabold text-amber-700">£{grandTotal.toFixed(2)}</span>
+                      <span className="text-xl font-extrabold text-amber-700">€{grandTotal.toFixed(2)}</span>
                     </div>
                   </div>
 
@@ -730,7 +730,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     ) : (
                       <>
                         <Lock className="w-4 h-4" />
-                        <span>Place Order (£{grandTotal.toFixed(2)})</span>
+                        <span>Place Order (€{grandTotal.toFixed(2)})</span>
                       </>
                     )}
                   </button>

@@ -165,7 +165,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="shrink-0">
             <span className="text-[10px] text-slate-500 uppercase font-mono block leading-tight">Studio Net</span>
             <span className="text-base xl:text-lg font-mono font-bold text-slate-900 tabular-nums">
-              £{product.price.toFixed(2)}
+              €{product.price.toFixed(2)}
             </span>
           </div>
 

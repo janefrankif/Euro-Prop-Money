@@ -6,8 +6,17 @@ import { KEYWORD_MAP } from '../../data/keywordMapping';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 export async function GET() {
-  const baseUrl = 'https://europropmoney.de';
+  const baseUrl = 'https://www.europropmoney.de';
   const lastMod = new Date().toISOString();
 
   const staticPages = [
@@ -52,7 +61,7 @@ export async function GET() {
 ${allUrls
   .map(
     (item) => `  <url>
-    <loc>${item.url}</loc>
+    <loc>${escapeXml(item.url)}</loc>
     <lastmod>${lastMod}</lastmod>
     <changefreq>${item.changefreq}</changefreq>
     <priority>${item.priority}</priority>

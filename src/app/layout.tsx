@@ -10,7 +10,7 @@ const comicNeue = Comic_Neue({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://europropmoney.de'),
+  metadataBase: new URL('https://www.europropmoney.de'),
   title: 'Prop Money UK & Prop Money Euro | Cinema Prop Banknotes',
   description:
     'Order studio-grade prop money UK (£5–£50) and prop money euro (€5–€500). ECB 2013/10 & Bank of England compliant 8K film currency stacks with 24H dispatch.',
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     title: 'Prop Money UK & Prop Money Euro | Cinema Prop Banknotes',
     description:
       'Studio-grade prop money UK (£5–£50) and prop money euro (€5–€500) bundles calibrated for 8K film studios, TV sets, and music video productions.',
-    url: 'https://europropmoney.de/',
+    url: 'https://www.europropmoney.de/',
     siteName: 'CINE EURO · Euro Prop Money EU',
     locale: 'en_GB',
     type: 'website',
@@ -101,24 +101,24 @@ export default function RootLayout({
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      '@id': 'https://europropmoney.de/#website',
+      '@id': 'https://www.europropmoney.de/#website',
       name: 'CINE EURO · Euro Prop Money EU',
-      url: 'https://europropmoney.de',
+      url: 'https://www.europropmoney.de',
       potentialAction: {
         '@type': 'SearchAction',
-        target: 'https://europropmoney.de/shop?q={search_term_string}',
+        target: 'https://www.europropmoney.de/shop?q={search_term_string}',
         'query-input': 'required name=search_term_string',
       },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
-      '@id': 'https://europropmoney.de/#business',
+      '@id': 'https://www.europropmoney.de/#business',
       name: 'CINE EURO - Studio Grade Prop Money',
-      url: 'https://europropmoney.de',
-      image: 'https://europropmoney.de/hero_cover_hd.jpg',
-      logo: 'https://europropmoney.de/favicon.svg',
-      priceRange: '£69–£2999',
+      url: 'https://www.europropmoney.de',
+      image: 'https://www.europropmoney.de/hero_cover_hd.jpg',
+      logo: 'https://www.europropmoney.de/favicon.svg',
+      priceRange: '€69–€2999',
       telephone: '+61 480 802 872',
       email: 'dispatch@europropmoney.de',
       address: {

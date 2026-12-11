@@ -18,7 +18,7 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = ({ onSelectCate
       description:
         'Individual 100-note banded Euro prop stacks wrapped in authentic kraft currency straps with legal prop notation. Engineered for 8K camera clarity and studio close-ups.',
       icon: Layers,
-      highlight: 'From £150',
+      highlight: 'From €150',
       badge: 'ECB Safe Harbor',
       actionCategory: 'single',
       image: 'https://lh3.googleusercontent.com/d/1JADWgDXDuLhf3BcX0rx3TTo7YEq4OOqT=s0',
@@ -30,7 +30,7 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = ({ onSelectCate
       description:
         'Authentic 100-note British Pound Sterling film prop stacks calibrated for London soundstages, crime dramas, and high-stakes casino scenes.',
       icon: Banknote,
-      highlight: 'From £150',
+      highlight: 'From €150',
       badge: 'UK Film Standard',
       actionCategory: 'prop-money-uk',
       image: '/images/prop-money-uk-stacks.jpg',
@@ -42,7 +42,7 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = ({ onSelectCate
       description:
         'Self-adhesive £10 and £20 holographic foil security stickers for hero top bills, delivering crisp optical diffraction on 8K macro camera passes.',
       icon: Sparkles,
-      highlight: 'From £69',
+      highlight: 'From €69',
       badge: '8K Macro Foil',
       actionCategory: 'holographic-stickers',
       image: 'https://lh3.googleusercontent.com/d/1oBUbTrlfJfEvGHV4jAlzalH5jPbOBaOH',

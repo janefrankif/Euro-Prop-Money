@@ -97,7 +97,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode; initialPath?:
 
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl && seo.canonicalPath && !seo.noIndex) {
-      const canonicalHref = `https://europropmoney.de${
+      const canonicalHref = `https://www.europropmoney.de${
         seo.canonicalPath.startsWith('/') ? seo.canonicalPath : `/${seo.canonicalPath}`
       }`;
       canonicalEl.setAttribute('href', canonicalHref);

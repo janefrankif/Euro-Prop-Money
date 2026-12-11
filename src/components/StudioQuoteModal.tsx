@@ -44,11 +44,11 @@ ${items.map((i) => {
   const pkg = getCartItemPackage(i);
   const price = getCartItemUnitPrice(i);
   const pkgText = pkg ? ` [${pkg.name} - ${pkg.bundleValue}]` : '';
-  return `- ${i.quantity}x ${i.product.name}${pkgText} (${i.selectedPrintType}, ${i.selectedFinish}) @ £${price.toFixed(2)} = £${(i.quantity * price).toFixed(2)}`;
+  return `- ${i.quantity}x ${i.product.name}${pkgText} (${i.selectedPrintType}, ${i.selectedFinish}) @ €${price.toFixed(2)} = €${(i.quantity * price).toFixed(2)}`;
 }).join('\n')}
 
-Subtotal: £${subtotal.toFixed(2)}
-${discount.percent > 0 ? `Discount (${discount.percent}%): -£${discount.amount.toFixed(2)}\n` : ''}Total Amount: £${total.toFixed(2)}
+Subtotal: €${subtotal.toFixed(2)}
+${discount.percent > 0 ? `Discount (${discount.percent}%): -€${discount.amount.toFixed(2)}\n` : ''}Total Amount: €${total.toFixed(2)}
 Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
     `.trim();
 
@@ -69,7 +69,7 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
           production: `${formData.productionTitle} (${formData.productionCompany})`,
           shootDate: formData.callSheetDate,
           role: 'Studio Buyer / Prop Master',
-          message: `Official Studio PO Requisition: ${formData.poNumber}\nProduction: ${formData.productionTitle}\nCompany: ${formData.productionCompany}\nCall Sheet Date: ${formData.callSheetDate}\nTotal: £${total.toFixed(2)}`,
+          message: `Official Studio PO Requisition: ${formData.poNumber}\nProduction: ${formData.productionTitle}\nCompany: ${formData.productionCompany}\nCall Sheet Date: ${formData.callSheetDate}\nTotal: €${total.toFixed(2)}`,
           formType: 'studio_quote',
           quoteDetails: {
             poNumber: formData.poNumber,
@@ -207,9 +207,9 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
                             {item.selectedPrintType} · {item.selectedFinish}
                           </td>
                           <td className="py-2.5 text-center tabular-nums">{item.quantity}</td>
-                          <td className="py-2.5 text-right tabular-nums">£{unitPrice.toFixed(2)}</td>
+                          <td className="py-2.5 text-right tabular-nums">€{unitPrice.toFixed(2)}</td>
                           <td className="py-2.5 text-right font-bold text-slate-900 tabular-nums">
-                            £{(item.quantity * unitPrice).toFixed(2)}
+                            €{(item.quantity * unitPrice).toFixed(2)}
                           </td>
                         </tr>
                       );
@@ -230,21 +230,21 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
               <div className="w-64 space-y-1.5 text-right">
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal:</span>
-                  <span className="text-slate-900 tabular-nums font-semibold">£{subtotal.toFixed(2)}</span>
+                  <span className="text-slate-900 tabular-nums font-semibold">€{subtotal.toFixed(2)}</span>
                 </div>
                 {discount.percent > 0 && (
                   <div className="flex justify-between text-emerald-700">
                     <span>Studio Volume ({discount.percent}%):</span>
-                    <span className="tabular-nums">-£{discount.amount.toFixed(2)}</span>
+                    <span className="tabular-nums">-€{discount.amount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-slate-600">
                   <span>Priority Studio Courier:</span>
-                  <span className="text-emerald-700 font-semibold">£0.00 (Included)</span>
+                  <span className="text-emerald-700 font-semibold">€0.00 (Included)</span>
                 </div>
                 <div className="flex justify-between text-sm font-bold text-slate-900 pt-2 border-t border-slate-200">
                   <span>Requisition Total:</span>
-                  <span className="text-amber-700 tabular-nums">£{total.toFixed(2)}</span>
+                  <span className="text-amber-700 tabular-nums">€{total.toFixed(2)}</span>
                 </div>
               </div>
             </div>

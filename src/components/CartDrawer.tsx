@@ -78,7 +78,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-bold font-mono">
-                £
+                €
               </div>
               <div>
                 <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider font-mono">
@@ -193,7 +193,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             <span>·</span>
                             <span className="capitalize">{item.selectedFinish === 'crisp-vault' ? 'Crisp' : 'Weathered'}</span>
                             <span>·</span>
-                            <span className="text-slate-800 font-semibold">£{unitPrice.toFixed(2)} each</span>
+                            <span className="text-slate-800 font-semibold">€{unitPrice.toFixed(2)} each</span>
                           </div>
 
                           {/* Selected Package Badge */}
@@ -246,7 +246,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                           <div className="text-right">
                             <span className="font-mono text-xs font-bold text-slate-900 tabular-nums block">
-                              £{(unitPrice * item.quantity).toFixed(2)}
+                              €{(unitPrice * item.quantity).toFixed(2)}
                             </span>
                             <span className="text-[10px] font-mono text-emerald-700 font-semibold">
                               {pkg ? pkg.bundleValue : `${item.product.billsPerUnit * item.quantity} ${item.product.unitLabel || 'Stickers'}`}
@@ -279,10 +279,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-900 font-mono space-y-1">
                   <div className="font-bold flex items-center gap-1.5 text-amber-950">
                     <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>Minimum Order Requirement: £150.00</span>
+                    <span>Minimum Order Requirement: €150.00</span>
                   </div>
                   <p className="text-[11px] text-amber-800">
-                    Add £{(150.00 - subtotal).toFixed(2)} more to your cart to proceed to checkout.
+                    Add €{(150.00 - subtotal).toFixed(2)} more to your cart to proceed to checkout.
                   </p>
                 </div>
               )}
@@ -292,7 +292,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal:</span>
                   <span className="font-mono text-slate-900 tabular-nums font-semibold">
-                    £{subtotal.toFixed(2)}
+                    €{subtotal.toFixed(2)}
                   </span>
                 </div>
 
@@ -304,7 +304,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       <span>Shipping:</span>
                     </span>
                     <span className="font-mono text-slate-900 font-bold">
-                      {shippingOption === 'standard' ? '£20.00 (Standard)' : '£50.00 (Express)'}
+                      {shippingOption === 'standard' ? '€20.00 (Standard)' : '€50.00 (Express)'}
                     </span>
                   </div>
 
@@ -318,7 +318,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                       }`}
                     >
-                      <div className="truncate">Standard (£20)</div>
+                      <div className="truncate">Standard (€20)</div>
                       <div className="text-[10px] text-slate-600 font-semibold">2-4 Days</div>
                     </button>
 
@@ -331,7 +331,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                       }`}
                     >
-                      <div className="truncate">Express Stage (£50)</div>
+                      <div className="truncate">Express Stage (€50)</div>
                       <div className="text-[10px] text-amber-800 font-semibold">24H Soundstage</div>
                     </button>
                   </div>
@@ -344,7 +344,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <span className="text-[10px] text-slate-500 font-mono">(Includes VAT where applicable)</span>
                   </div>
                   <span className="text-2xl font-mono font-bold text-amber-700 tabular-nums">
-                    £{grandTotal.toFixed(2)}
+                    €{grandTotal.toFixed(2)}
                   </span>
                 </div>
               </div>
@@ -364,7 +364,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       : 'bg-amber-400 text-slate-950 hover:bg-amber-300 active:scale-[0.99]'
                   }`}
                 >
-                  <span>Proceed to Checkout {subtotal < 150.00 ? '(Min £150)' : ''}</span>
+                  <span>Proceed to Checkout {subtotal < 150.00 ? '(Min €150)' : ''}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 

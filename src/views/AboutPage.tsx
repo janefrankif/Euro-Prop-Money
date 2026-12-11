@@ -26,13 +26,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://europropmoney.de/',
+        item: 'https://www.europropmoney.de/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'About Us',
-        item: 'https://europropmoney.de/about',
+        item: 'https://www.europropmoney.de/about',
       },
     ],
   };

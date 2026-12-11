@@ -30,11 +30,8 @@ const BlogModal = dynamic(() => import('./components/BlogModal').then((m) => m.B
 const LegalModal = dynamic(() => import('./components/LegalModal').then((m) => m.LegalModal), {
   ssr: false,
 });
-const WhatsAppLiveChat = dynamic(
-  () => import('./components/WhatsAppLiveChat').then((m) => m.WhatsAppLiveChat),
-  { ssr: false }
-);
 
+import { WhatsAppLiveChat } from './components/WhatsAppLiveChat';
 import { HomePage } from './views/HomePage';
 
 // Code-split secondary page views into independent chunks while preserving SSR HTML

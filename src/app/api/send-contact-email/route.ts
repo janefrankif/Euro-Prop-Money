@@ -174,8 +174,8 @@ export async function POST(req: NextRequest) {
                           ${i.finish ? `<br><span style="color: #64748b; font-size: 11px;">${i.finish}</span>` : ''}
                         </td>
                         <td style="padding: 8px; text-align: center;">${i.quantity}</td>
-                        <td style="padding: 8px; text-align: right;">£${i.price.toFixed(2)}</td>
-                        <td style="padding: 8px; text-align: right; font-weight: bold;">£${(i.quantity * i.price).toFixed(2)}</td>
+                        <td style="padding: 8px; text-align: right;">€${i.price.toFixed(2)}</td>
+                        <td style="padding: 8px; text-align: right; font-weight: bold;">€${(i.quantity * i.price).toFixed(2)}</td>
                       </tr>
                     `
                       )
@@ -184,7 +184,7 @@ export async function POST(req: NextRequest) {
                   <tfoot>
                     <tr>
                       <td colspan="3" style="padding: 10px; text-align: right; font-weight: bold; font-size: 14px;">Total Payable:</td>
-                      <td style="padding: 10px; text-align: right; font-weight: 800; font-size: 15px; color: #d97706;">£${(quoteDetails.total || 0).toFixed(2)}</td>
+                      <td style="padding: 10px; text-align: right; font-weight: 800; font-size: 15px; color: #d97706;">€${(quoteDetails.total || 0).toFixed(2)}</td>
                     </tr>
                   </tfoot>
                 </table>

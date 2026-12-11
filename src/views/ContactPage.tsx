@@ -78,13 +78,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://europropmoney.de/',
+        item: 'https://www.europropmoney.de/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Contact & Support',
-        item: 'https://europropmoney.de/contact',
+        item: 'https://www.europropmoney.de/contact',
       },
     ],
   };

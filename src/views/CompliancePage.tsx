@@ -23,13 +23,13 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://europropmoney.de/',
+        item: 'https://www.europropmoney.de/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'ECB Legal Compliance',
-        item: 'https://europropmoney.de/compliance',
+        item: 'https://www.europropmoney.de/compliance',
       },
     ],
   };

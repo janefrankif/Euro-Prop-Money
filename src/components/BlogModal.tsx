@@ -30,14 +30,14 @@ export const BlogModal: React.FC<BlogModalProps> = ({ post, onClose }) => {
       name: 'Euro Prop Money EU',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://europropmoney.de/hero_cover_hd.jpg',
+        url: 'https://www.europropmoney.de/hero_cover_hd.jpg',
         width: 1200,
         height: 630,
       },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://europropmoney.de/blog/${post.slug || post.id}`,
+      '@id': `https://www.europropmoney.de/blog/${post.slug || post.id}`,
     },
   };
 

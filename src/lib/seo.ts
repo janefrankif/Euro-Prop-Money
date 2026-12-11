@@ -11,7 +11,7 @@ export interface SEOConfig {
   type?: 'website' | 'article';
 }
 
-const BASE_URL = 'https://europropmoney.de';
+const BASE_URL = 'https://www.europropmoney.de';
 const DEFAULT_OG_IMAGE = `${BASE_URL}/hero_cover_hd.jpg`;
 
 function fitTitle(raw: string, maxLen = 60): string {
@@ -160,7 +160,7 @@ export function resolveRouteSEO(fullPath: string): SEOConfig & { is404: boolean 
 
     case 'product': {
       const p = route.product!;
-      const priceStr = p.price % 1 === 0 ? `£${p.price.toFixed(0)}` : `£${p.price.toFixed(2)}`;
+      const priceStr = p.price % 1 === 0 ? `€${p.price.toFixed(0)}` : `€${p.price.toFixed(2)}`;
       const categoryLabel =
         p.coreCategory === 'prop-money-uk'
           ? 'Prop Money UK'
@@ -358,7 +358,7 @@ export function generateOrganizationSchema(props: OrganizationSchemaProps) {
     logo: props.logoUrl || `${props.url}/favicon.svg`,
     telephone: props.telephone || '+61 480 802 872',
     email: props.email || 'dispatch@europropmoney.de',
-    priceRange: '£69–£2999',
+    priceRange: '€69–€2999',
     address: {
       '@type': 'PostalAddress',
       streetAddress: props.address?.street || 'Stralauer Allee 7',
@@ -400,7 +400,7 @@ export function generateProductSchema(props: ProductSchemaProps) {
     offers: {
       '@type': 'Offer',
       url: props.url,
-      priceCurrency: props.currency || 'GBP',
+      priceCurrency: props.currency || 'EUR',
       price: props.price.toFixed(2),
       priceValidUntil: '2027-12-31',
       availability: `https://schema.org/${props.availability || 'InStock'}`,

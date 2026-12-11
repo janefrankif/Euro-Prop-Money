@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Truck, ShieldCheck, Zap, Headphones, Coins, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const ANNOUNCEMENTS = [
-  { text: 'Minimum Order: £150', icon: Tag, highlight: 'Standard Package' },
+  { text: 'Minimum Order: €150', icon: Tag, highlight: 'Standard Package' },
   { text: 'Free Shipping over €100', icon: Truck, highlight: 'Priority Dispatch' },
   { text: '15% Discount with Crypto Payments', icon: Coins, highlight: 'USDT (TRC20)' },
   { text: 'Support Phone & Email Available 24/7', icon: Headphones, highlight: 'Live On-Set Desk' },

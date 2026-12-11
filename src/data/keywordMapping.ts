@@ -603,7 +603,7 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     targetView: 'shop',
     categoryFilter: 'all',
     metaTitle: 'How Much is Prop Money? | Pricing & Package Tiers',
-    metaDescription: 'Prop money packages start at £150 (You get £2,500) up to Bulk Production £2999 (You get £105,000) across 4 flexible bundle options.',
+    metaDescription: 'Prop money packages start at €150 (You get €2,500) up to Bulk Production €2999 (You get €105,000) across 4 flexible bundle options.',
     intentCategory: 'general',
   },
   {

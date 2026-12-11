@@ -77,7 +77,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
 
   const hasPackages = product.coreCategory !== 'holographic-stickers';
   const activeUnitPrice = hasPackages ? selectedPackage.price : product.price;
-  const activePriceLabel = hasPackages ? selectedPackage.priceLabel : `£${product.price.toFixed(2)}`;
+  const activePriceLabel = hasPackages ? selectedPackage.priceLabel : `€${product.price.toFixed(2)}`;
 
   const handleAddToCart = () => {
     addItem(product, quantity, product.printType, product.finish, hasPackages ? selectedPackage : undefined);
@@ -163,7 +163,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             '@type': 'Product',
             name: product.name,
             image: [product.image, ...(product.gallery || [])].map((img) =>
-              img.startsWith('http') ? img : `https://europropmoney.de${img}`
+              img.startsWith('http') ? img : `https://www.europropmoney.de${img}`
             ),
             description: product.description,
             sku: `EPM-${product.id.toUpperCase()}`,
@@ -173,8 +173,8 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             },
             offers: {
               '@type': 'Offer',
-              url: `https://europropmoney.de/products/${product.slug || product.id}`,
-              priceCurrency: 'GBP',
+              url: `https://www.europropmoney.de/products/${product.slug || product.id}`,
+              priceCurrency: 'EUR',
               price: product.price.toFixed(2),
               priceValidUntil: '2027-12-31',
               availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
@@ -206,19 +206,19 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                 '@type': 'ListItem',
                 position: 1,
                 name: 'Home',
-                item: 'https://europropmoney.de/',
+                item: 'https://www.europropmoney.de/',
               },
               {
                 '@type': 'ListItem',
                 position: 2,
                 name: 'Shop',
-                item: 'https://europropmoney.de/shop',
+                item: 'https://www.europropmoney.de/shop',
               },
               {
                 '@type': 'ListItem',
                 position: 3,
                 name: product.name,
-                item: `https://europropmoney.de/products/${product.slug || product.id}`,
+                item: `https://www.europropmoney.de/products/${product.slug || product.id}`,
               },
             ],
           }),
@@ -447,7 +447,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
               {hasPackages && (
                 <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600 font-mono">
                   <span>Base Stack Equivalent:</span>
-                  <span className="text-slate-900 font-bold">{product.faceValue} (From £{product.price.toFixed(2)})</span>
+                  <span className="text-slate-900 font-bold">{product.faceValue} (From €{product.price.toFixed(2)})</span>
                 </div>
               )}
             </div>
@@ -532,7 +532,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                   ) : (
                     <>
                       <ShoppingBag className="w-5 h-5 stroke-[2.5]" />
-                      <span>Add to Cart · £{(activeUnitPrice * quantity).toFixed(2)}</span>
+                      <span>Add to Cart · €{(activeUnitPrice * quantity).toFixed(2)}</span>
                     </>
                   )}
                 </button>

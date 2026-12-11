@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
 
     // Graceful simulation when running in environments without SMTP configured
     if (!pass) {
-      console.log(`[SMTP Simulation] Order #${orderId} to ${recipientName} (${recipientEmail}) - Total: £${totalPayable.toFixed(2)}`);
+      console.log(`[SMTP Simulation] Order #${orderId} to ${recipientName} (${recipientEmail}) - Total: €${totalPayable.toFixed(2)}`);
       return NextResponse.json(
         {
           success: true,
@@ -130,10 +130,10 @@ export async function POST(req: NextRequest) {
             ${item.quantity}
           </td>
           <td style="padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 13px; color: #1e293b; text-align: right;">
-            £${item.price.toFixed(2)}
+            €${item.price.toFixed(2)}
           </td>
           <td style="padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: bold; color: #0f172a; text-align: right;">
-            £${lineTotal.toFixed(2)}
+            €${lineTotal.toFixed(2)}
           </td>
         </tr>
       `;
@@ -217,18 +217,18 @@ export async function POST(req: NextRequest) {
                   ${body.discountAmount && body.discountAmount > 0 ? `
                     <tr>
                       <td colspan="3" style="padding: 10px 12px; text-align: right; font-size: 13px; color: #047857;">Crypto Discount (USDT TRC20 · 15%):</td>
-                      <td style="padding: 10px 12px; text-align: right; font-size: 13px; font-weight: bold; color: #047857;">-£${body.discountAmount.toFixed(2)}</td>
+                      <td style="padding: 10px 12px; text-align: right; font-size: 13px; font-weight: bold; color: #047857;">-€${body.discountAmount.toFixed(2)}</td>
                     </tr>
                   ` : ''}
                   ${body.shippingCost ? `
                     <tr>
                       <td colspan="3" style="padding: 10px 12px; text-align: right; font-size: 13px; color: #64748b;">Shipping Courier:</td>
-                      <td style="padding: 10px 12px; text-align: right; font-size: 13px; font-weight: bold; color: #0f172a;">£${body.shippingCost.toFixed(2)}</td>
+                      <td style="padding: 10px 12px; text-align: right; font-size: 13px; font-weight: bold; color: #0f172a;">€${body.shippingCost.toFixed(2)}</td>
                     </tr>
                   ` : ''}
                   <tr>
                     <td colspan="3" style="padding: 12px; text-align: right; font-size: 15px; font-weight: bold; color: #0f172a; border-top: 2px solid #e2e8f0;">Grand Total Payable:</td>
-                    <td style="padding: 12px; text-align: right; font-size: 16px; font-weight: 800; color: #b45309; border-top: 2px solid #e2e8f0;">£${totalPayable.toFixed(2)}</td>
+                    <td style="padding: 12px; text-align: right; font-size: 16px; font-weight: 800; color: #b45309; border-top: 2px solid #e2e8f0;">€${totalPayable.toFixed(2)}</td>
                   </tr>
                 </tfoot>
               </table>
@@ -270,7 +270,7 @@ export async function POST(req: NextRequest) {
           <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border: 2px solid #0f172a; border-radius: 8px; padding: 24px;">
             <div style="border-bottom: 2px solid #f59e0b; padding-bottom: 12px; margin-bottom: 16px;">
               <span style="font-size: 11px; font-weight: bold; color: #f59e0b; font-family: monospace;">VAULT ALERT · NEW ORDER</span>
-              <h2 style="margin: 4px 0 0 0; font-size: 20px;">Order #${orderId} — £${totalPayable.toFixed(2)}</h2>
+              <h2 style="margin: 4px 0 0 0; font-size: 20px;">Order #${orderId} — €${totalPayable.toFixed(2)}</h2>
             </div>
             <p><strong>Customer:</strong> ${recipientName} (<a href="mailto:${recipientEmail}">${recipientEmail}</a>)</p>
             <p><strong>Phone:</strong> ${body.phone || 'Not provided'}</p>
@@ -290,7 +290,7 @@ export async function POST(req: NextRequest) {
                   <tr>
                     <td style="padding: 6px; border-bottom: 1px solid #e2e8f0;">${i.name} ${i.finish ? `(${i.finish})` : ''}</td>
                     <td style="padding: 6px; border-bottom: 1px solid #e2e8f0; text-align: center;">${i.quantity}</td>
-                    <td style="padding: 6px; border-bottom: 1px solid #e2e8f0; text-align: right;">£${(i.price * i.quantity).toFixed(2)}</td>
+                    <td style="padding: 6px; border-bottom: 1px solid #e2e8f0; text-align: right;">€${(i.price * i.quantity).toFixed(2)}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -311,7 +311,7 @@ export async function POST(req: NextRequest) {
     const dispatchMail = {
       from: sender,
       to: dispatchInbox,
-      subject: `[NEW ORDER REQUISITION] #${orderId} - £${totalPayable.toFixed(2)} (${recipientName})`,
+      subject: `[NEW ORDER REQUISITION] #${orderId} - €${totalPayable.toFixed(2)} (${recipientName})`,
       html: dispatchHtml,
     };
 

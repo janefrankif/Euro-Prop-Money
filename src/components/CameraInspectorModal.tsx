@@ -288,7 +288,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
                     Total Net
                   </span>
                   <span className="text-2xl font-mono font-bold text-slate-900 tabular-nums">
-                    £{(product.price * quantity).toFixed(2)}
+                    €{(product.price * quantity).toFixed(2)}
                   </span>
                 </div>
               </div>

@@ -16,6 +16,6 @@ export default function robots(): MetadataRoute.Robots {
         '/*?*filter=*',
       ],
     },
-    sitemap: 'https://europropmoney.de/sitemap.xml',
+    sitemap: 'https://www.europropmoney.de/sitemap.xml',
   };
 }

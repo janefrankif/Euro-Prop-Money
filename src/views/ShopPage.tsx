@@ -140,13 +140,13 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://europropmoney.de/',
+        item: 'https://www.europropmoney.de/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Shop',
-        item: 'https://europropmoney.de/shop',
+        item: 'https://www.europropmoney.de/shop',
       },
     ],
   };
@@ -163,13 +163,13 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       item: {
         '@type': 'Product',
         name: product.name,
-        url: `https://europropmoney.de/products/${product.slug || product.id}`,
+        url: `https://www.europropmoney.de/products/${product.slug || product.id}`,
         image: product.image.startsWith('http')
           ? product.image
-          : `https://europropmoney.de${product.image}`,
+          : `https://www.europropmoney.de${product.image}`,
         offers: {
           '@type': 'Offer',
-          priceCurrency: 'GBP',
+          priceCurrency: 'EUR',
           price: product.price.toFixed(2),
           priceValidUntil: '2027-12-31',
           availability: 'https://schema.org/InStock',

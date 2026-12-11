@@ -30,7 +30,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, onReadPost }
       name: 'Euro Prop Money EU',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://europropmoney.de/hero_cover_hd.jpg',
+        url: 'https://www.europropmoney.de/hero_cover_hd.jpg',
         width: 1200,
         height: 630,
       },
@@ -42,7 +42,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, onReadPost }
       datePublished: post.publishedAt,
       dateModified: post.publishedAt,
       image: post.image,
-      url: `https://europropmoney.de/blog/${post.slug || post.id}`,
+      url: `https://www.europropmoney.de/blog/${post.slug || post.id}`,
     })),
   };
 
@@ -54,13 +54,13 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, onReadPost }
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://europropmoney.de/',
+        item: 'https://www.europropmoney.de/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Blog',
-        item: 'https://europropmoney.de/blog',
+        item: 'https://www.europropmoney.de/blog',
       },
     ],
   };
