@@ -71,7 +71,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
   ];
 
   return (
-    <div className="w-full bg-white min-h-screen py-10 lg:py-16 text-slate-900">
+    <div className="w-full bg-white min-h-screen py-10 lg:py-16 text-slate-900 overflow-x-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-6">
@@ -116,7 +116,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
               <p className="text-xs text-slate-600 mb-4">Direct voice call connection to our on-call prop coordinator.</p>
               <a
                 href="tel:+61480802872"
-                className="text-base font-mono font-bold text-amber-600 hover:text-amber-700 transition-colors inline-flex items-center gap-1.5 min-h-[44px]"
+                className="text-base font-mono font-bold text-amber-600 hover:text-amber-700 transition-colors inline-flex items-center gap-1.5 min-h-[48px]"
               >
                 <Phone className="w-4 h-4 shrink-0" />
                 <span>+61 480 802 872</span>
@@ -138,7 +138,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
               <p className="text-xs text-slate-600 mb-4">Send scripts, call sheets, and accounting purchase orders.</p>
               <a
                 href="mailto:dispatch@europropmoney.de"
-                className="text-base font-mono font-bold text-amber-600 hover:text-amber-700 transition-colors block"
+                className="text-base font-mono font-bold text-amber-600 hover:text-amber-700 transition-colors min-h-[48px] inline-flex items-center break-all"
               >
                 dispatch@europropmoney.de
               </a>
@@ -156,7 +156,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                 <button
                   type="button"
                   onClick={() => setIsWhatsAppOnline(!isWhatsAppOnline)}
-                  className="text-[10px] font-mono text-slate-500 hover:text-slate-800 underline cursor-pointer"
+                  className="min-h-[48px] px-2 -mr-2 text-[10px] font-mono text-slate-500 hover:text-slate-800 underline cursor-pointer"
                 >
                   Toggle Status
                 </button>
@@ -167,7 +167,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                 href="https://wa.me/61480802872"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-mono font-bold text-emerald-700 hover:text-emerald-800 text-base transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 font-mono font-bold text-emerald-700 hover:text-emerald-800 text-base transition-colors min-h-[48px]"
               >
                 <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0" />
                 <span>+61 480 802 872</span>
@@ -240,7 +240,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                       placeholder="e.g. David Weber"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-sans"
+                      className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-sans"
                     />
                   </div>
                   <div>
@@ -248,7 +248,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                     <select
                       value={form.role}
                       onChange={(e) => setForm({ ...form, role: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-sans cursor-pointer"
+                      className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-sans cursor-pointer"
                     >
                       <option>Lead Prop Master</option>
                       <option>Prop Master / Standby</option>
@@ -269,7 +269,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                       placeholder="e.g. Studio Babelsberg / Shadow Heist"
                       value={form.production}
                       onChange={(e) => setForm({ ...form, production: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-sans"
+                      className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-sans"
                     />
                   </div>
                   <div>
@@ -282,7 +282,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                       required
                       value={form.shootDate}
                       onChange={(e) => setForm({ ...form, shootDate: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-mono"
+                      className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-mono"
                     />
                   </div>
                 </div>
@@ -296,7 +296,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                       placeholder="props@production-studio.de"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-sans"
+                      className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-sans"
                     />
                   </div>
                   <div>
@@ -306,7 +306,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                       placeholder="+49 170 8920194"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-sans"
+                      className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs font-sans"
                     />
                   </div>
                 </div>
@@ -326,7 +326,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-amber-300 disabled:opacity-60 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-[0.99]"
+                  className="w-full min-h-[48px] py-3.5 bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-amber-300 disabled:opacity-60 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-[0.99]"
                 >
                   <Send className={`w-4 h-4 ${isSubmitting ? 'animate-pulse' : ''}`} />
                   <span>{isSubmitting ? 'Transmitting to Dispatch Desk...' : 'Submit Production Studio Inquiry'}</span>
@@ -386,7 +386,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                   <div key={i} className="border border-slate-200 rounded-lg overflow-hidden">
                     <button
                       onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-                      className="w-full p-3 text-left bg-white text-xs font-semibold text-slate-900 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-100"
+                      className="w-full min-h-[48px] p-3.5 text-left bg-white text-xs font-semibold text-slate-900 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-100"
                     >
                       <span>{faq.q}</span>
                       {activeFaq === i ? <ChevronUp className="w-3.5 h-3.5 text-amber-600 shrink-0" /> : <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />}

@@ -38,14 +38,14 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = ({ onSelectCate
     {
       id: 'holographic-stickers',
       title: 'Holographic Stickers',
-      subtitle: 'Gold & Silver Prismatic Foil Strips',
+      subtitle: '£10 & £20 Holographic Foil Overlays',
       description:
-        'Self-adhesive metallic holographic security strip and patch stickers for hero top bills, delivering crisp optical diffraction on 8K macro camera passes.',
+        'Self-adhesive £10 and £20 holographic foil security stickers for hero top bills, delivering crisp optical diffraction on 8K macro camera passes.',
       icon: Sparkles,
-      highlight: 'From £150',
+      highlight: 'From £69',
       badge: '8K Macro Foil',
       actionCategory: 'holographic-stickers',
-      image: '/images/holographic-stickers-sheet.jpg',
+      image: 'https://lh3.googleusercontent.com/d/1oBUbTrlfJfEvGHV4jAlzalH5jPbOBaOH',
     },
   ];
 
@@ -79,12 +79,12 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = ({ onSelectCate
               >
                 <div>
                   {/* Category Image Header */}
-                  <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-slate-950">
+                  <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
                     <Image
                       src={cat.image}
                       alt={cat.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 33vw, 400px"
                       referrerPolicy="no-referrer"
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />

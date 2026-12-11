@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] pt-0.5">
               <a
                 href="tel:+61480802872"
-                className="inline-flex items-center gap-1 font-mono font-bold text-slate-800 hover:text-amber-700 transition-colors"
+                className="min-h-[48px] md:min-h-0 inline-flex items-center gap-1 font-mono font-bold text-slate-800 hover:text-amber-700 transition-colors"
               >
                 <Phone className="w-3 h-3 text-amber-600" />
                 <span>+61 480 802 872</span>
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({
                 href="https://wa.me/61480802872"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
+                className="min-h-[48px] md:min-h-0 inline-flex items-center gap-1 font-mono font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
               >
                 <MessageCircle className="w-3 h-3 text-emerald-600" />
                 <span>WhatsApp Live Chat</span>
@@ -73,27 +73,27 @@ export const Footer: React.FC<FooterProps> = ({
             </span>
             <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-3 gap-y-1 text-[11px] text-slate-600">
               <li>
-                <Link to="/" className="hover:text-slate-900 transition-colors block">
+                <Link to="/" className="min-h-[48px] md:min-h-0 flex items-center hover:text-slate-900 transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/shop" className="hover:text-amber-700 transition-colors font-semibold text-amber-700 block">
+                <Link to="/shop" className="min-h-[48px] md:min-h-0 flex items-center hover:text-amber-700 transition-colors font-semibold text-amber-700">
                   Shop
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-slate-900 transition-colors block">
+                <Link to="/about" className="min-h-[48px] md:min-h-0 flex items-center hover:text-slate-900 transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-slate-900 transition-colors block">
+                <Link to="/contact" className="min-h-[48px] md:min-h-0 flex items-center hover:text-slate-900 transition-colors">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link to="/blog" className="hover:text-slate-900 transition-colors block">
+                <Link to="/blog" className="min-h-[48px] md:min-h-0 flex items-center hover:text-slate-900 transition-colors">
                   Blog
                 </Link>
               </li>
@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={onOpenQuote}
-                  className="hover:text-slate-900 transition-colors cursor-pointer text-left"
+                  className="min-h-[48px] md:min-h-0 w-full flex items-center hover:text-slate-900 transition-colors cursor-pointer text-left"
                 >
                   PO / Quote
                 </button>
@@ -120,7 +120,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => (onOpenLegal ? onOpenLegal('terms') : onNavigate('compliance'))}
-                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
+                  className="min-h-[48px] md:min-h-0 w-full hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
                 >
                   <FileText className="w-3 h-3 text-slate-400" />
                   <span>Terms</span>
@@ -130,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => (onOpenLegal ? onOpenLegal('privacy') : onNavigate('compliance'))}
-                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
+                  className="min-h-[48px] md:min-h-0 w-full hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
                 >
                   <Lock className="w-3 h-3 text-slate-400" />
                   <span>Privacy</span>
@@ -140,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => (onOpenLegal ? onOpenLegal('refund') : onNavigate('compliance'))}
-                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
+                  className="min-h-[48px] md:min-h-0 w-full hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
                 >
                   <RefreshCw className="w-3 h-3 text-slate-400" />
                   <span>Refunds</span>
@@ -150,7 +150,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => (onOpenLegal ? onOpenLegal('shipping') : onNavigate('compliance'))}
-                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
+                  className="min-h-[48px] md:min-h-0 w-full hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
                 >
                   <Truck className="w-3 h-3 text-slate-400" />
                   <span>Shipping</span>
@@ -159,7 +159,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <Link
                   to="/compliance"
-                  className="hover:text-emerald-800 transition-colors flex items-center gap-1 text-emerald-700 font-medium"
+                  className="min-h-[48px] md:min-h-0 hover:text-emerald-800 transition-colors flex items-center gap-1 text-emerald-700 font-medium"
                 >
                   <ShieldCheck className="w-3 h-3 text-emerald-600" />
                   <span>ECB Safe Harbor</span>
@@ -186,11 +186,11 @@ export const Footer: React.FC<FooterProps> = ({
             &copy; 2026 Euro Prop Money EU · Registered Motion Picture Prop Supplier
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => (onOpenLegal ? onOpenLegal('terms') : onNavigate('compliance'))}
-              className="py-1 px-1.5 hover:text-slate-900 transition-colors cursor-pointer"
+              className="min-h-[48px] sm:min-h-0 inline-flex items-center py-1 px-2 hover:text-slate-900 transition-colors cursor-pointer"
             >
               Terms
             </button>
@@ -198,7 +198,7 @@ export const Footer: React.FC<FooterProps> = ({
             <button
               type="button"
               onClick={() => (onOpenLegal ? onOpenLegal('privacy') : onNavigate('compliance'))}
-              className="py-1 px-1.5 hover:text-slate-900 transition-colors cursor-pointer"
+              className="min-h-[48px] sm:min-h-0 inline-flex items-center py-1 px-2 hover:text-slate-900 transition-colors cursor-pointer"
             >
               Privacy
             </button>
@@ -206,14 +206,14 @@ export const Footer: React.FC<FooterProps> = ({
             <button
               type="button"
               onClick={() => (onOpenLegal ? onOpenLegal('refund') : onNavigate('compliance'))}
-              className="py-1 px-1.5 hover:text-slate-900 transition-colors cursor-pointer"
+              className="min-h-[48px] sm:min-h-0 inline-flex items-center py-1 px-2 hover:text-slate-900 transition-colors cursor-pointer"
             >
               Refunds
             </button>
             <span aria-hidden="true">·</span>
             <Link
               to="/compliance"
-              className="py-1 px-1.5 hover:text-slate-900 transition-colors cursor-pointer"
+              className="min-h-[48px] sm:min-h-0 inline-flex items-center py-1 px-2 hover:text-slate-900 transition-colors cursor-pointer"
             >
               ECB Compliance
             </Link>
@@ -221,7 +221,7 @@ export const Footer: React.FC<FooterProps> = ({
             <button
               type="button"
               onClick={onScrollToTop}
-              className="py-1 px-1.5 flex items-center gap-1 hover:text-slate-900 transition-colors cursor-pointer"
+              className="min-h-[48px] sm:min-h-0 inline-flex items-center py-1 px-2 gap-1 hover:text-slate-900 transition-colors cursor-pointer"
             >
               <span>Top</span>
               <ArrowUp className="w-3 h-3" />

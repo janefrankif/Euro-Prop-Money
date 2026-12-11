@@ -3,10 +3,8 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { X, Sun, Lamp, ZoomIn, ZoomOut, ShieldCheck, Check, ShoppingBag, Eye, RefreshCw } from 'lucide-react';
-import { Product, PrintType, FinishType, PackageOption } from '../types';
-import { PACKAGE_OPTIONS } from '../data/products';
+import { Product, PrintType, FinishType } from '../types';
 import { useCartStore } from '../store/useCartStore';
-import { PackageSelector } from './PackageSelector';
 
 interface CameraInspectorModalProps {
   product: Product | null;
@@ -19,7 +17,6 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
   const [isZoomed, setIsZoomed] = useState<boolean>(false);
   const [selectedPrintType, setSelectedPrintType] = useState<PrintType>('2-sided');
   const [selectedFinish, setSelectedFinish] = useState<FinishType>('crisp-vault');
-  const [selectedPackage, setSelectedPackage] = useState<PackageOption>(PACKAGE_OPTIONS[0]);
   const [quantity, setQuantity] = useState<number>(1);
   const [addedSuccess, setAddedSuccess] = useState<boolean>(false);
 
@@ -28,7 +25,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
   if (!product) return null;
 
   const handleAddToCart = () => {
-    addItem(product, quantity, selectedPrintType, selectedFinish, selectedPackage);
+    addItem(product, quantity, selectedPrintType, selectedFinish);
     setAddedSuccess(true);
     setTimeout(() => {
       setAddedSuccess(false);
@@ -55,7 +52,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
           <button
             onClick={onClose}
             aria-label="Close inspector modal"
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+            className="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -64,14 +61,14 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
         {/* Modal Body */}
         <div className="grid grid-cols-1 lg:grid-cols-12 flex-1 overflow-y-auto">
           {/* Virtual Camera Viewport */}
-          <div className="lg:col-span-7 p-6 bg-slate-900 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200">
+          <div className="lg:col-span-7 p-4 sm:p-6 bg-slate-900 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200">
             {/* Viewport Control Bar */}
-            <div className="flex items-center justify-between gap-2 mb-4 text-xs font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs font-mono">
               {/* Lighting Switcher */}
               <div className="flex items-center gap-1 bg-slate-800/90 p-1 rounded-lg border border-slate-700">
                 <button
                   onClick={() => setLighting('daylight')}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-3 min-h-[48px] sm:min-h-[34px] rounded transition-colors cursor-pointer ${
                     lighting === 'daylight'
                       ? 'bg-amber-400 text-slate-950 font-bold'
                       : 'text-slate-300 hover:text-white'
@@ -82,7 +79,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
                 </button>
                 <button
                   onClick={() => setLighting('tungsten')}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-3 min-h-[48px] sm:min-h-[34px] rounded transition-colors cursor-pointer ${
                     lighting === 'tungsten'
                       ? 'bg-amber-600 text-white font-bold'
                       : 'text-slate-300 hover:text-white'
@@ -97,7 +94,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setViewSide(viewSide === 'front' ? 'back' : 'front')}
-                  className="flex items-center gap-1 px-2.5 py-1 bg-slate-800/90 border border-slate-700 rounded-lg text-slate-200 hover:text-white cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 min-h-[48px] sm:min-h-[36px] bg-slate-800/90 border border-slate-700 rounded-lg text-slate-200 hover:text-white cursor-pointer"
                 >
                   <RefreshCw className="w-3 h-3 text-amber-400" />
                   <span>{viewSide === 'front' ? 'View Reverse' : 'View Obverse'}</span>
@@ -106,7 +103,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
                 <button
                   onClick={() => setIsZoomed(!isZoomed)}
                   aria-label="Toggle camera zoom"
-                  className="p-1.5 bg-slate-800/90 border border-slate-700 rounded-lg text-slate-200 hover:text-white cursor-pointer"
+                  className="min-w-[48px] min-h-[48px] sm:min-w-[36px] sm:min-h-[36px] flex items-center justify-center bg-slate-800/90 border border-slate-700 rounded-lg text-slate-200 hover:text-white cursor-pointer"
                 >
                   {isZoomed ? <ZoomOut className="w-4 h-4 text-amber-400" /> : <ZoomIn className="w-4 h-4" />}
                 </button>
@@ -200,15 +197,6 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
                 </div>
               </div>
 
-              {/* Package & Bundle Value Options */}
-              <div className="mb-4">
-                <PackageSelector
-                  compact
-                  selectedPackageId={selectedPackage.id}
-                  onSelect={setSelectedPackage}
-                />
-              </div>
-
               {/* Selection Options */}
               <div className="space-y-4 mb-6">
                 <div>
@@ -218,7 +206,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => setSelectedPrintType('2-sided')}
-                      className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors cursor-pointer ${
+                      className={`min-h-[48px] px-3 text-xs font-medium rounded-lg border text-center transition-colors cursor-pointer ${
                         selectedPrintType === '2-sided'
                           ? 'bg-amber-50 border-amber-400 text-amber-800 font-bold'
                           : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -228,7 +216,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
                     </button>
                     <button
                       onClick={() => setSelectedPrintType('1-sided')}
-                      className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors cursor-pointer ${
+                      className={`min-h-[48px] px-3 text-xs font-medium rounded-lg border text-center transition-colors cursor-pointer ${
                         selectedPrintType === '1-sided'
                           ? 'bg-amber-50 border-amber-400 text-amber-800 font-bold'
                           : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -246,7 +234,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => setSelectedFinish('crisp-vault')}
-                      className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors cursor-pointer ${
+                      className={`min-h-[48px] px-3 text-xs font-medium rounded-lg border text-center transition-colors cursor-pointer ${
                         selectedFinish === 'crisp-vault'
                           ? 'bg-amber-50 border-amber-400 text-amber-800 font-bold'
                           : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -256,7 +244,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
                     </button>
                     <button
                       onClick={() => setSelectedFinish('weathered-stunt')}
-                      className={`py-2 px-3 text-xs font-medium rounded-lg border text-center transition-colors cursor-pointer ${
+                      className={`min-h-[48px] px-3 text-xs font-medium rounded-lg border text-center transition-colors cursor-pointer ${
                         selectedFinish === 'weathered-stunt'
                           ? 'bg-amber-50 border-amber-400 text-amber-800 font-bold'
                           : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -274,10 +262,11 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-slate-600">Qty:</span>
-                  <div className="flex items-center bg-slate-50 rounded-lg border border-slate-200 p-1">
+                  <div className="flex items-center bg-slate-50 rounded-lg border border-slate-200 p-0.5">
                     <button
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="w-6 h-6 flex items-center justify-center text-slate-500 hover:text-slate-900 cursor-pointer font-bold"
+                      aria-label="Decrease quantity"
+                      className="w-12 h-12 sm:w-9 sm:h-9 flex items-center justify-center text-slate-500 hover:text-slate-900 cursor-pointer font-bold"
                     >
                       -
                     </button>
@@ -286,7 +275,8 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
                     </span>
                     <button
                       onClick={() => setQuantity((q) => q + 1)}
-                      className="w-6 h-6 flex items-center justify-center text-slate-500 hover:text-slate-900 cursor-pointer font-bold"
+                      aria-label="Increase quantity"
+                      className="w-12 h-12 sm:w-9 sm:h-9 flex items-center justify-center text-slate-500 hover:text-slate-900 cursor-pointer font-bold"
                     >
                       +
                     </button>
@@ -295,10 +285,10 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
 
                 <div className="text-right">
                   <span className="text-xs text-slate-500 font-mono block">
-                    {selectedPackage.name} · {selectedPackage.bundleValue}
+                    Total Net
                   </span>
                   <span className="text-2xl font-mono font-bold text-slate-900 tabular-nums">
-                    £{(selectedPackage.price * quantity).toFixed(2)}
+                    £{(product.price * quantity).toFixed(2)}
                   </span>
                 </div>
               </div>
@@ -306,7 +296,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
               <button
                 onClick={handleAddToCart}
                 disabled={addedSuccess}
-                className={`w-full py-3.5 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md ${
+                className={`w-full min-h-[48px] py-3 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md ${
                   addedSuccess
                     ? 'bg-emerald-600 text-white'
                     : 'bg-amber-400 text-slate-950 hover:bg-amber-300 active:scale-[0.99]'

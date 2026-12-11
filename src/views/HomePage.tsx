@@ -7,8 +7,8 @@ import { CategoryShowcase } from '../components/CategoryShowcase';
 import { ProductCard } from '../components/ProductCard';
 import { TrustpilotReviews } from '../components/TrustpilotReviews';
 import { FAQSection } from '../components/FAQSection';
-import { StudioTrustSection } from '../components/StudioTrustSection';
 import { SEORichSection } from '../components/SEORichSection';
+import { StudioTrustSection } from '../components/StudioTrustSection';
 import { PRODUCTS } from '../data/products';
 import { Product } from '../types';
 import { BLOG_POSTS, BlogPost } from '../data/blog';
@@ -31,19 +31,16 @@ export const HomePage: React.FC<HomePageProps> = ({
   onInspectProduct,
   onSelectProduct,
   onNavigateShop,
-  onNavigateAbout,
-  onNavigateContact,
-  onNavigateBlog,
   onOpenCompliance,
   onOpenQuote,
   onReadPost,
 }) => {
-  // 1. Exactly 4 Most Demanded Featured Products for European Film & AI Sets
+  // 1. Exactly 4 Most Demanded Featured Products (evenly mixed Euro & UK Prop Notes)
   const mostDemandedIds = [
-    'euro-50-stack',  // #1 Most filmed bill in European cinema
-    'euro-100-stack', // #2 Studio best seller for high-stakes transactions
-    'euro-200-stack', // #3 Industrial gold high roller denomination
-    'euro-500-stack', // #4 Discontinued syndicate banknote legend
+    'euro-50-stack',  // #1 Most filmed Euro bill in European cinema
+    'uk-20-stack',    // #2 Most demanded £20 UK Pound Sterling prop stack
+    'euro-100-stack', // #3 Studio best seller €100 stack for high-stakes scenes
+    'uk-50-stack',    // #4 High-stakes £50 British Pound prop stack
   ];
 
   const featuredProducts = mostDemandedIds
@@ -54,7 +51,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const featuredBlogPosts = BLOG_POSTS.slice(0, 4);
 
   return (
-    <div className="w-full flex flex-col bg-white">
+    <div className="w-full flex flex-col bg-white overflow-x-hidden">
       {/* 1. Hero Section (100% Viewport Height Cover) */}
       <HeroSection
         onScrollToCatalog={() => onNavigateShop('all')}
@@ -73,14 +70,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Most Demanded Prop Money
               </h2>
               <p className="mt-2 text-sm text-slate-600 max-w-2xl leading-relaxed">
-                The four most frequently requested Euro banknote packages ordered by European art directors, feature film prop masters, and music video creators.
+                An even mix of our most requested Prop Money Euro and Prop Money UK banknote packages ordered by film art directors, prop masters, and music video creators.
               </p>
             </div>
 
             {/* Direct Link to Full Shop Catalog */}
             <Link
               to="/shop"
-              className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 border border-slate-300 hover:border-amber-400 text-slate-800 hover:text-slate-950 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap shadow-xs group"
+              className="flex items-center justify-center min-h-[48px] gap-2 px-5 py-2.5 bg-slate-100 border border-slate-300 hover:border-amber-400 text-slate-800 hover:text-slate-950 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap shadow-xs group"
             >
               <span>View All Products in Shop</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-amber-600" />
@@ -112,12 +109,12 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Bottom Catalog Discovery Banner */}
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
             <div className="text-xs text-slate-700 text-center sm:text-left">
-              <span className="font-bold text-slate-900 block sm:inline mr-2">Need specific denominations (€5, €10, €20, €50, €100, €200, €500)?</span>
-              <span className="text-slate-500">Explore our complete catalog of single banded Euro prop banknote stacks.</span>
+              <span className="font-bold text-slate-900 block sm:inline mr-2">Need specific denominations (€5–€500 Euro or £5–£50 UK)?</span>
+              <span className="text-slate-500">Explore our complete catalog of single banded Euro and UK prop banknote stacks.</span>
             </div>
             <Link
               to="/shop"
-              className="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+              className="inline-flex items-center justify-center min-h-[48px] px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-colors cursor-pointer whitespace-nowrap shadow-xs"
             >
               Explore Full Shop
             </Link>
@@ -146,7 +143,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
             <Link
               to="/blog"
-              className="flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 uppercase tracking-wider transition-colors cursor-pointer"
+              className="inline-flex items-center min-h-[48px] px-2 gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 uppercase tracking-wider transition-colors cursor-pointer"
             >
               <span>View All {BLOG_POSTS.length} Articles</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -162,7 +159,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="group rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col justify-between hover:border-amber-400 transition-all duration-200 cursor-pointer hover:-translate-y-1 shadow-sm hover:shadow-md"
               >
                 {post.image && (
-                  <div className="relative w-full h-36 overflow-hidden bg-slate-950">
+                  <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
                     <Image
                       src={post.image}
                       alt={post.title}

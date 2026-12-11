@@ -35,22 +35,25 @@ const WhatsAppLiveChat = dynamic(
   { ssr: false }
 );
 
-// Distinct WooCommerce Views
 import { HomePage } from './views/HomePage';
-import { ShopPage } from './views/ShopPage';
-import { AboutPage } from './views/AboutPage';
-import { ContactPage } from './views/ContactPage';
-import { BlogPage } from './views/BlogPage';
-import { CompliancePage } from './views/CompliancePage';
-import { SingleProductPage } from './views/SingleProductPage';
-import { NotFoundPage } from './views/NotFoundPage';
+
+// Code-split secondary page views into independent chunks while preserving SSR HTML
+const ShopPage = dynamic(() => import('./views/ShopPage').then((m) => m.ShopPage));
+const AboutPage = dynamic(() => import('./views/AboutPage').then((m) => m.AboutPage));
+const ContactPage = dynamic(() => import('./views/ContactPage').then((m) => m.ContactPage));
+const BlogPage = dynamic(() => import('./views/BlogPage').then((m) => m.BlogPage));
+const CompliancePage = dynamic(() => import('./views/CompliancePage').then((m) => m.CompliancePage));
+const SingleProductPage = dynamic(() => import('./views/SingleProductPage').then((m) => m.SingleProductPage));
+const NotFoundPage = dynamic(() => import('./views/NotFoundPage').then((m) => m.NotFoundPage));
 
 import { Product } from './types';
 import { PRODUCTS } from './data/products';
 import { BlogPost } from './data/blog';
+import { useCartStore } from './store/useCartStore';
 
 function AppContent() {
   const { route, navigate, navigateToProduct, navigateToCategory } = useRouter();
+  const isCartOpen = useCartStore((s) => s.isOpen);
 
   const [inspectedProduct, setInspectedProduct] = useState<Product | null>(null);
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
@@ -133,6 +136,7 @@ function AppContent() {
 
         {route.view === 'product' && (
           <SingleProductPage
+            key={route.product?.id || PRODUCTS[0].id}
             product={route.product || PRODUCTS[0]}
             onNavigateShop={(cat) => navigateToCategory(cat || 'all')}
             onNavigateHome={() => navigate('/')}
@@ -192,59 +196,71 @@ function AppContent() {
         onOpenCheckout={() => setIsCheckoutOpen(true)}
       />
 
-      {/* Persistent Zustand Slide-Over Cart Drawer */}
-      <CartDrawer
-        onOpenCheckout={() => setIsCheckoutOpen(true)}
-        onOpenQuote={() => setIsQuoteOpen(true)}
-        onOpenCompliance={() => navigate('/compliance')}
-        onOpenLegal={handleOpenLegal}
-        onSelectProduct={navigateToProduct}
-      />
+      {/* Persistent Zustand Slide-Over Cart Drawer (mounted lazily when opened) */}
+      {isCartOpen && (
+        <CartDrawer
+          onOpenCheckout={() => setIsCheckoutOpen(true)}
+          onOpenQuote={() => setIsQuoteOpen(true)}
+          onOpenCompliance={() => navigate('/compliance')}
+          onOpenLegal={handleOpenLegal}
+          onSelectProduct={navigateToProduct}
+        />
+      )}
 
       {/* 8K Studio Camera Tester Modal */}
-      <CameraInspectorModal
-        product={inspectedProduct}
-        onClose={() => setInspectedProduct(null)}
-      />
+      {inspectedProduct && (
+        <CameraInspectorModal
+          product={inspectedProduct}
+          onClose={() => setInspectedProduct(null)}
+        />
+      )}
 
-      {/* WooCommerce Checkout Modal */}
-      <CheckoutModal
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-        onOpenCompliance={() => {
-          setIsCheckoutOpen(false);
-          navigate('/compliance');
-        }}
-        onOpenLegal={handleOpenLegal}
-      />
+      {/* Checkout Modal */}
+      {isCheckoutOpen && (
+        <CheckoutModal
+          isOpen={isCheckoutOpen}
+          onClose={() => setIsCheckoutOpen(false)}
+          onOpenCompliance={() => {
+            setIsCheckoutOpen(false);
+            navigate('/compliance');
+          }}
+          onOpenLegal={handleOpenLegal}
+        />
+      )}
 
       {/* Legal & Compliance Modal */}
-      <LegalModal
-        isOpen={isLegalOpen}
-        onClose={() => setIsLegalOpen(false)}
-        initialTab={legalTab}
-        onOpenCompliance={() => {
-          setIsLegalOpen(false);
-          navigate('/compliance');
-        }}
-      />
+      {isLegalOpen && (
+        <LegalModal
+          isOpen={isLegalOpen}
+          onClose={() => setIsLegalOpen(false)}
+          initialTab={legalTab}
+          onOpenCompliance={() => {
+            setIsLegalOpen(false);
+            navigate('/compliance');
+          }}
+        />
+      )}
 
       {/* Studio Purchase Order (PO) Requisition Modal */}
-      <StudioQuoteModal
-        isOpen={isQuoteOpen}
-        onClose={() => setIsQuoteOpen(false)}
-      />
+      {isQuoteOpen && (
+        <StudioQuoteModal
+          isOpen={isQuoteOpen}
+          onClose={() => setIsQuoteOpen(false)}
+        />
+      )}
 
       {/* Full-Length Blog Article Reader Modal */}
-      <BlogModal
-        post={selectedPost || route.blogPost || null}
-        onClose={() => {
-          setSelectedPost(null);
-          if (route.blogPost) {
-            navigate('/blog', { replace: true, scroll: false });
-          }
-        }}
-      />
+      {(selectedPost || route.blogPost) && (
+        <BlogModal
+          post={selectedPost || route.blogPost || null}
+          onClose={() => {
+            setSelectedPost(null);
+            if (route.blogPost) {
+              navigate('/blog', { replace: true, scroll: false });
+            }
+          }}
+        />
+      )}
 
       {/* Floating WhatsApp Live Chat & Direct Call Widget */}
       <WhatsAppLiveChat hasProductStickyBar={route.view === 'product'} />

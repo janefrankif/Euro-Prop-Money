@@ -52,7 +52,7 @@ export const BlogModal: React.FC<BlogModalProps> = ({ post, onClose }) => {
           <button
             onClick={onClose}
             aria-label="Close article"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+            className="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -61,7 +61,7 @@ export const BlogModal: React.FC<BlogModalProps> = ({ post, onClose }) => {
         {/* Content */}
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
           {post.image && (
-            <div className="relative w-full h-52 sm:h-64 rounded-xl overflow-hidden bg-slate-950 mb-6 shadow-md">
+            <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-slate-950 mb-6 shadow-md">
               <Image
                 src={post.image}
                 alt={post.title}

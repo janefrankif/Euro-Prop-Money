@@ -87,7 +87,7 @@ export const WhatsAppLiveChat: React.FC<WhatsAppLiveChatProps> = ({
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close WhatsApp live chat"
-                className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                className="min-w-[48px] min-h-[48px] -mr-2 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -145,7 +145,7 @@ export const WhatsAppLiveChat: React.FC<WhatsAppLiveChatProps> = ({
                       key={prompt}
                       type="button"
                       onClick={() => setMessage(prompt)}
-                      className={`text-left text-[11px] px-2.5 py-1.5 rounded-lg border transition-colors cursor-pointer ${
+                      className={`min-h-[48px] sm:min-h-[38px] text-left text-[11px] px-3 py-2 rounded-lg border transition-colors cursor-pointer ${
                         message === prompt
                           ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold'
                           : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/40'
@@ -169,7 +169,7 @@ export const WhatsAppLiveChat: React.FC<WhatsAppLiveChatProps> = ({
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Write a WhatsApp message..."
                 aria-label="WhatsApp message text"
-                className="flex-1 min-h-[44px] bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:bg-white transition-colors"
+                className="flex-1 min-h-[48px] bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:bg-white transition-colors"
               />
               <a
                 ref={sendLinkRef}
@@ -177,7 +177,7 @@ export const WhatsAppLiveChat: React.FC<WhatsAppLiveChatProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Start WhatsApp chat"
-                className="min-w-[44px] min-h-[44px] px-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95 shrink-0"
+                className="min-w-[48px] min-h-[48px] px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95 shrink-0"
               >
                 <Send className="w-4 h-4" />
                 <span>Chat</span>

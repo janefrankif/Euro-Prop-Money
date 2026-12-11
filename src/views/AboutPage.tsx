@@ -2,8 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Film, ShieldCheck, Truck, Award, Users, CheckCircle, ArrowRight, Video, FileText, MapPin } from 'lucide-react';
-import { HERO_IMAGE } from '../data/products';
+import { Film, ShieldCheck, Truck, Users, ArrowRight, Video, MapPin } from 'lucide-react';
 import { Link } from '../router';
 
 interface AboutPageProps {
@@ -20,7 +19,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   onOpenQuote,
 }) => {
   return (
-    <div className="w-full bg-white min-h-screen py-10 lg:py-16 text-slate-900">
+    <div className="w-full bg-white min-h-screen py-10 lg:py-16 text-slate-900 overflow-x-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* WooCommerce Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
@@ -52,14 +51,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div className="flex flex-wrap gap-3 pt-2">
               <button
                 onClick={onNavigateShop}
-                className="px-6 py-3 bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-amber-300 transition-all flex items-center gap-2 cursor-pointer shadow-xs"
+                className="min-h-[48px] px-6 py-3 bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-amber-300 transition-all flex items-center gap-2 cursor-pointer shadow-xs"
               >
                 <span>Shop Prop Inventory</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
                 onClick={onOpenCompliance}
-                className="px-5 py-3 bg-slate-100 border border-slate-300 text-slate-800 font-semibold text-xs rounded-lg hover:bg-slate-200 transition-colors cursor-pointer"
+                className="min-h-[48px] px-5 py-3 bg-slate-100 border border-slate-300 text-slate-800 font-semibold text-xs rounded-lg hover:bg-slate-200 transition-colors cursor-pointer"
               >
                 Inspect ECB 2013/10 Rules
               </button>
@@ -69,12 +68,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <div className="lg:col-span-5 relative">
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xl">
               <Image
-                src={HERO_IMAGE}
+                src="https://lh3.googleusercontent.com/d/1ul64PsZazjArasKwjjWiDmW-ZzH1FOdj"
                 alt="Cinema set camera testing Euro prop money"
                 fill
+                priority
+                quality={90}
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 referrerPolicy="no-referrer"
-                className="object-cover"
+                className="object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-4 left-4 right-4 bg-slate-950/85 backdrop-blur-md p-3 rounded-lg border border-slate-800 text-[11px] font-mono text-slate-200">
@@ -182,13 +183,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <div className="flex flex-wrap justify-center gap-3">
             <button
               onClick={onNavigateShop}
-              className="px-6 py-3 bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-amber-300 transition-colors cursor-pointer shadow-xs"
+              className="min-h-[48px] px-6 py-3 bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-amber-300 transition-colors cursor-pointer shadow-xs"
             >
               Explore Shop Catalog
             </button>
             <button
               onClick={onOpenQuote}
-              className="px-5 py-3 bg-white border border-slate-300 text-slate-700 hover:text-slate-900 text-xs font-semibold rounded-lg hover:bg-slate-100 transition-colors cursor-pointer shadow-2xs"
+              className="min-h-[48px] px-5 py-3 bg-white border border-slate-300 text-slate-700 hover:text-slate-900 text-xs font-semibold rounded-lg hover:bg-slate-100 transition-colors cursor-pointer shadow-2xs"
             >
               Generate Studio PO Quote
             </button>

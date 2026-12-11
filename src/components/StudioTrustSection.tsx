@@ -88,7 +88,7 @@ export const StudioTrustSection: React.FC<StudioTrustSectionProps> = ({
                   <span className="font-mono text-slate-500">Border Transit Safe</span>
                   <button
                     onClick={onOpenCompliance}
-                    className="text-amber-700 hover:text-amber-800 font-semibold cursor-pointer"
+                    className="min-h-[48px] md:min-h-0 inline-flex items-center px-2 -mr-2 text-amber-700 hover:text-amber-800 font-semibold cursor-pointer"
                   >
                     Read Framework
                   </button>

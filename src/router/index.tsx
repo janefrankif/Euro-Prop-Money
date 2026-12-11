@@ -240,13 +240,13 @@ export const RouterProvider: React.FC<{ children: React.ReactNode; initialPath?:
 
     switch (route.view) {
       case 'home':
-        document.title = 'Prop Money Euro | Realistic Film & TV Studio Banknotes EU';
+        document.title = 'Prop Money UK & Prop Money Euro | Cinema Prop Banknotes';
         break;
       case 'shop':
         if (route.category && route.category !== 'all') {
-          document.title = `Shop ${route.category.replace('-', ' ').toUpperCase()} | Euro Prop Money EU`;
+          document.title = `Shop ${route.category.replace('-', ' ').toUpperCase()} | Prop Money UK & Euro`;
         } else {
-          document.title = 'Shop Realistic Euro Prop Currency Catalog | Euro Prop Money EU';
+          document.title = 'Shop Prop Money UK & Prop Money Euro Catalog | CINE EURO';
         }
         break;
       case 'product':

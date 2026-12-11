@@ -30,6 +30,7 @@ export interface SendEmailPayload {
   shippingMethod?: string;
   shippingCost?: number;
   subtotal?: number;
+  discountAmount?: number;
   total?: number;
   totalPayable?: number;
   orderItems?: OrderItem[];
@@ -148,7 +149,7 @@ export async function POST(req: NextRequest) {
     ].filter(Boolean).join(', ') || 'Berlin Central Soundstage / Pickup';
 
     const paymentMethodLabel = body.paymentMethod === 'usdt'
-      ? 'USDT (Tether TRC-20 Blockchain Settlement)'
+      ? 'USDT (Tether TRC20 Blockchain Settlement)'
       : 'Direct Bank Transfer (EU IBAN 0% Reverse Charge Invoicing)';
 
     // 1. Customer Confirmation HTML Email
@@ -213,6 +214,12 @@ export async function POST(req: NextRequest) {
                   ${itemsRows}
                 </tbody>
                 <tfoot>
+                  ${body.discountAmount && body.discountAmount > 0 ? `
+                    <tr>
+                      <td colspan="3" style="padding: 10px 12px; text-align: right; font-size: 13px; color: #047857;">Crypto Discount (USDT TRC20 · 15%):</td>
+                      <td style="padding: 10px 12px; text-align: right; font-size: 13px; font-weight: bold; color: #047857;">-£${body.discountAmount.toFixed(2)}</td>
+                    </tr>
+                  ` : ''}
                   ${body.shippingCost ? `
                     <tr>
                       <td colspan="3" style="padding: 10px 12px; text-align: right; font-size: 13px; color: #64748b;">Shipping Courier:</td>

@@ -3,13 +3,19 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { Product, CartItem, PrintType, FinishType, PackageOption, PackageId } from '../types';
-import { DISCOUNT_TIERS, PACKAGE_OPTIONS } from '../data/products';
+import { PACKAGE_OPTIONS } from '../data/products';
 
-export const getCartItemPackage = (item: CartItem): PackageOption => {
+export const getCartItemPackage = (item: CartItem): PackageOption | null => {
+  if (item.product.coreCategory === 'holographic-stickers') {
+    return null;
+  }
   return item.selectedPackage || PACKAGE_OPTIONS[0];
 };
 
 export const getCartItemUnitPrice = (item: CartItem): number => {
+  if (item.product.coreCategory === 'holographic-stickers') {
+    return item.product.price;
+  }
   return item.selectedPackage ? item.selectedPackage.price : item.product.price;
 };
 
@@ -75,7 +81,10 @@ export const useCartStore = create<CartStore>()(
       addItem: (product, quantity = 1, selectedPrintType, selectedFinish, selectedPackage) => {
         const printType = selectedPrintType || product.printType;
         const finish = selectedFinish || product.finish;
-        const pkg = selectedPackage || PACKAGE_OPTIONS[0];
+        const pkg =
+          product.coreCategory === 'holographic-stickers'
+            ? undefined
+            : selectedPackage || PACKAGE_OPTIONS[0];
 
         set((state) => {
           const existingIndex = state.items.findIndex(
@@ -83,7 +92,7 @@ export const useCartStore = create<CartStore>()(
               item.product.id === product.id &&
               item.selectedPrintType === printType &&
               item.selectedFinish === finish &&
-              getCartItemPackage(item).id === pkg.id
+              (getCartItemPackage(item)?.id ?? 'none') === (pkg?.id ?? 'none')
           );
 
           if (existingIndex > -1) {
@@ -117,7 +126,7 @@ export const useCartStore = create<CartStore>()(
             const matchesId = item.product.id === productId;
             const matchesPrint = !selectedPrintType || item.selectedPrintType === selectedPrintType;
             const matchesFinish = !selectedFinish || item.selectedFinish === selectedFinish;
-            const matchesPkg = !packageId || getCartItemPackage(item).id === packageId;
+            const matchesPkg = !packageId || (getCartItemPackage(item)?.id ?? 'none') === packageId;
             return !(matchesId && matchesPrint && matchesFinish && matchesPkg);
           }),
         }));
@@ -134,7 +143,7 @@ export const useCartStore = create<CartStore>()(
             const matchesId = item.product.id === productId;
             const matchesPrint = !selectedPrintType || item.selectedPrintType === selectedPrintType;
             const matchesFinish = !selectedFinish || item.selectedFinish === selectedFinish;
-            const matchesPkg = !packageId || getCartItemPackage(item).id === packageId;
+            const matchesPkg = !packageId || (getCartItemPackage(item)?.id ?? 'none') === packageId;
             if (matchesId && matchesPrint && matchesFinish && matchesPkg) {
               return { ...item, quantity };
             }
@@ -152,7 +161,7 @@ export const useCartStore = create<CartStore>()(
               item.product.id === productId &&
               item.selectedPrintType === selectedPrintType &&
               item.selectedFinish === selectedFinish &&
-              getCartItemPackage(item).id === currentPackageId
+              getCartItemPackage(item)?.id === currentPackageId
           );
 
           if (targetIdx === -1) return state;
@@ -163,7 +172,7 @@ export const useCartStore = create<CartStore>()(
               item.product.id === productId &&
               item.selectedPrintType === selectedPrintType &&
               item.selectedFinish === selectedFinish &&
-              getCartItemPackage(item).id === nextPackage.id
+              getCartItemPackage(item)?.id === nextPackage.id
           );
 
           const updated = [...state.items];
@@ -202,42 +211,19 @@ export const useCartStore = create<CartStore>()(
       },
 
       getDiscount: () => {
-        const totalUnits = get().getTotalUnits();
-        const subtotal = get().getSubtotal();
-
-        let appliedTier = DISCOUNT_TIERS[0];
-        for (const tier of DISCOUNT_TIERS) {
-          if (totalUnits >= tier.minQuantity) {
-            appliedTier = tier;
-          }
-        }
-
-        const discountAmount = (subtotal * appliedTier.discountPercent) / 100;
         return {
-          percent: appliedTier.discountPercent,
-          amount: discountAmount,
-          tierLabel: appliedTier.label,
+          percent: 0,
+          amount: 0,
+          tierLabel: 'Standard',
         };
       },
 
       getNextTier: () => {
-        const totalUnits = get().getTotalUnits();
-        for (let i = 0; i < DISCOUNT_TIERS.length; i++) {
-          if (totalUnits < DISCOUNT_TIERS[i].minQuantity) {
-            return {
-              neededQuantity: DISCOUNT_TIERS[i].minQuantity - totalUnits,
-              nextTierPercent: DISCOUNT_TIERS[i].discountPercent,
-              nextTierLabel: DISCOUNT_TIERS[i].label,
-            };
-          }
-        }
         return null;
       },
 
       getTotal: () => {
-        const subtotal = get().getSubtotal();
-        const discount = get().getDiscount();
-        return Math.max(0, subtotal - discount.amount);
+        return get().getSubtotal();
       },
     }),
     {

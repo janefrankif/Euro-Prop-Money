@@ -36,7 +36,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onOpenCompliance,
   onOpenLegal,
 }) => {
-  const { items, getTotal, getSubtotal, getDiscount, clearCart } = useCartStore();
+  const { items, getSubtotal, clearCart } = useCartStore();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('bacs');
   const [shippingMethod, setShippingMethod] = useState<'standard' | 'express'>('standard');
@@ -65,9 +65,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   });
 
   const subtotal = getSubtotal();
-  const discount = getDiscount();
+  const cryptoDiscount = paymentMethod === 'usdt' ? subtotal * 0.15 : 0;
+  const discountedSubtotal = Math.max(0, subtotal - cryptoDiscount);
   const shippingCost = shippingMethod === 'express' ? 50.00 : 20.00;
-  const grandTotal = getTotal() + shippingCost;
+  const grandTotal = discountedSubtotal + shippingCost;
 
   if (!isOpen) return null;
 
@@ -117,6 +118,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       shippingMethod,
       shippingCost,
       subtotal,
+      discountAmount: cryptoDiscount,
       total: grandTotal,
       totalPayable: grandTotal,
       orderItems: items.map((item) => {
@@ -124,13 +126,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         const unitPrice = getCartItemUnitPrice(item);
         return {
           id: item.product.id,
-          name: `${item.product.name} (${pkg.name} · ${pkg.bundleValue})`,
+          name: pkg ? `${item.product.name} (${pkg.name} · ${pkg.bundleValue})` : item.product.name,
           price: unitPrice,
           quantity: item.quantity,
           finish: item.selectedFinish,
           printType: item.selectedPrintType,
-          packageName: pkg.name,
-          bundleValue: pkg.bundleValue,
+          packageName: pkg?.name || item.product.faceValue,
+          bundleValue: pkg?.bundleValue || `${item.product.billsPerUnit} ${item.product.unitLabel || 'Units'}`,
           total: unitPrice * item.quantity,
         };
       }),
@@ -167,10 +169,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               £
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900 tracking-tight">
-                {orderConfirmed ? 'Order Received' : 'WooCommerce Checkout'}
-              </h2>
-              <p className="text-[11px] font-mono text-slate-500">
+              {orderConfirmed && (
+                <h2 className="text-base font-bold text-slate-900 tracking-tight">
+                  Order Received
+                </h2>
+              )}
+              <p className={`${orderConfirmed ? 'text-[11px] text-slate-500' : 'text-xs text-slate-700 font-semibold'} font-mono`}>
                 {orderConfirmed 
                   ? 'Thank you. Your order has been registered.' 
                   : 'European Film & Media Prop Store · SSL 256-Bit Encrypted'}
@@ -181,7 +185,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           <button
             onClick={onClose}
             aria-label="Close checkout"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+            className="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -263,7 +267,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     </div>
                   </div>
                   <span className="text-xs font-mono font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded">
-                    {paymentMethod === 'bacs' ? 'SEPA / Swift Wire' : 'TRC-20 Wallet'}
+                    {paymentMethod === 'bacs' ? 'SEPA / Swift Wire' : 'TRC20 Wallet'}
                   </span>
                 </div>
 
@@ -322,14 +326,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
                 <button
                   onClick={() => window.print()}
-                  className="px-5 py-3 bg-slate-100 border border-slate-300 text-slate-800 hover:bg-slate-200 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-colors"
+                  className="min-h-[48px] px-5 py-3 bg-slate-100 border border-slate-300 text-slate-800 hover:bg-slate-200 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-colors"
                 >
                   <Printer className="w-4 h-4 text-amber-600" />
                   <span>Print WooCommerce Order Invoice</span>
                 </button>
                 <button
                   onClick={onClose}
-                  className="px-7 py-3 bg-amber-400 text-slate-950 font-bold rounded-xl hover:bg-amber-300 text-xs cursor-pointer shadow-md transition-colors"
+                  className="min-h-[48px] px-7 py-3 bg-amber-400 text-slate-950 font-bold rounded-xl hover:bg-amber-300 text-xs cursor-pointer shadow-md transition-colors"
                 >
                   Continue Shopping
                 </button>
@@ -360,7 +364,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         required
                         value={formData.firstName}
                         onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
+                        className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
                       />
                     </div>
                     <div>
@@ -372,7 +376,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         required
                         value={formData.lastName}
                         onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
+                        className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
@@ -387,7 +391,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       value={formData.companyName}
                       onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                       placeholder="e.g. Feature Film Title / Production Studio"
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
+                      className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
                     />
                   </div>
 
@@ -399,7 +403,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <select
                       value={formData.country}
                       onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors cursor-pointer"
+                      className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors cursor-pointer"
                     >
                       <option value="Germany">Germany (DE)</option>
                       <option value="United Kingdom">United Kingdom (UK)</option>
@@ -427,14 +431,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       placeholder="House number and street name"
                       value={formData.streetAddress}
                       onChange={(e) => setFormData({ ...formData, streetAddress: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors mb-2"
+                      className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors mb-2"
                     />
                     <input
                       type="text"
                       placeholder="Apartment, suite, unit, soundstage (optional)"
                       value={formData.apartment}
                       onChange={(e) => setFormData({ ...formData, apartment: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
+                      className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
                     />
                   </div>
 
@@ -449,7 +453,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         required
                         value={formData.city}
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
+                        className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
                       />
                     </div>
                     <div>
@@ -460,7 +464,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         type="text"
                         value={formData.state}
                         onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
+                        className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
                       />
                     </div>
                     <div>
@@ -472,7 +476,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         required
                         value={formData.postcode}
                         onChange={(e) => setFormData({ ...formData, postcode: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
+                        className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
@@ -488,7 +492,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
+                        className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
                       />
                     </div>
                     <div>
@@ -500,7 +504,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
+                        className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
@@ -515,7 +519,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       value={formData.orderNotes}
                       onChange={(e) => setFormData({ ...formData, orderNotes: e.target.value })}
                       placeholder="Notes about your order, e.g. special notes for soundstage gate or call sheet schedule."
-                      className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors resize-none"
+                      className="w-full min-h-[48px] bg-slate-50 border border-slate-300 rounded-lg px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition-colors resize-none"
                     />
                   </div>
                 </div>
@@ -546,9 +550,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                               <span className="font-semibold text-slate-900 block truncate">
                                 {item.product.name}
                               </span>
-                              <span className="text-[11px] text-amber-800 font-mono font-semibold block">
-                                {pkg.name} · {pkg.bundleValue}
-                              </span>
+                              {pkg && (
+                                <span className="text-[11px] text-amber-800 font-mono font-semibold block">
+                                  {pkg.name} · {pkg.bundleValue}
+                                </span>
+                              )}
                               <span className="text-[11px] text-slate-500 font-mono">
                                 {item.selectedPrintType === '2-sided' ? '2-Sided' : '1-Sided'} · {item.selectedFinish === 'crisp-vault' ? 'Crisp' : 'Weathered'} × {item.quantity}
                               </span>
@@ -567,19 +573,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       <span className="font-bold text-slate-900">£{subtotal.toFixed(2)}</span>
                     </div>
 
-                    {/* Volume Discount */}
-                    {discount.percent > 0 && (
+                    {/* Crypto 15% Discount (USDT TRC20 only) */}
+                    {cryptoDiscount > 0 && (
                       <div className="flex justify-between font-mono text-emerald-700">
-                        <span>Volume Discount ({discount.percent}%):</span>
-                        <span className="font-bold">-£{discount.amount.toFixed(2)}</span>
+                        <span>Crypto Discount (USDT TRC20 · 15%):</span>
+                        <span className="font-bold">-£{cryptoDiscount.toFixed(2)}</span>
                       </div>
                     )}
 
                     {/* Shipping Options */}
                     <div className="pt-2 border-t border-slate-200 space-y-1.5 font-mono">
                       <span className="text-slate-600 block mb-1">Shipping:</span>
-                      <label className="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200 cursor-pointer">
-                        <div className="flex items-center gap-2">
+                      <label className="min-h-[48px] flex items-center justify-between px-3 py-2 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                        <div className="flex items-center gap-2.5">
                           <input
                             type="radio"
                             name="shippingMethod"
@@ -592,8 +598,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         <span className="font-bold text-slate-900">£20.00</span>
                       </label>
 
-                      <label className="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200 cursor-pointer">
-                        <div className="flex items-center gap-2">
+                      <label className="min-h-[48px] flex items-center justify-between px-3 py-2 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                        <div className="flex items-center gap-2.5">
                           <input
                             type="radio"
                             name="shippingMethod"
@@ -624,7 +630,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <div className={`rounded-xl border transition-all ${
                       paymentMethod === 'bacs' ? 'border-amber-400 bg-white shadow-xs' : 'border-slate-200 bg-slate-50/50'
                     }`}>
-                      <label className="flex items-center gap-3 p-3 cursor-pointer">
+                      <label className="min-h-[48px] flex items-center gap-3 p-3 cursor-pointer">
                         <input
                           type="radio"
                           name="paymentMethod"
@@ -646,11 +652,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       )}
                     </div>
 
-                    {/* 2. USDT (Tether Crypto) */}
+                    {/* 2. USDT (Tether Crypto — TRC20 Only, 15% Off) */}
                     <div className={`rounded-xl border transition-all ${
                       paymentMethod === 'usdt' ? 'border-emerald-400 bg-white shadow-xs' : 'border-slate-200 bg-slate-50/50'
                     }`}>
-                      <label className="flex items-center gap-3 p-3 cursor-pointer">
+                      <label className="min-h-[48px] flex items-center gap-3 p-3 cursor-pointer">
                         <input
                           type="radio"
                           name="paymentMethod"
@@ -659,18 +665,21 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           onChange={() => setPaymentMethod('usdt')}
                           className="text-emerald-500 focus:ring-emerald-400 cursor-pointer"
                         />
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <Coins className="w-4 h-4 text-emerald-600" />
                           <span className="text-xs font-bold text-slate-900">USDT (Tether Crypto)</span>
                           <span className="text-[10px] font-mono bg-emerald-100 text-emerald-800 font-semibold px-1.5 py-0.5 rounded">
-                            TRC20 / ERC20
+                            TRC20
+                          </span>
+                          <span className="text-[10px] font-mono bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded">
+                            15% OFF
                           </span>
                         </div>
                       </label>
 
                       {paymentMethod === 'usdt' && (
                         <div className="px-3.5 pb-3.5 text-[11px] text-slate-600 leading-relaxed border-t border-slate-100 pt-2.5">
-                          Pay with USDT (Tether). Fast, secure, and ideal for confidential or emergency soundstage dispatches. Designated deposit wallet details will be provided upon your new order submission.
+                          Pay with USDT (Tether) on the <strong>TRC20</strong> network and save <strong>15%</strong> automatically on your order subtotal. Designated TRC20 deposit wallet details will be provided upon your new order submission.
                         </div>
                       )}
                     </div>
@@ -683,25 +692,25 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenLegal ? onOpenLegal('privacy') : onOpenCompliance()}
-                        className="text-amber-700 underline hover:text-amber-800"
+                        className="text-amber-700 underline hover:text-amber-800 cursor-pointer"
                       >
                         privacy policy
                       </button>.
                     </p>
 
-                    <label className="flex items-start gap-2.5 cursor-pointer text-xs text-slate-700">
+                    <label className="min-h-[48px] flex items-start gap-2.5 py-1.5 cursor-pointer text-xs text-slate-700">
                       <input
                         type="checkbox"
                         checked={termsAccepted}
                         onChange={(e) => setTermsAccepted(e.target.checked)}
-                        className="mt-0.5 text-amber-500 rounded border-slate-300 focus:ring-amber-400 cursor-pointer"
+                        className="mt-0.5 w-4 h-4 text-amber-500 rounded border-slate-300 focus:ring-amber-400 cursor-pointer"
                       />
                       <span>
                         I have read and agree to the website{' '}
                         <button
                           type="button"
                           onClick={() => onOpenLegal ? onOpenLegal('terms') : onOpenCompliance()}
-                          className="text-amber-700 font-semibold underline hover:text-amber-800"
+                          className="text-amber-700 font-semibold underline hover:text-amber-800 cursor-pointer"
                         >
                           terms and conditions
                         </button>{' '}
@@ -714,7 +723,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <button
                     type="submit"
                     disabled={isSubmitting || items.length === 0 || !termsAccepted}
-                    className="w-full py-4 px-4 bg-amber-400 text-slate-950 font-bold text-sm uppercase tracking-wider rounded-xl hover:bg-amber-300 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md hover:shadow-lg active:scale-[0.99] disabled:opacity-50"
+                    className="w-full min-h-[48px] py-4 px-4 bg-amber-400 text-slate-950 font-bold text-sm uppercase tracking-wider rounded-xl hover:bg-amber-300 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md hover:shadow-lg active:scale-[0.99] disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <span>Registering Production Order...</span>

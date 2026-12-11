@@ -242,7 +242,7 @@ export const Header: React.FC<HeaderProps> = ({
           <Link
             to="/shop"
             onClick={closeMenus}
-            className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-950 bg-amber-400 rounded-lg hover:bg-amber-300 transition-all cursor-pointer shadow-xs active:scale-95 whitespace-nowrap"
+            className="hidden sm:flex items-center min-h-[48px] sm:min-h-[44px] gap-1.5 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-950 bg-amber-400 rounded-lg hover:bg-amber-300 transition-all cursor-pointer shadow-xs active:scale-95 whitespace-nowrap"
           >
             <Zap className="w-3.5 h-3.5" />
             <span>Order Now</span>
@@ -252,7 +252,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={() => setIsOpen(true)}
             aria-label={`Open shopping cart with ${itemCount} items`}
-            className="relative flex items-center justify-center min-h-[44px] gap-2 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-900 bg-slate-100 border border-slate-200 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="relative flex items-center justify-center min-w-[48px] min-h-[48px] gap-2 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-900 bg-slate-100 border border-slate-200 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ShoppingBag className="w-4 h-4 text-amber-600" />
             <span className="hidden lg:inline">Cart</span>
@@ -270,7 +270,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Link
               to="/"
               onClick={closeMenus}
-              className={`text-left py-2 px-3 rounded-lg transition-colors ${
+              className={`min-h-[48px] flex items-center text-left py-2.5 px-3 rounded-lg transition-colors ${
                 currentPage === 'home' ? 'bg-amber-50 text-amber-700 font-extrabold' : 'hover:bg-slate-100 text-slate-800'
               }`}
             >
@@ -279,11 +279,11 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Mobile Shop with Collapsible Submenu */}
             <div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-1">
                 <Link
                   to="/shop"
                   onClick={closeMenus}
-                  className={`flex-1 text-left py-2 px-3 rounded-lg transition-colors ${
+                  className={`flex-1 min-h-[48px] flex items-center text-left py-2.5 px-3 rounded-lg transition-colors ${
                     currentPage === 'shop' ? 'bg-amber-50 text-amber-700 font-extrabold' : 'hover:bg-slate-100 text-slate-800'
                   }`}
                 >
@@ -291,40 +291,41 @@ export const Header: React.FC<HeaderProps> = ({
                 </Link>
                 <button
                   type="button"
+                  aria-label="Toggle shop category submenu"
                   onClick={() => setMobileShopSubmenuOpen(!mobileShopSubmenuOpen)}
-                  className="p-2 text-slate-400 hover:text-slate-800"
+                  className="min-w-[48px] min-h-[48px] flex items-center justify-center text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100 cursor-pointer"
                 >
                   <ChevronDown className={`w-4 h-4 transition-transform ${mobileShopSubmenuOpen ? 'rotate-180' : ''}`} />
                 </button>
               </div>
 
               {mobileShopSubmenuOpen && (
-                <div className="pl-4 pr-2 py-2 space-y-1.5 text-xs normal-case border-l-2 border-slate-200 ml-3">
+                <div className="pl-4 pr-2 py-1 space-y-1 text-xs normal-case border-l-2 border-slate-200 ml-3">
                   <Link
                     to="/shop"
                     onClick={closeMenus}
-                    className="block w-full text-left py-1 text-slate-600 hover:text-slate-900"
+                    className="flex items-center min-h-[48px] w-full text-left px-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-50"
                   >
                     • All Products
                   </Link>
                   <Link
                     to="/shop?category=single"
                     onClick={closeMenus}
-                    className="block w-full text-left py-1 text-slate-600 hover:text-slate-900"
+                    className="flex items-center min-h-[48px] w-full text-left px-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-50"
                   >
                     • Prop Money Euro (€5 - €500)
                   </Link>
                   <Link
                     to="/shop?category=prop-money-uk"
                     onClick={closeMenus}
-                    className="block w-full text-left py-1 text-slate-600 hover:text-slate-900"
+                    className="flex items-center min-h-[48px] w-full text-left px-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-50"
                   >
                     • Prop Money UK (£5 - £50)
                   </Link>
                   <Link
                     to="/shop?category=holographic-stickers"
                     onClick={closeMenus}
-                    className="block w-full text-left py-1 text-slate-600 hover:text-slate-900"
+                    className="flex items-center min-h-[48px] w-full text-left px-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-50"
                   >
                     • Holographic Stickers
                   </Link>
@@ -335,7 +336,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Link
               to="/about"
               onClick={closeMenus}
-              className={`text-left py-2 px-3 rounded-lg transition-colors ${
+              className={`min-h-[48px] flex items-center text-left py-2.5 px-3 rounded-lg transition-colors ${
                 currentPage === 'about' ? 'bg-amber-50 text-amber-700 font-extrabold' : 'hover:bg-slate-100 text-slate-800'
               }`}
             >
@@ -344,7 +345,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Link
               to="/contact"
               onClick={closeMenus}
-              className={`text-left py-2 px-3 rounded-lg transition-colors ${
+              className={`min-h-[48px] flex items-center text-left py-2.5 px-3 rounded-lg transition-colors ${
                 currentPage === 'contact' ? 'bg-amber-50 text-amber-700 font-extrabold' : 'hover:bg-slate-100 text-slate-800'
               }`}
             >
@@ -353,7 +354,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Link
               to="/blog"
               onClick={closeMenus}
-              className={`text-left py-2 px-3 rounded-lg transition-colors ${
+              className={`min-h-[48px] flex items-center text-left py-2.5 px-3 rounded-lg transition-colors ${
                 currentPage === 'blog' ? 'bg-amber-50 text-amber-700 font-extrabold' : 'hover:bg-slate-100 text-slate-800'
               }`}
             >
@@ -362,7 +363,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Link
               to="/compliance"
               onClick={closeMenus}
-              className={`flex items-center gap-2 text-left py-2 px-3 rounded-lg transition-colors ${
+              className={`min-h-[48px] flex items-center gap-2 text-left py-2.5 px-3 rounded-lg transition-colors ${
                 currentPage === 'compliance' ? 'bg-amber-50 text-amber-700 font-extrabold' : 'hover:bg-slate-100 text-emerald-700'
               }`}
             >
@@ -375,14 +376,14 @@ export const Header: React.FC<HeaderProps> = ({
             <Link
               to="/shop"
               onClick={closeMenus}
-              className="w-full py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              className="w-full min-h-[48px] py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
               <Zap className="w-4 h-4" />
               <span>Order Now</span>
             </Link>
             <a
               href="tel:+61480802872"
-              className="w-full py-2.5 min-h-[44px] bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 text-center"
+              className="w-full py-2.5 min-h-[48px] bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 text-center"
             >
               <Phone className="w-3.5 h-3.5 text-amber-600" />
               <span>Direct Call: +61 480 802 872</span>
@@ -391,7 +392,7 @@ export const Header: React.FC<HeaderProps> = ({
               href="https://wa.me/61480802872"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2.5 min-h-[44px] bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 text-center"
+              className="w-full py-2.5 min-h-[48px] bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 text-center"
             >
               <span>WhatsApp Live Chat: +61 480 802 872</span>
             </a>

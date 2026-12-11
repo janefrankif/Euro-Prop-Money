@@ -173,11 +173,11 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             {onOpenCompliance && (
               <button
                 onClick={onOpenCompliance}
-                className="px-4 py-2 text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                className="min-h-[48px] inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
               >
                 Legal Framework
               </button>
@@ -185,7 +185,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
             {onOpenQuote && (
               <button
                 onClick={onOpenQuote}
-                className="px-4 py-2 text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg transition-colors cursor-pointer shadow-xs"
+                className="min-h-[48px] inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg transition-colors cursor-pointer shadow-xs"
               >
                 Request Studio Quote
               </button>

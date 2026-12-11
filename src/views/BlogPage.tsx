@@ -60,7 +60,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, onReadPost }
   };
 
   return (
-    <div className="w-full bg-white min-h-screen py-10 lg:py-16 text-slate-900">
+    <div className="w-full bg-white min-h-screen py-10 lg:py-16 text-slate-900 overflow-x-hidden">
       <script
         id="blog-json-ld"
         type="application/ld+json"
@@ -106,7 +106,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, onReadPost }
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer capitalize ${
+              className={`min-h-[48px] px-4 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer capitalize flex items-center justify-center ${
                 selectedCategory === cat
                   ? 'bg-amber-400 text-slate-950 font-bold shadow-xs'
                   : 'bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200'
@@ -119,7 +119,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, onReadPost }
 
         {/* Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {filteredPosts.map((post) => (
+          {filteredPosts.map((post, idx) => (
             <article
               key={post.id}
               onClick={() => onReadPost(post)}
@@ -127,11 +127,12 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, onReadPost }
             >
               <div>
                 {post.image && (
-                  <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-slate-950">
+                  <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
                     <Image
                       src={post.image}
                       alt={post.title}
                       fill
+                      priority={idx < 2}
                       sizes="(max-width: 768px) 100vw, 50vw"
                       referrerPolicy="no-referrer"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"

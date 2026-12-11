@@ -43,12 +43,12 @@ ITEMS:
 ${items.map((i) => {
   const pkg = getCartItemPackage(i);
   const price = getCartItemUnitPrice(i);
-  return `- ${i.quantity}x ${i.product.name} [${pkg.name} - ${pkg.bundleValue}] (${i.selectedPrintType}, ${i.selectedFinish}) @ £${price.toFixed(2)} = £${(i.quantity * price).toFixed(2)}`;
+  const pkgText = pkg ? ` [${pkg.name} - ${pkg.bundleValue}]` : '';
+  return `- ${i.quantity}x ${i.product.name}${pkgText} (${i.selectedPrintType}, ${i.selectedFinish}) @ £${price.toFixed(2)} = £${(i.quantity * price).toFixed(2)}`;
 }).join('\n')}
 
 Subtotal: £${subtotal.toFixed(2)}
-Volume Discount (${discount.percent}%): -£${discount.amount.toFixed(2)}
-Total Amount: £${total.toFixed(2)}
+${discount.percent > 0 ? `Discount (${discount.percent}%): -£${discount.amount.toFixed(2)}\n` : ''}Total Amount: £${total.toFixed(2)}
 Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
     `.trim();
 
@@ -78,7 +78,7 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
             items: items.map((i) => {
               const pkg = getCartItemPackage(i);
               return {
-                name: `${i.product.name} (${pkg.name} · ${pkg.bundleValue})`,
+                name: pkg ? `${i.product.name} (${pkg.name} · ${pkg.bundleValue})` : i.product.name,
                 quantity: i.quantity,
                 price: getCartItemUnitPrice(i),
                 finish: i.selectedFinish,
@@ -113,14 +113,14 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
           <button
             onClick={onClose}
             aria-label="Close quote modal"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+            className="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Modal Content */}
-        <div className="p-6 overflow-y-auto space-y-6">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-6">
           {/* Header Form Fields */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
             <div>
@@ -129,7 +129,7 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
                 type="text"
                 value={formData.productionTitle}
                 onChange={(e) => setFormData({ ...formData, productionTitle: e.target.value })}
-                className="w-full bg-white border border-slate-300 rounded p-2 text-slate-900 font-sans focus:outline-none focus:border-amber-500"
+                className="w-full min-h-[48px] bg-white border border-slate-300 rounded px-3 py-2 text-slate-900 font-sans focus:outline-none focus:border-amber-500"
               />
             </div>
             <div>
@@ -138,7 +138,7 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
                 type="text"
                 value={formData.productionCompany}
                 onChange={(e) => setFormData({ ...formData, productionCompany: e.target.value })}
-                className="w-full bg-white border border-slate-300 rounded p-2 text-slate-900 font-sans focus:outline-none focus:border-amber-500"
+                className="w-full min-h-[48px] bg-white border border-slate-300 rounded px-3 py-2 text-slate-900 font-sans focus:outline-none focus:border-amber-500"
               />
             </div>
             <div>
@@ -147,7 +147,7 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
                 type="text"
                 value={formData.requesterName}
                 onChange={(e) => setFormData({ ...formData, requesterName: e.target.value })}
-                className="w-full bg-white border border-slate-300 rounded p-2 text-slate-900 font-sans focus:outline-none focus:border-amber-500"
+                className="w-full min-h-[48px] bg-white border border-slate-300 rounded px-3 py-2 text-slate-900 font-sans focus:outline-none focus:border-amber-500"
               />
             </div>
             <div>
@@ -156,7 +156,7 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
                 type="date"
                 value={formData.callSheetDate}
                 onChange={(e) => setFormData({ ...formData, callSheetDate: e.target.value })}
-                className="w-full bg-white border border-slate-300 rounded p-2 text-slate-900 font-sans focus:outline-none focus:border-amber-500"
+                className="w-full min-h-[48px] bg-white border border-slate-300 rounded px-3 py-2 text-slate-900 font-sans focus:outline-none focus:border-amber-500"
               />
             </div>
           </div>
@@ -197,9 +197,11 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
                         <tr key={idx}>
                           <td className="py-2.5 font-medium text-slate-900">
                             {item.product.name}
-                            <span className="block text-[10px] text-amber-800 font-semibold">
-                              {pkg.name} · {pkg.bundleValue}
-                            </span>
+                            {pkg && (
+                              <span className="block text-[10px] text-amber-800 font-semibold">
+                                {pkg.name} · {pkg.bundleValue}
+                              </span>
+                            )}
                           </td>
                           <td className="py-2.5 text-center text-[11px] text-slate-600">
                             {item.selectedPrintType} · {item.selectedFinish}
@@ -261,7 +263,7 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
             <button
               onClick={handleEmailQuote}
               disabled={isSubmittingPo || items.length === 0}
-              className="px-4 py-2.5 bg-slate-900 border border-slate-800 text-amber-400 hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              className="min-h-[48px] px-4 bg-slate-900 border border-slate-800 text-amber-400 hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
               {poSent ? (
                 <>
@@ -278,7 +280,7 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
 
             <button
               onClick={handleCopyQuote}
-              className="px-4 py-2.5 bg-slate-100 border border-slate-300 text-slate-800 hover:bg-slate-200 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              className="min-h-[48px] px-4 bg-slate-100 border border-slate-300 text-slate-800 hover:bg-slate-200 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
               {copied ? (
                 <>
@@ -295,7 +297,7 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
 
             <button
               onClick={() => window.print()}
-              className="px-5 py-2.5 bg-amber-400 text-slate-950 font-bold rounded-lg hover:bg-amber-300 text-xs flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              className="min-h-[48px] px-5 bg-amber-400 text-slate-950 font-bold rounded-lg hover:bg-amber-300 text-xs flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print Official Studio PO</span>

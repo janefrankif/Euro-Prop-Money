@@ -1,22 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --font-comic: var(--font-comic-neue), "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  --font-comic: var(--font-comic-neue), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-comic-neue), system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   :root {
-    --font-sans: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive, sans-serif;
-    --font-mono: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive, monospace;
-    font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive, sans-serif;
+    --font-sans: var(--font-comic-neue), system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font-comic-neue), ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--font-comic-neue), system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    overflow-x: hidden;
   }
 
   *, *::before, *::after {
-    font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive, sans-serif;
+    font-family: var(--font-comic-neue), system-ui, -apple-system, sans-serif;
   }
 
   body {
-    font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive, sans-serif;
+    font-family: var(--font-comic-neue), system-ui, -apple-system, sans-serif;
     background-color: #ffffff;
     color: #0f172a;
     overflow-x: hidden;

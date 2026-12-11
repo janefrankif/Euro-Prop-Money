@@ -14,14 +14,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
-  title: 'Prop Money Euro | Cinema & Film Prop Banknote Stacks',
+  title: 'Prop Money UK & Prop Money Euro | Cinema Prop Banknotes',
   description:
-    'Buy realistic prop money euro notes certified under ECB Decision 2013/10. High-definition 8K non-reflective prop banknote stacks for movie sets, music videos, and TV productions.',
+    'Order studio-grade prop money UK (£5–£50) and prop money euro (€5–€500). ECB 2013/10 & Bank of England compliant 8K film currency stacks with 24H dispatch.',
   keywords: [
+    'prop money uk',
     'prop money euro',
+    'buy prop money uk',
+    'uk prop money',
+    'british prop money',
+    'pound sterling prop money',
+    '5 pound prop money',
+    '10 pound prop money',
+    '20 pound prop money',
+    '50 pound prop money',
     'euro prop money',
-    'prop money euro kaufen',
-    'fake money euro kaufen',
     'buy prop money euro online',
     'prop euros',
     'fake money euro',
@@ -29,25 +36,16 @@ export const metadata: Metadata = {
     'buy prop money euro',
     'fake euro prop money',
     'buy prop money online',
-    'cheap prop money',
     'fake cash stacks',
     'fake cash bundles',
-    'fake euro money prop',
     'european prop money',
     'is prop money legal',
-    'is it illegal to buy prop money',
-    'is prop money counterfeit',
     '20 euro prop money',
     '50 euro prop money',
     '100 euro prop money',
     '500 euro prop money',
-    'prop money euro with hologram',
     'prop money euro realistic',
-    'prop money euro real size',
-    'euro prop money realistic',
-    'where to buy prop money euro',
-    'prop money euro shop',
-    'prop money euro real',
+    'prop money uk realistic',
   ],
   icons: {
     icon: '/favicon.svg',
@@ -56,28 +54,28 @@ export const metadata: Metadata = {
     google: 'UEEy6AntodYzc7Vc6Zcl5rtaQat9YfgYObO1YM23xrM',
   },
   openGraph: {
-    title: 'Prop Money Euro | Cinema & Film Prop Banknote Stacks',
+    title: 'Prop Money UK & Prop Money Euro | Cinema Prop Banknotes',
     description:
-      'Cinema-grade, legally compliant Euro prop currency bundles, stacks, and production bags for film studios, directors, and content creators.',
+      'Studio-grade prop money UK (£5–£50) and prop money euro (€5–€500) bundles calibrated for 8K film studios, TV sets, and music video productions.',
     type: 'website',
     images: [
       {
         url: '/hero_cover_hd.jpg',
         width: 1200,
         height: 630,
-        alt: 'prop money euro',
+        alt: 'prop money uk and prop money euro',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Prop Money Euro | Cinema & Film Prop Banknote Stacks',
+    title: 'Prop Money UK & Prop Money Euro | Cinema Prop Banknotes',
     description:
-      'Cinema-grade, legally compliant Euro prop currency bundles, stacks, and production bags for film studios, directors, and content creators.',
+      'Studio-grade prop money UK (£5–£50) and prop money euro (€5–€500) bundles calibrated for 8K film studios and television productions.',
     images: [
       {
         url: '/hero_cover_hd.jpg',
-        alt: 'prop money euro',
+        alt: 'prop money uk and prop money euro',
       },
     ],
   },
@@ -114,16 +112,17 @@ export default function RootLayout({
         addressRegion: 'Berlin-Bezirk Friedrichshain-Kreuzberg',
         addressCountry: 'DE',
       },
+      areaServed: ['United Kingdom', 'European Union', 'Germany', 'France', 'Worldwide'],
       description:
-        'Specialist European supplier of realistic, camera-calibrated Euro prop currency bundles and stunt money for television and motion pictures.',
+        'Specialist supplier of realistic, camera-calibrated Prop Money UK (£5–£50) and Prop Money Euro (€5–€500) stacks and stunt currency for television and motion pictures.',
     },
   ];
 
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className={`dark scroll-smooth overflow-x-hidden ${comicNeue.variable}`} suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${comicNeue.variable} ${comicNeue.className} bg-white text-slate-900 antialiased selection:bg-amber-400 selection:text-slate-950 overflow-x-hidden`}
+        className={`${comicNeue.className} bg-white text-slate-900 antialiased selection:bg-amber-400 selection:text-slate-950 overflow-x-hidden`}
       >
         <script
           id="ld-json"

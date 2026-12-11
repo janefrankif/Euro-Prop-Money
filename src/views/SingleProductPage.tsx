@@ -58,23 +58,36 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
   const [imageError, setImageError] = useState(false);
   const [reviewFeedback, setReviewFeedback] = useState(false);
 
-  // Gallery simulation angles
-  const galleryViews = [
-    { label: 'Front Stack View', note: 'Studio Camera Lighting' },
-    { label: 'Paper Strap & Edge', note: '100 Notes Stack Profile' },
-    { label: 'Reverse Print / Core', note: product.printType === '2-sided' ? 'Full 2-Sided High Definition' : '1-Sided Stunt Core' },
-    { label: 'Compliance Macro', note: 'Official Specimen Markings' },
-  ];
+  // Build gallery list dynamically so products with 4+ images display all unique photos
+  const rawImages = [product.image, ...(product.gallery || [])];
+  const galleryItems =
+    rawImages.length >= 4
+      ? rawImages.map((src, idx) => ({
+          src,
+          label: idx === 0 ? 'Main View' : `Gallery View ${idx + 1}`,
+        }))
+      : [
+          { src: product.image, label: 'Front Stack View' },
+          { src: product.gallery?.[0] || product.image, label: 'Paper Strap & Edge' },
+          { src: product.gallery?.[1] || product.gallery?.[0] || product.image, label: 'Reverse Print / Core' },
+          { src: product.gallery?.[0] || product.image, label: 'Compliance Macro' },
+        ];
+
+  const activeGalleryItem = galleryItems[activeImageIndex] || galleryItems[0];
+
+  const hasPackages = product.coreCategory !== 'holographic-stickers';
+  const activeUnitPrice = hasPackages ? selectedPackage.price : product.price;
+  const activePriceLabel = hasPackages ? selectedPackage.priceLabel : `£${product.price.toFixed(2)}`;
 
   const handleAddToCart = () => {
-    addItem(product, quantity, product.printType, product.finish, selectedPackage);
+    addItem(product, quantity, product.printType, product.finish, hasPackages ? selectedPackage : undefined);
     setAddedAnimation(true);
     setIsOpen(true);
     setTimeout(() => setAddedAnimation(false), 2000);
   };
 
   const handleBuyNow = () => {
-    addItem(product, quantity, product.printType, product.finish, selectedPackage);
+    addItem(product, quantity, product.printType, product.finish, hasPackages ? selectedPackage : undefined);
     onOpenCheckout();
   };
 
@@ -101,7 +114,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
   };
 
   return (
-    <div className="w-full bg-white text-slate-900 min-h-screen">
+    <div className="w-full bg-white text-slate-900 min-h-screen overflow-x-hidden">
       {/* 1. WooCommerce Breadcrumbs Bar */}
       <div className="w-full border-b border-slate-200 bg-slate-50/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -225,16 +238,8 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
               {/* Product Image */}
               {!imageError ? (
                 <Image
-                  src={
-                    activeImageIndex === 1 && product.gallery && product.gallery[0]
-                      ? product.gallery[0]
-                      : activeImageIndex === 2 && product.gallery && product.gallery[1]
-                      ? product.gallery[1]
-                      : activeImageIndex === 3 && product.gallery && product.gallery[0]
-                      ? product.gallery[0]
-                      : product.image
-                  }
-                  alt={product.name}
+                  src={activeGalleryItem.src}
+                  alt={`${product.name} - ${activeGalleryItem.label}`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 58vw"
@@ -276,10 +281,10 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
               </div>
 
               {/* Camera Simulation Controls Pill */}
-              <div className="absolute top-4 right-4 z-10 flex items-center bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-lg p-1 text-xs font-mono">
+              <div className="absolute top-3 right-3 z-10 flex items-center bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-lg p-1 text-xs font-mono">
                 <button
                   onClick={() => setLensMode('standard')}
-                  className={`px-2.5 py-1 rounded text-[11px] transition-colors cursor-pointer ${
+                  className={`min-h-[48px] sm:min-h-[34px] px-2.5 py-1 rounded text-[11px] transition-colors cursor-pointer flex items-center ${
                     lensMode === 'standard' ? 'bg-amber-400 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'
                   }`}
                   title="Standard Daylight 5600K lighting"
@@ -288,7 +293,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                 </button>
                 <button
                   onClick={() => setLensMode('tungsten')}
-                  className={`px-2.5 py-1 rounded text-[11px] transition-colors cursor-pointer ${
+                  className={`min-h-[48px] sm:min-h-[34px] px-2.5 py-1 rounded text-[11px] transition-colors cursor-pointer flex items-center ${
                     lensMode === 'tungsten' ? 'bg-amber-400 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'
                   }`}
                   title="Tungsten 3200K cinema light test (Anti-glare verification)"
@@ -297,7 +302,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                 </button>
                 <button
                   onClick={() => setLensMode('macro')}
-                  className={`px-2.5 py-1 rounded text-[11px] transition-colors cursor-pointer ${
+                  className={`min-h-[48px] sm:min-h-[34px] px-2.5 py-1 rounded text-[11px] transition-colors cursor-pointer flex items-center ${
                     lensMode === 'macro' ? 'bg-amber-400 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'
                   }`}
                   title="Macro Optical Zoom (Inspect micro-text & paper grain)"
@@ -316,45 +321,34 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             </div>
 
             {/* Thumbnail Gallery Navigation */}
-            <div className="grid grid-cols-4 gap-3">
-              {galleryViews.map((view, idx) => {
-                const thumbImg = 
-                  idx === 1 && product.gallery && product.gallery[0]
-                    ? product.gallery[0]
-                    : idx === 2 && product.gallery && product.gallery[1]
-                    ? product.gallery[1]
-                    : idx === 3 && product.gallery && product.gallery[0]
-                    ? product.gallery[0]
-                    : product.image;
-
-                return (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveImageIndex(idx)}
-                    className={`p-2 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between overflow-hidden ${
-                      activeImageIndex === idx
-                        ? 'bg-amber-50/70 border-amber-400 ring-1 ring-amber-400/50 shadow-2xs'
-                        : 'bg-slate-50 border-slate-200 hover:border-slate-300'
+            <div className={`grid gap-3 ${galleryItems.length > 4 ? 'grid-cols-3 sm:grid-cols-5 lg:grid-cols-6' : 'grid-cols-4'}`}>
+              {galleryItems.map((view, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setActiveImageIndex(idx)}
+                  className={`min-h-[48px] p-2 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between overflow-hidden ${
+                    activeImageIndex === idx
+                      ? 'bg-amber-50/70 border-amber-400 ring-1 ring-amber-400/50 shadow-2xs'
+                      : 'bg-slate-50 border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  <div
+                    className={`relative w-full aspect-[4/3] rounded-lg overflow-hidden mb-1.5 ${
+                      product.coreCategory === 'prop-money-uk' ? 'bg-white border border-slate-200' : 'bg-slate-950'
                     }`}
                   >
-                    <div
-                      className={`relative w-full h-12 rounded-lg overflow-hidden mb-1.5 ${
-                        product.coreCategory === 'prop-money-uk' ? 'bg-white border border-slate-200' : 'bg-slate-950'
-                      }`}
-                    >
-                      <Image
-                        src={thumbImg}
-                        alt={view.label}
-                        fill
-                        sizes="120px"
-                        referrerPolicy="no-referrer"
-                        className={product.coreCategory === 'prop-money-uk' ? 'object-contain p-0.5' : 'object-cover'}
-                      />
-                    </div>
-                    <span className="text-[10px] font-bold text-slate-900 block truncate">{view.label}</span>
-                  </button>
-                );
-              })}
+                    <Image
+                      src={view.src}
+                      alt={view.label}
+                      fill
+                      sizes="(max-width: 640px) 28vw, 140px"
+                      referrerPolicy="no-referrer"
+                      className={product.coreCategory === 'prop-money-uk' ? 'object-contain p-0.5' : 'object-cover'}
+                    />
+                  </div>
+                  <span className="text-[10px] font-bold text-slate-900 block truncate">{view.label}</span>
+                </button>
+              ))}
             </div>
 
             {/* Studio Prop Guarantee Card */}
@@ -385,7 +379,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                 <span className="text-slate-300">·</span>
                 <span className="text-slate-600 font-medium">{product.printType === '2-sided' ? 'Full 2-Sided' : '1-Sided Stunt'}</span>
                 <span className="text-slate-300">·</span>
-                <span className="text-slate-600 font-semibold">{product.billsPerUnit} Banknotes</span>
+                <span className="text-slate-600 font-semibold">{product.billsPerUnit} {product.unitLabel || 'Banknotes'}</span>
               </div>
 
               {/* Product Title (H1 for SEO & WooCommerce) */}
@@ -417,14 +411,16 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                 <div>
                   <div className="flex items-baseline gap-2.5 flex-wrap">
                     <span className="text-3xl font-black text-slate-950 font-mono tabular-nums">
-                      {selectedPackage.priceLabel}
+                      {activePriceLabel}
                     </span>
                     <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-                      {selectedPackage.bundleValue}
+                      {hasPackages ? selectedPackage.bundleValue : product.faceValue}
                     </span>
                   </div>
                   <span className="text-xs text-slate-500 block font-mono mt-1">
-                    {selectedPackage.name} · Choose package before checking out
+                    {hasPackages
+                      ? `${selectedPackage.name} · Choose package before checking out`
+                      : `${product.billsPerUnit} ${product.unitLabel || 'Stickers'} · Studio Foil Pack`}
                   </span>
                 </div>
 
@@ -439,17 +435,21 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                 </div>
               </div>
 
-              <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600 font-mono">
-                <span>Base Stack Equivalent:</span>
-                <span className="text-slate-900 font-bold">{product.faceValue} (From £{product.price.toFixed(2)})</span>
-              </div>
+              {hasPackages && (
+                <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600 font-mono">
+                  <span>Base Stack Equivalent:</span>
+                  <span className="text-slate-900 font-bold">{product.faceValue} (From £{product.price.toFixed(2)})</span>
+                </div>
+              )}
             </div>
 
-            {/* Package & Bundle Value 4-Option Selector */}
-            <PackageSelector
-              selectedPackageId={selectedPackage.id}
-              onSelect={setSelectedPackage}
-            />
+            {/* Package & Bundle Value 4-Option Selector (Prop Banknote Stacks Only) */}
+            {hasPackages && (
+              <PackageSelector
+                selectedPackageId={selectedPackage.id}
+                onSelect={setSelectedPackage}
+              />
+            )}
 
             {/* Short Narrative Description */}
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -480,25 +480,26 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             <div className="space-y-3 pt-2">
               <div className="flex items-center gap-3">
                 {/* Quantity Stepper */}
-                <div className="flex items-center border border-slate-300 bg-white rounded-lg overflow-hidden h-12 shadow-2xs">
+                <div className="flex items-center border border-slate-300 bg-white rounded-lg overflow-hidden min-h-[48px] shadow-2xs">
                   <button
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Decrease quantity"
-                    className="w-10 h-full flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer text-lg font-bold"
+                    className="w-12 h-12 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer text-lg font-bold"
                   >
                     -
                   </button>
                   <input
                     type="number"
                     min="1"
+                    aria-label="Quantity"
                     value={quantity}
                     onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
-                    className="w-12 h-full bg-transparent text-center font-mono font-bold text-slate-900 text-base focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    className="w-12 h-12 bg-transparent text-center font-mono font-bold text-slate-900 text-base focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   />
                   <button
                     onClick={() => setQuantity((q) => q + 1)}
                     aria-label="Increase quantity"
-                    className="w-10 h-full flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer text-lg font-bold"
+                    className="w-12 h-12 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer text-lg font-bold"
                   >
                     +
                   </button>
@@ -508,7 +509,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                 <button
                   onClick={handleAddToCart}
                   disabled={addedAnimation}
-                  className={`flex-1 h-12 rounded-lg font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md ${
+                  className={`flex-1 min-h-[48px] h-12 rounded-lg font-bold uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md ${
                     addedAnimation
                       ? 'bg-emerald-600 text-white font-black'
                       : 'bg-amber-400 hover:bg-amber-300 text-slate-950 active:scale-[0.98]'
@@ -522,17 +523,17 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                   ) : (
                     <>
                       <ShoppingBag className="w-5 h-5 stroke-[2.5]" />
-                      <span>Add to Cart · £{(selectedPackage.price * quantity).toFixed(2)}</span>
+                      <span>Add to Cart · £{(activeUnitPrice * quantity).toFixed(2)}</span>
                     </>
                   )}
                 </button>
               </div>
 
               {/* Express Checkout / Buy Now */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   onClick={handleBuyNow}
-                  className="w-full h-11 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                  className="w-full min-h-[48px] h-12 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <Zap className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                   <span>Express Checkout</span>
@@ -540,7 +541,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
 
                 <button
                   onClick={onOpenQuote}
-                  className="w-full h-11 bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 font-mono text-xs uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer border border-slate-300 shadow-2xs"
+                  className="w-full min-h-[48px] h-12 bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 font-mono text-xs uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer border border-slate-300 shadow-2xs"
                 >
                   <FileText className="w-3.5 h-3.5 text-slate-500" />
                   <span>Generate PO Requisition</span>
@@ -598,7 +599,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
           <div className="flex flex-wrap items-center gap-2 sm:gap-4 border-b border-slate-200 pb-px font-mono text-xs sm:text-sm font-bold">
             <button
               onClick={() => setActiveTab('description')}
-              className={`pb-4 px-2 sm:px-4 border-b-2 transition-all cursor-pointer uppercase ${
+              className={`min-h-[48px] flex items-center pb-3 pt-2 px-3 sm:px-4 border-b-2 transition-all cursor-pointer uppercase ${
                 activeTab === 'description'
                   ? 'border-amber-500 text-amber-700'
                   : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -608,7 +609,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('specifications')}
-              className={`pb-4 px-2 sm:px-4 border-b-2 transition-all cursor-pointer uppercase ${
+              className={`min-h-[48px] flex items-center pb-3 pt-2 px-3 sm:px-4 border-b-2 transition-all cursor-pointer uppercase ${
                 activeTab === 'specifications'
                   ? 'border-amber-500 text-amber-700'
                   : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -618,7 +619,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('compliance')}
-              className={`pb-4 px-2 sm:px-4 border-b-2 transition-all cursor-pointer uppercase ${
+              className={`min-h-[48px] flex items-center pb-3 pt-2 px-3 sm:px-4 border-b-2 transition-all cursor-pointer uppercase ${
                 activeTab === 'compliance'
                   ? 'border-amber-500 text-amber-700'
                   : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -628,7 +629,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('reviews')}
-              className={`pb-4 px-2 sm:px-4 border-b-2 transition-all cursor-pointer uppercase ${
+              className={`min-h-[48px] flex items-center pb-3 pt-2 px-3 sm:px-4 border-b-2 transition-all cursor-pointer uppercase ${
                 activeTab === 'reviews'
                   ? 'border-amber-500 text-amber-700'
                   : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -638,7 +639,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('shipping')}
-              className={`pb-4 px-2 sm:px-4 border-b-2 transition-all cursor-pointer uppercase ${
+              className={`min-h-[48px] flex items-center pb-3 pt-2 px-3 sm:px-4 border-b-2 transition-all cursor-pointer uppercase ${
                 activeTab === 'shipping'
                   ? 'border-amber-500 text-amber-700'
                   : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -801,7 +802,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                   </div>
                   <button
                     onClick={onOpenCompliance}
-                    className="px-4 py-2 bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-amber-300 transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+                    className="min-h-[48px] px-4 py-2 bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-amber-300 transition-colors cursor-pointer whitespace-nowrap shadow-xs"
                   >
                     View ECB Legal Page
                   </button>
@@ -830,7 +831,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                       setReviewFeedback(true);
                       setTimeout(() => setReviewFeedback(false), 4000);
                     }}
-                    className="px-4 py-2 bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors cursor-pointer border border-slate-300 shadow-2xs"
+                    className="min-h-[48px] px-4 py-2 bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors cursor-pointer border border-slate-300 shadow-2xs"
                   >
                     Write a Studio Review
                   </button>
@@ -945,7 +946,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
 
             <button
               onClick={() => onNavigateShop('all')}
-              className="text-xs font-mono uppercase font-bold text-amber-700 hover:text-amber-800 transition-colors cursor-pointer flex items-center gap-1"
+              className="min-h-[48px] text-xs font-mono uppercase font-bold text-amber-700 hover:text-amber-800 transition-colors cursor-pointer flex items-center gap-1"
             >
               <span>View Full Catalog</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -983,7 +984,9 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
           <div className="truncate">
             <span className="text-xs font-bold text-slate-900 block truncate">{product.name}</span>
             <span className="text-xs font-mono font-bold text-amber-700">
-              {selectedPackage.priceLabel} · {selectedPackage.bundleValue}
+              {hasPackages
+                ? `${selectedPackage.priceLabel} · ${selectedPackage.bundleValue}`
+                : `${activePriceLabel} · ${product.faceValue}`}
             </span>
           </div>
         </div>

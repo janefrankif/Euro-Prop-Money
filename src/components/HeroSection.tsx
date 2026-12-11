@@ -19,7 +19,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* 1. Full-Cover Hero Background Image via Next.js <Image> with fill & priority */}
       <Image
         src={heroCoverLocal}
-        alt="prop money euro"
+        alt="prop money uk and prop money euro studio stacks"
         fill
         priority
         sizes="100vw"
@@ -45,12 +45,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* H1 Main Title */}
         <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-3 sm:mb-4 drop-shadow-md max-w-3xl text-balance">
-          Realistic Euro Prop Money for Film & AI Content Creators
+          Realistic Prop Money UK &amp; Prop Money Euro for Film &amp; AI Studios
         </h1>
 
         {/* Tagline */}
         <p className="text-xs sm:text-sm md:text-base lg:text-lg text-slate-200 leading-relaxed max-w-2xl mb-4 sm:mb-6 font-normal drop-shadow-sm">
-          High-definition, camera-calibrated Euro prop currency bundles and cinematic stacks. Engineered for 8K digital cinema cameras, LED volume stages, and generative AI production with non-reflective matte finish and official safe harbor markings.
+          High-definition, camera-calibrated Prop Money UK (£5–£50) and Prop Money Euro (€5–€500) stacks. Engineered for 8K digital cinema cameras, LED volume stages, and generative AI production with non-reflective matte finish and Bank of England &amp; ECB safe harbor markings.
         </p>
 
         {/* Action Buttons */}
@@ -74,11 +74,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Invoicing & Compliance Note */}
         {onOpenCompliance && (
-          <div className="flex items-center justify-center gap-2 text-[11px] sm:text-xs text-slate-300 mb-4 sm:mb-5">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] sm:text-xs text-slate-300 mb-3 sm:mb-4">
             <span>Need official studio invoicing or VAT-exempt billing?</span>
             <button
               onClick={onOpenCompliance}
-              className="text-amber-400 underline underline-offset-4 hover:text-amber-300 font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center min-h-[48px] px-2 text-amber-400 underline underline-offset-4 hover:text-amber-300 font-semibold transition-colors cursor-pointer"
             >
               View Legal ECB Framework
             </button>

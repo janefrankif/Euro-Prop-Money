@@ -16,7 +16,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({
   onOpenQuote,
 }) => {
   return (
-    <div className="w-full bg-white min-h-screen py-10 lg:py-16 text-slate-900">
+    <div className="w-full bg-white min-h-screen py-10 lg:py-16 text-slate-900 overflow-x-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-6">
@@ -139,7 +139,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({
               </p>
               <button
                 onClick={() => window.print()}
-                className="w-full py-3 px-4 bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-amber-300 transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                className="w-full min-h-[48px] py-3 px-4 bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-amber-300 transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print Official Clearance Pass</span>
@@ -155,7 +155,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({
               </p>
               <button
                 onClick={onOpenQuote}
-                className="w-full py-2.5 px-3 bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
+                className="w-full min-h-[48px] py-2.5 px-3 bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
               >
                 <FileText className="w-3.5 h-3.5 text-amber-600" />
                 <span>Generate Production PO</span>
