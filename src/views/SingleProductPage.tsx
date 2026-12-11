@@ -162,9 +162,11 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             '@context': 'https://schema.org',
             '@type': 'Product',
             name: product.name,
-            image: [product.image, ...(product.gallery || [])],
+            image: [product.image, ...(product.gallery || [])].map((img) =>
+              img.startsWith('http') ? img : `https://europropmoney.de${img}`
+            ),
             description: product.description,
-            sku: product.id,
+            sku: `EPM-${product.id.toUpperCase()}`,
             brand: {
               '@type': 'Brand',
               name: 'CINE EURO',
@@ -174,13 +176,20 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
               url: `https://europropmoney.de/products/${product.slug || product.id}`,
               priceCurrency: 'GBP',
               price: product.price.toFixed(2),
+              priceValidUntil: '2027-12-31',
               availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
               itemCondition: 'https://schema.org/NewCondition',
+              seller: {
+                '@type': 'Organization',
+                name: 'Euro Prop Money EU',
+              },
             },
             aggregateRating: {
               '@type': 'AggregateRating',
               ratingValue: '5.0',
               reviewCount: '48',
+              bestRating: '5',
+              worstRating: '1',
             },
           }),
         }}
@@ -568,7 +577,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             {/* WooCommerce Meta Details */}
             <div className="pt-4 border-t border-slate-200 text-xs font-mono text-slate-500 space-y-1">
               <div>
-                <span className="text-slate-500 font-semibold">SKU:</span> EPM-EUR-{product.slug}
+                <span className="text-slate-500 font-semibold">SKU:</span> EPM-{product.id.toUpperCase()}
               </div>
               <div>
                 <span className="text-slate-500 font-semibold">CATEGORY:</span>{' '}

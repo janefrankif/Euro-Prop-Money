@@ -154,8 +154,8 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const shopItemListJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Euro Prop Money Banknotes Catalog',
-    description: 'ECB 2013/10 certified prop banknotes for movie sets, music videos, and film productions.',
+    name: 'Prop Money UK & Prop Money Euro Catalog',
+    description: 'ECB 2013/10 & Bank of England compliant prop banknotes and holographic stickers for film and TV sets.',
     numberOfItems: PRODUCTS.length,
     itemListElement: PRODUCTS.map((product, index) => ({
       '@type': 'ListItem',
@@ -164,12 +164,19 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         '@type': 'Product',
         name: product.name,
         url: `https://europropmoney.de/products/${product.slug || product.id}`,
-        image: product.image,
+        image: product.image.startsWith('http')
+          ? product.image
+          : `https://europropmoney.de${product.image}`,
         offers: {
           '@type': 'Offer',
-          priceCurrency: 'EUR',
+          priceCurrency: 'GBP',
           price: product.price.toFixed(2),
+          priceValidUntil: '2027-12-31',
           availability: 'https://schema.org/InStock',
+          seller: {
+            '@type': 'Organization',
+            name: 'Euro Prop Money EU',
+          },
         },
       },
     })),

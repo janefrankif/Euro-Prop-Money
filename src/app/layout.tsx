@@ -11,9 +11,6 @@ const comicNeue = Comic_Neue({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://europropmoney.de'),
-  alternates: {
-    canonical: '/',
-  },
   title: 'Prop Money UK & Prop Money Euro | Cinema Prop Banknotes',
   description:
     'Order studio-grade prop money UK (£5–£50) and prop money euro (€5–€500). ECB 2013/10 & Bank of England compliant 8K film currency stacks with 24H dispatch.',
@@ -47,6 +44,17 @@ export const metadata: Metadata = {
     'prop money euro realistic',
     'prop money uk realistic',
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   icons: {
     icon: '/favicon.svg',
   },
@@ -57,6 +65,9 @@ export const metadata: Metadata = {
     title: 'Prop Money UK & Prop Money Euro | Cinema Prop Banknotes',
     description:
       'Studio-grade prop money UK (£5–£50) and prop money euro (€5–€500) bundles calibrated for 8K film studios, TV sets, and music video productions.',
+    url: 'https://europropmoney.de/',
+    siteName: 'CINE EURO · Euro Prop Money EU',
+    locale: 'en_GB',
     type: 'website',
     images: [
       {
@@ -90,7 +101,8 @@ export default function RootLayout({
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'Euro Prop Money EU',
+      '@id': 'https://europropmoney.de/#website',
+      name: 'CINE EURO · Euro Prop Money EU',
       url: 'https://europropmoney.de',
       potentialAction: {
         '@type': 'SearchAction',
@@ -101,7 +113,12 @@ export default function RootLayout({
     {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
+      '@id': 'https://europropmoney.de/#business',
       name: 'CINE EURO - Studio Grade Prop Money',
+      url: 'https://europropmoney.de',
+      image: 'https://europropmoney.de/hero_cover_hd.jpg',
+      logo: 'https://europropmoney.de/favicon.svg',
+      priceRange: '£69–£2999',
       telephone: '+61 480 802 872',
       email: 'dispatch@europropmoney.de',
       address: {

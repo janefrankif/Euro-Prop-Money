@@ -18,7 +18,8 @@ export const BlogModal: React.FC<BlogModalProps> = ({ post, onClose }) => {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.summary,
-    datePublished: post.date,
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
     image: post.image,
     author: {
       '@type': 'Organization',
@@ -27,7 +28,12 @@ export const BlogModal: React.FC<BlogModalProps> = ({ post, onClose }) => {
     publisher: {
       '@type': 'Organization',
       name: 'Euro Prop Money EU',
-      logo: 'https://europropmoney.de/hero_cover_hd.jpg',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://europropmoney.de/hero_cover_hd.jpg',
+        width: 1200,
+        height: 630,
+      },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -92,9 +98,9 @@ export const BlogModal: React.FC<BlogModalProps> = ({ post, onClose }) => {
               </span>
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
               {post.title}
-            </h1>
+            </h2>
           </div>
 
           <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-950 font-medium leading-relaxed italic">

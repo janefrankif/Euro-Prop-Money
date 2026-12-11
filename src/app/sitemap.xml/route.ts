@@ -25,7 +25,9 @@ export async function GET() {
     changefreq: 'weekly',
   }));
 
-  const keywordPages = KEYWORD_MAP.map((item) => ({
+  const keywordPages = KEYWORD_MAP.filter(
+    (item) => item.targetView !== 'product' && item.targetView !== 'compliance'
+  ).map((item) => ({
     url: `${baseUrl}/shop?q=${encodeURIComponent(item.keyword)}`,
     priority: '0.8',
     changefreq: 'weekly',

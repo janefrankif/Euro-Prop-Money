@@ -28,13 +28,19 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, onReadPost }
     publisher: {
       '@type': 'Organization',
       name: 'Euro Prop Money EU',
-      logo: 'https://europropmoney.de/hero_cover_hd.jpg',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://europropmoney.de/hero_cover_hd.jpg',
+        width: 1200,
+        height: 630,
+      },
     },
     blogPost: BLOG_POSTS.map((post) => ({
       '@type': 'BlogPosting',
       headline: post.title,
       description: post.summary,
-      datePublished: post.date,
+      datePublished: post.publishedAt,
+      dateModified: post.publishedAt,
       image: post.image,
       url: `https://europropmoney.de/blog/${post.slug || post.id}`,
     })),

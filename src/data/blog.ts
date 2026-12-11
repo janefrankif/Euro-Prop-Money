@@ -5,6 +5,7 @@ export interface BlogPost {
   category: string;
   readTime: string;
   date: string;
+  publishedAt: string;
   summary: string;
   content: string[];
   tags: string[];
@@ -19,6 +20,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Legal Compliance',
     readTime: '6 min read',
     date: 'November 2026',
+    publishedAt: '2026-11-15',
     summary: 'A definitive guide for Line Producers, Art Directors, and Prop Masters navigating European Central Bank regulations, dimensional variance thresholds, and customs transit clearance across Germany, France, and the UK.',
     image: 'https://lh3.googleusercontent.com/d/1EyfCk-wz5G2jynQ3MMn06Mrof4SoaZ6Z',
     tags: ['ECB Regulations', 'German Film Production', 'UK Prop Master Guide', 'Counterfeit Prevention'],
@@ -36,6 +38,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Cinematography',
     readTime: '5 min read',
     date: 'November 2026',
+    publishedAt: '2026-11-08',
     summary: 'Why cheap glossy novelty money fails on ARRI ALEXA 35 and RED V-Raptor sensors, and how proprietary matte coatings preserve logarithmic latitude under intense lighting rigs.',
     image: 'https://lh3.googleusercontent.com/d/1MicA_VGgDTEJHZUVnNAzt20kfz1ePtiC',
     tags: ['Cinematography', 'ARRI ALEXA 35', 'RED V-Raptor', '8K Digital Cinema', 'Lighting Setups'],
@@ -53,6 +56,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Production Logistics',
     readTime: '5 min read',
     date: 'October 2026',
+    publishedAt: '2026-10-18',
     summary: 'Sourcing camera-calibrated prop currency for major European film hubs: Studio Babelsberg, Pinewood Studios, and Paris production centers with 24-hour express courier dispatch.',
     image: 'https://lh3.googleusercontent.com/d/1TM3ka8SnEsOkCyiEMB4gDHK7h6fG3YEc',
     tags: ['Berlin Studios', 'London Film Production', 'Paris Prop Sourcing', 'Call Sheet Logistics'],
@@ -70,6 +74,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Production Logistics',
     readTime: '4 min read',
     date: 'October 2026',
+    publishedAt: '2026-10-05',
     summary: 'Essential procedures for transporting large quantities of prop money across European borders, ATA Carnet preparation, and airport security compliance.',
     image: 'https://lh3.googleusercontent.com/d/1Hl8J9LfbJGRz9TRrXQoFIxyGvMyxV3p3',
     tags: ['ATA Carnet', 'Border Transport', 'Customs Clearance', 'International Co-Productions'],
@@ -87,6 +92,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Production Logistics',
     readTime: '6 min read',
     date: 'September 2026',
+    publishedAt: '2026-09-22',
     summary: 'Designing high-impact hero prop reveals, cartel briefcase handoffs, and bank vault table spreads for cinematic storytelling.',
     image: 'https://lh3.googleusercontent.com/d/17a5yu3azTWWHvN_ZCHnPkavz8sTK8NRo',
     tags: ['Director Case', 'Hero Props', 'Crime Thrillers', 'Art Department Design'],
@@ -104,6 +110,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Production Logistics',
     readTime: '5 min read',
     date: 'September 2026',
+    publishedAt: '2026-09-14',
     summary: 'Maximizing art department budgets with targeted denomination stacks, crew volume discounts, and starter kits for short films and independent features.',
     image: 'https://lh3.googleusercontent.com/d/1Xji2DgxrCe1dVAiAsQovpP03ZO_6PP4K',
     tags: ['Indie Filmmaking', 'Art Department Budget', 'Prop Stacks', 'Volume Discounts'],
@@ -121,6 +128,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Virtual Production',
     readTime: '5 min read',
     date: 'September 2026',
+    publishedAt: '2026-09-04',
     summary: 'Optimizing physical prop currency interaction inside Unreal Engine LED walls, NeRF capture, and virtual studio environments.',
     image: 'https://lh3.googleusercontent.com/d/1xn7kbbQq2hL-DQOrZRGOStS3IN4qb2QY',
     tags: ['Virtual Production', 'LED Volume', 'Unreal Engine', 'NeRF Capture', 'VFX Integration'],

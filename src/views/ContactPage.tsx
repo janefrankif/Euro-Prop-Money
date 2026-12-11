@@ -70,8 +70,32 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
     },
   ];
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://europropmoney.de/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Contact & Support',
+        item: 'https://europropmoney.de/contact',
+      },
+    ],
+  };
+
   return (
     <div className="w-full bg-white min-h-screen py-10 lg:py-16 text-slate-900 overflow-x-hidden">
+      <script
+        id="contact-breadcrumb-json-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-6">

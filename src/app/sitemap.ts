@@ -55,8 +55,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Mapped Keyword Influx Landing Targets (Top High-Volume Searches)
-  const keywordRoutes: MetadataRoute.Sitemap = KEYWORD_MAP.map((item) => ({
+  // Mapped Keyword Influx Landing Targets (exclude duplicates that canonicalize to /products/* or /compliance)
+  const keywordRoutes: MetadataRoute.Sitemap = KEYWORD_MAP.filter(
+    (item) => item.targetView !== 'product' && item.targetView !== 'compliance'
+  ).map((item) => ({
     url: `${baseUrl}/shop?q=${encodeURIComponent(item.keyword)}`,
     lastModified: new Date(),
     changeFrequency: 'weekly',
