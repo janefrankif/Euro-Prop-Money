@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { X, Printer, Copy, Check, FileText, ShieldCheck, Send } from 'lucide-react';
-import { useCartStore } from '../store/useCartStore';
+import { useCartStore, getCartItemPackage, getCartItemUnitPrice } from '../store/useCartStore';
 
 interface StudioQuoteModalProps {
   isOpen: boolean;
@@ -40,11 +40,15 @@ Requester: ${formData.requesterName}
 Call Sheet Date: ${formData.callSheetDate}
 
 ITEMS:
-${items.map((i) => `- ${i.quantity}x ${i.product.name} (${i.selectedPrintType}, ${i.selectedFinish}) @ €${i.product.price} = €${(i.quantity * i.product.price).toFixed(2)}`).join('\n')}
+${items.map((i) => {
+  const pkg = getCartItemPackage(i);
+  const price = getCartItemUnitPrice(i);
+  return `- ${i.quantity}x ${i.product.name} [${pkg.name} - ${pkg.bundleValue}] (${i.selectedPrintType}, ${i.selectedFinish}) @ £${price.toFixed(2)} = £${(i.quantity * price).toFixed(2)}`;
+}).join('\n')}
 
-Subtotal: €${subtotal.toFixed(2)}
-Volume Discount (${discount.percent}%): -€${discount.amount.toFixed(2)}
-Total Amount: €${total.toFixed(2)}
+Subtotal: £${subtotal.toFixed(2)}
+Volume Discount (${discount.percent}%): -£${discount.amount.toFixed(2)}
+Total Amount: £${total.toFixed(2)}
 Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
     `.trim();
 
@@ -65,19 +69,22 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
           production: `${formData.productionTitle} (${formData.productionCompany})`,
           shootDate: formData.callSheetDate,
           role: 'Studio Buyer / Prop Master',
-          message: `Official Studio PO Requisition: ${formData.poNumber}\nProduction: ${formData.productionTitle}\nCompany: ${formData.productionCompany}\nCall Sheet Date: ${formData.callSheetDate}\nTotal: €${total.toFixed(2)}`,
+          message: `Official Studio PO Requisition: ${formData.poNumber}\nProduction: ${formData.productionTitle}\nCompany: ${formData.productionCompany}\nCall Sheet Date: ${formData.callSheetDate}\nTotal: £${total.toFixed(2)}`,
           formType: 'studio_quote',
           quoteDetails: {
             poNumber: formData.poNumber,
             productionTitle: formData.productionTitle,
             productionCompany: formData.productionCompany,
-            items: items.map((i) => ({
-              name: i.product.name,
-              quantity: i.quantity,
-              price: i.product.price,
-              finish: i.selectedFinish,
-              printType: i.selectedPrintType,
-            })),
+            items: items.map((i) => {
+              const pkg = getCartItemPackage(i);
+              return {
+                name: `${i.product.name} (${pkg.name} · ${pkg.bundleValue})`,
+                quantity: i.quantity,
+                price: getCartItemUnitPrice(i),
+                finish: i.selectedFinish,
+                printType: i.selectedPrintType,
+              };
+            }),
             subtotal,
             total,
           },
@@ -183,24 +190,28 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
                   {items.length > 0 ? (
-                    items.map((item, idx) => (
-                      <tr key={idx}>
-                        <td className="py-2.5 font-medium text-slate-900">
-                          {item.product.name}
-                          <span className="block text-[10px] text-slate-500">
-                            {item.product.compliance.markings}
-                          </span>
-                        </td>
-                        <td className="py-2.5 text-center text-[11px] text-slate-600">
-                          {item.selectedPrintType} · {item.selectedFinish}
-                        </td>
-                        <td className="py-2.5 text-center tabular-nums">{item.quantity}</td>
-                        <td className="py-2.5 text-right tabular-nums">€{item.product.price.toFixed(2)}</td>
-                        <td className="py-2.5 text-right font-bold text-slate-900 tabular-nums">
-                          €{(item.quantity * item.product.price).toFixed(2)}
-                        </td>
-                      </tr>
-                    ))
+                    items.map((item, idx) => {
+                      const pkg = getCartItemPackage(item);
+                      const unitPrice = getCartItemUnitPrice(item);
+                      return (
+                        <tr key={idx}>
+                          <td className="py-2.5 font-medium text-slate-900">
+                            {item.product.name}
+                            <span className="block text-[10px] text-amber-800 font-semibold">
+                              {pkg.name} · {pkg.bundleValue}
+                            </span>
+                          </td>
+                          <td className="py-2.5 text-center text-[11px] text-slate-600">
+                            {item.selectedPrintType} · {item.selectedFinish}
+                          </td>
+                          <td className="py-2.5 text-center tabular-nums">{item.quantity}</td>
+                          <td className="py-2.5 text-right tabular-nums">£{unitPrice.toFixed(2)}</td>
+                          <td className="py-2.5 text-right font-bold text-slate-900 tabular-nums">
+                            £{(item.quantity * unitPrice).toFixed(2)}
+                          </td>
+                        </tr>
+                      );
+                    })
                   ) : (
                     <tr>
                       <td colSpan={5} className="py-4 text-center text-slate-500 italic">
@@ -217,21 +228,21 @@ Legal Status: European Central Bank ECB/2013/10 Section 2 Compliant
               <div className="w-64 space-y-1.5 text-right">
                 <div className="flex justify-between text-slate-600">
                   <span>Subtotal:</span>
-                  <span className="text-slate-900 tabular-nums font-semibold">€{subtotal.toFixed(2)}</span>
+                  <span className="text-slate-900 tabular-nums font-semibold">£{subtotal.toFixed(2)}</span>
                 </div>
                 {discount.percent > 0 && (
                   <div className="flex justify-between text-emerald-700">
                     <span>Studio Volume ({discount.percent}%):</span>
-                    <span className="tabular-nums">-€{discount.amount.toFixed(2)}</span>
+                    <span className="tabular-nums">-£{discount.amount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-slate-600">
                   <span>Priority Studio Courier:</span>
-                  <span className="text-emerald-700 font-semibold">€0.00 (Included)</span>
+                  <span className="text-emerald-700 font-semibold">£0.00 (Included)</span>
                 </div>
                 <div className="flex justify-between text-sm font-bold text-slate-900 pt-2 border-t border-slate-200">
                   <span>Requisition Total:</span>
-                  <span className="text-amber-700 tabular-nums">€{total.toFixed(2)}</span>
+                  <span className="text-amber-700 tabular-nums">£{total.toFixed(2)}</span>
                 </div>
               </div>
             </div>

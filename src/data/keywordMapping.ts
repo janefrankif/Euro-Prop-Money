@@ -602,8 +602,8 @@ export const KEYWORD_MAP: KeywordTarget[] = [
     normalized: 'how much is prop money',
     targetView: 'shop',
     categoryFilter: 'all',
-    metaTitle: 'How Much is Prop Money? | Pricing & Tier Discounts',
-    metaDescription: 'Prop money stacks start from €99 for single 100-note bundles with quantity discounts up to 40% off.',
+    metaTitle: 'How Much is Prop Money? | Pricing & Package Tiers',
+    metaDescription: 'Prop money packages start at £150 (You get £2,500) up to Bulk Production £2999 (You get £105,000) across 4 flexible bundle options.',
     intentCategory: 'general',
   },
   {

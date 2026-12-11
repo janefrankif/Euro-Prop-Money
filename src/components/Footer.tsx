@@ -19,98 +19,82 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenLegal,
 }) => {
   return (
-    <footer className="w-full border-t border-slate-200 bg-slate-50 py-12 pb-24 md:pb-12 text-slate-600 text-xs">
+    <footer className="w-full border-t border-slate-200 bg-slate-50 py-6 pb-20 md:pb-6 text-slate-600 text-xs">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-200">
-          {/* Brand Col */}
-          <div className="lg:col-span-2 space-y-3">
-            <Link
-              to="/"
-              className="text-left cursor-pointer inline-block"
-              aria-label="Euro Prop Money Home"
-            >
-              <SiteLogo size="md" variant="full" />
-            </Link>
-            <p className="text-xs text-slate-600 leading-relaxed pt-1 max-w-sm">
-              Specialist European supplier of realistic, camera-calibrated Euro prop currency bundles, flight cases, and stunt money for television, motion pictures, music videos, and AI virtual studio sets.
-            </p>
-            <div className="pt-1 flex items-start gap-2 text-xs text-slate-700">
-              <MapPin className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-              <div>
-                <span className="font-bold text-slate-900 block">Studio Headquarters &amp; Central Vault:</span>
-                <span className="text-slate-600 font-mono text-[11px]">Stralauer Allee 7, 10245 Berlin-Bezirk Friedrichshain-Kreuzberg, Germany</span>
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pb-5 border-b border-slate-200 items-start">
+          {/* Brand & Direct Contact */}
+          <div className="md:col-span-5 space-y-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/"
+                className="text-left cursor-pointer inline-block"
+                aria-label="Euro Prop Money Home"
+              >
+                <SiteLogo size="sm" variant="full" />
+              </Link>
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-700 font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                ECB 2013/10 Compliant
+              </span>
             </div>
-            <div className="pt-1 flex flex-wrap items-center gap-4 text-xs">
+
+            <p className="text-[11px] text-slate-600 leading-snug max-w-md">
+              Camera-calibrated Euro &amp; UK prop banknotes and holographic foil accessories for motion pictures, TV, and studio sets.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] pt-0.5">
               <a
                 href="tel:+61480802872"
-                className="inline-flex items-center gap-1.5 font-mono font-bold text-slate-800 hover:text-amber-700 transition-colors py-1"
+                className="inline-flex items-center gap-1 font-mono font-bold text-slate-800 hover:text-amber-700 transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-amber-600" />
-                <span>Direct Call: +61 480 802 872</span>
+                <Phone className="w-3 h-3 text-amber-600" />
+                <span>+61 480 802 872</span>
               </a>
               <a
                 href="https://wa.me/61480802872"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono font-bold text-emerald-700 hover:text-emerald-800 transition-colors py-1"
+                className="inline-flex items-center gap-1 font-mono font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
-                <span>WhatsApp: +61 480 802 872</span>
+                <MessageCircle className="w-3 h-3 text-emerald-600" />
+                <span>WhatsApp Live Chat</span>
               </a>
-            </div>
-            <div className="pt-1 flex items-center gap-3 text-[11px] font-mono text-slate-500">
-              <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                ECB 2013/10 Section 2(3) Compliant
+              <span className="inline-flex items-center gap-1 text-slate-500 font-mono">
+                <MapPin className="w-3 h-3 text-amber-600 shrink-0" />
+                <span>Stralauer Allee 7, 10245 Berlin</span>
               </span>
             </div>
           </div>
 
           {/* Pages */}
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase text-slate-900 font-bold block tracking-wider">
+          <div className="md:col-span-2 space-y-1.5">
+            <span className="text-[11px] font-mono uppercase text-slate-900 font-bold block tracking-wider">
               Pages
             </span>
-            <ul className="space-y-1.5 text-slate-600">
+            <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-3 gap-y-1 text-[11px] text-slate-600">
               <li>
-                <Link
-                  to="/"
-                  className="hover:text-slate-900 transition-colors cursor-pointer text-left block"
-                >
+                <Link to="/" className="hover:text-slate-900 transition-colors block">
                   Home
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/shop"
-                  className="hover:text-amber-700 transition-colors cursor-pointer text-left font-semibold text-amber-700 block"
-                >
+                <Link to="/shop" className="hover:text-amber-700 transition-colors font-semibold text-amber-700 block">
                   Shop
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/about"
-                  className="hover:text-slate-900 transition-colors cursor-pointer text-left block"
-                >
+                <Link to="/about" className="hover:text-slate-900 transition-colors block">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/contact"
-                  className="hover:text-slate-900 transition-colors cursor-pointer text-left block"
-                >
+                <Link to="/contact" className="hover:text-slate-900 transition-colors block">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/blog"
-                  className="hover:text-slate-900 transition-colors cursor-pointer text-left block"
-                >
-                  Production Blog
+                <Link to="/blog" className="hover:text-slate-900 transition-colors block">
+                  Blog
                 </Link>
               </li>
               <li>
@@ -119,127 +103,127 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={onOpenQuote}
                   className="hover:text-slate-900 transition-colors cursor-pointer text-left"
                 >
-                  Purchase Order / Quote
+                  PO / Quote
                 </button>
               </li>
             </ul>
           </div>
 
           {/* Legal Pages */}
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase text-slate-900 font-bold block tracking-wider flex items-center gap-1.5">
-              <Scale className="w-3.5 h-3.5 text-amber-600" />
-              <span>Legal Pages</span>
+          <div className="md:col-span-2 space-y-1.5">
+            <span className="text-[11px] font-mono uppercase text-slate-900 font-bold flex items-center gap-1 tracking-wider">
+              <Scale className="w-3 h-3 text-amber-600" />
+              <span>Legal</span>
             </span>
-            <ul className="space-y-1.5 text-slate-600">
+            <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-3 gap-y-1 text-[11px] text-slate-600">
               <li>
                 <button
                   type="button"
-                  onClick={() => onOpenLegal ? onOpenLegal('terms') : onNavigate('compliance')}
-                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1.5"
+                  onClick={() => (onOpenLegal ? onOpenLegal('terms') : onNavigate('compliance'))}
+                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
                 >
                   <FileText className="w-3 h-3 text-slate-400" />
-                  <span>Terms &amp; Conditions</span>
+                  <span>Terms</span>
                 </button>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => onOpenLegal ? onOpenLegal('privacy') : onNavigate('compliance')}
-                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1.5"
+                  onClick={() => (onOpenLegal ? onOpenLegal('privacy') : onNavigate('compliance'))}
+                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
                 >
                   <Lock className="w-3 h-3 text-slate-400" />
-                  <span>Privacy Policy</span>
+                  <span>Privacy</span>
                 </button>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => onOpenLegal ? onOpenLegal('refund') : onNavigate('compliance')}
-                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1.5"
+                  onClick={() => (onOpenLegal ? onOpenLegal('refund') : onNavigate('compliance'))}
+                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
                 >
                   <RefreshCw className="w-3 h-3 text-slate-400" />
-                  <span>Refund &amp; Returns Policy</span>
+                  <span>Refunds</span>
                 </button>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => onOpenLegal ? onOpenLegal('shipping') : onNavigate('compliance')}
-                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1.5"
+                  onClick={() => (onOpenLegal ? onOpenLegal('shipping') : onNavigate('compliance'))}
+                  className="hover:text-amber-700 transition-colors cursor-pointer text-left flex items-center gap-1"
                 >
                   <Truck className="w-3 h-3 text-slate-400" />
-                  <span>Shipping &amp; Delivery</span>
+                  <span>Shipping</span>
                 </button>
               </li>
               <li>
                 <Link
                   to="/compliance"
-                  className="hover:text-emerald-800 transition-colors cursor-pointer text-left flex items-center gap-1.5 text-emerald-700 font-medium"
+                  className="hover:text-emerald-800 transition-colors flex items-center gap-1 text-emerald-700 font-medium"
                 >
                   <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                  <span>ECB Safe Harbor Compliance</span>
+                  <span>ECB Safe Harbor</span>
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Legal Safe Harbor Notice */}
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase text-amber-700 font-semibold flex items-center gap-1.5">
+          <div className="md:col-span-3 space-y-1.5">
+            <span className="text-[11px] font-mono uppercase text-amber-700 font-semibold flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
               <span>Legal Safe Harbor</span>
             </span>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              <strong>For Motion Picture, TV, and Media Production Use Only.</strong> All currency props displayed are manufactured under Article 2 of European Central Bank Decision ECB/2013/10. Not legal tender. Circulating or attempting to spend prop currency constitutes a criminal counterfeit offense.
+            <p className="text-[11px] text-slate-500 leading-snug">
+              <strong>Motion Picture &amp; Media Use Only.</strong> Manufactured under ECB Decision 2013/10 Article 2. Not legal tender; circulation as real currency is strictly illegal.
             </p>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <div className="pt-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
           <div>
-            &copy; 2026 Euro Prop Money EU. Registered European Motion Picture Supplier · Stralauer Allee 7, 10245 Berlin-Bezirk Friedrichshain-Kreuzberg.
+            &copy; 2026 Euro Prop Money EU · Registered Motion Picture Prop Supplier
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <button
               type="button"
-              onClick={() => onOpenLegal ? onOpenLegal('terms') : onNavigate('compliance')}
-              className="py-1.5 px-2 hover:text-slate-900 transition-colors cursor-pointer"
+              onClick={() => (onOpenLegal ? onOpenLegal('terms') : onNavigate('compliance'))}
+              className="py-1 px-1.5 hover:text-slate-900 transition-colors cursor-pointer"
             >
               Terms
             </button>
             <span aria-hidden="true">·</span>
             <button
               type="button"
-              onClick={() => onOpenLegal ? onOpenLegal('privacy') : onNavigate('compliance')}
-              className="py-1.5 px-2 hover:text-slate-900 transition-colors cursor-pointer"
+              onClick={() => (onOpenLegal ? onOpenLegal('privacy') : onNavigate('compliance'))}
+              className="py-1 px-1.5 hover:text-slate-900 transition-colors cursor-pointer"
             >
               Privacy
             </button>
             <span aria-hidden="true">·</span>
             <button
               type="button"
-              onClick={() => onOpenLegal ? onOpenLegal('refund') : onNavigate('compliance')}
-              className="py-1.5 px-2 hover:text-slate-900 transition-colors cursor-pointer"
+              onClick={() => (onOpenLegal ? onOpenLegal('refund') : onNavigate('compliance'))}
+              className="py-1 px-1.5 hover:text-slate-900 transition-colors cursor-pointer"
             >
               Refunds
             </button>
             <span aria-hidden="true">·</span>
             <Link
               to="/compliance"
-              className="py-1.5 px-2 hover:text-slate-900 transition-colors cursor-pointer"
+              className="py-1 px-1.5 hover:text-slate-900 transition-colors cursor-pointer"
             >
-              ECB Legal Compliance
+              ECB Compliance
             </Link>
             <span aria-hidden="true">·</span>
             <button
               type="button"
               onClick={onScrollToTop}
-              className="py-1.5 px-2 flex items-center gap-1 hover:text-slate-900 transition-colors cursor-pointer ml-1"
+              className="py-1 px-1.5 flex items-center gap-1 hover:text-slate-900 transition-colors cursor-pointer"
             >
-              <span>Back to Top</span>
+              <span>Top</span>
               <ArrowUp className="w-3 h-3" />
             </button>
           </div>

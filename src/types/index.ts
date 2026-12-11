@@ -45,11 +45,23 @@ export interface Product {
   isAged?: boolean;
 }
 
+export type PackageId = 'standard' | 'popular' | 'pro' | 'bulk';
+
+export interface PackageOption {
+  id: PackageId;
+  name: string;
+  price: number;
+  priceLabel: string;
+  bundleValue: string;
+  badge?: string;
+}
+
 export interface CartItem {
   product: Product;
   quantity: number;
   selectedPrintType: PrintType;
   selectedFinish: FinishType;
+  selectedPackage?: PackageOption;
 }
 
 export interface DiscountTier {

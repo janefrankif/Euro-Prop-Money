@@ -251,7 +251,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode; initialPath?:
         break;
       case 'product':
         if (route.product) {
-          document.title = `${route.product.name} (€${route.product.price.toFixed(2)}) | Euro Prop Money EU`;
+          document.title = `${route.product.name} (From £${route.product.price.toFixed(2)}) | Euro Prop Money EU`;
         }
         break;
       case 'about':

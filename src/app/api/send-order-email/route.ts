@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
 
     // If SMTP credentials are not configured, simulate gracefully
     if (!pass) {
-      console.log(`[Order Email Simulation] Order #${orderId} for ${customerName} (${customerEmail}) - Total: €${totalPayable.toFixed(2)}`);
+      console.log(`[Order Email Simulation] Order #${orderId} for ${customerName} (${customerEmail}) - Total: £${totalPayable.toFixed(2)}`);
       return NextResponse.json({
         success: true,
         simulated: true,
@@ -116,10 +116,10 @@ export async function POST(req: NextRequest) {
             ${item.quantity}
           </td>
           <td style="padding: 10px; border-bottom: 1px solid #e2e8f0; font-size: 13px; color: #1e293b; text-align: right;">
-            €${item.price.toFixed(2)}
+            £${item.price.toFixed(2)}
           </td>
           <td style="padding: 10px; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: bold; color: #0f172a; text-align: right;">
-            €${item.total.toFixed(2)}
+            £${item.total.toFixed(2)}
           </td>
         </tr>
       `
@@ -179,9 +179,9 @@ export async function POST(req: NextRequest) {
                   </td>
                   <td style="padding: 12px 16px; font-size: 13px; text-align: right; vertical-align: top;">
                     <strong>Payment:</strong> ${paymentMethod.toUpperCase()}<br>
-                    <strong>Shipping:</strong> ${shippingMethod.toUpperCase()} (€${shippingCost.toFixed(2)})<br>
+                    <strong>Shipping:</strong> ${shippingMethod.toUpperCase()} (£${shippingCost.toFixed(2)})<br>
                     <span style="display: inline-block; margin-top: 6px; padding: 4px 8px; background-color: #dcfce7; color: #166534; font-size: 11px; font-weight: bold; border-radius: 4px;">
-                      Total: €${totalPayable.toFixed(2)}
+                      Total: £${totalPayable.toFixed(2)}
                     </span>
                   </td>
                 </tr>
@@ -217,11 +217,11 @@ export async function POST(req: NextRequest) {
                 <tfoot>
                   <tr>
                     <td colspan="3" style="padding: 10px; text-align: right; font-size: 13px; color: #64748b;">Shipping Fee:</td>
-                    <td style="padding: 10px; text-align: right; font-size: 13px; font-weight: bold; color: #1e293b;">€${shippingCost.toFixed(2)}</td>
+                    <td style="padding: 10px; text-align: right; font-size: 13px; font-weight: bold; color: #1e293b;">£${shippingCost.toFixed(2)}</td>
                   </tr>
                   <tr>
                     <td colspan="3" style="padding: 10px; text-align: right; font-size: 15px; font-weight: bold; color: #0f172a;">Grand Total:</td>
-                    <td style="padding: 10px; text-align: right; font-size: 16px; font-weight: 800; color: #b45309;">€${totalPayable.toFixed(2)}</td>
+                    <td style="padding: 10px; text-align: right; font-size: 16px; font-weight: 800; color: #b45309;">£${totalPayable.toFixed(2)}</td>
                   </tr>
                 </tfoot>
               </table>
@@ -299,7 +299,7 @@ export async function POST(req: NextRequest) {
                         ${item.quantity}
                       </td>
                       <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; font-weight: bold; text-align: right; color: #0f172a;">
-                        €${item.total.toFixed(2)}
+                        £${item.total.toFixed(2)}
                       </td>
                     </tr>
                   `
@@ -329,7 +329,7 @@ export async function POST(req: NextRequest) {
     const dispatchMailOptions = {
       from: fromAddress,
       to: dispatchInbox,
-      subject: `[NEW ORDER REQUISITION] #${orderId} - €${totalPayable.toFixed(2)} (${customerName})`,
+      subject: `[NEW ORDER REQUISITION] #${orderId} - £${totalPayable.toFixed(2)} (${customerName})`,
       html: dispatchEmailHtml,
     };
 

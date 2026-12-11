@@ -3,8 +3,10 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { X, Sun, Lamp, ZoomIn, ZoomOut, ShieldCheck, Check, ShoppingBag, Eye, RefreshCw } from 'lucide-react';
-import { Product, PrintType, FinishType } from '../types';
+import { Product, PrintType, FinishType, PackageOption } from '../types';
+import { PACKAGE_OPTIONS } from '../data/products';
 import { useCartStore } from '../store/useCartStore';
+import { PackageSelector } from './PackageSelector';
 
 interface CameraInspectorModalProps {
   product: Product | null;
@@ -17,6 +19,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
   const [isZoomed, setIsZoomed] = useState<boolean>(false);
   const [selectedPrintType, setSelectedPrintType] = useState<PrintType>('2-sided');
   const [selectedFinish, setSelectedFinish] = useState<FinishType>('crisp-vault');
+  const [selectedPackage, setSelectedPackage] = useState<PackageOption>(PACKAGE_OPTIONS[0]);
   const [quantity, setQuantity] = useState<number>(1);
   const [addedSuccess, setAddedSuccess] = useState<boolean>(false);
 
@@ -25,7 +28,7 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
   if (!product) return null;
 
   const handleAddToCart = () => {
-    addItem(product, quantity, selectedPrintType, selectedFinish);
+    addItem(product, quantity, selectedPrintType, selectedFinish, selectedPackage);
     setAddedSuccess(true);
     setTimeout(() => {
       setAddedSuccess(false);
@@ -197,6 +200,15 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
                 </div>
               </div>
 
+              {/* Package & Bundle Value Options */}
+              <div className="mb-4">
+                <PackageSelector
+                  compact
+                  selectedPackageId={selectedPackage.id}
+                  onSelect={setSelectedPackage}
+                />
+              </div>
+
               {/* Selection Options */}
               <div className="space-y-4 mb-6">
                 <div>
@@ -282,9 +294,11 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
                 </div>
 
                 <div className="text-right">
-                  <span className="text-xs text-slate-500 font-mono block">Total Net</span>
+                  <span className="text-xs text-slate-500 font-mono block">
+                    {selectedPackage.name} · {selectedPackage.bundleValue}
+                  </span>
                   <span className="text-2xl font-mono font-bold text-slate-900 tabular-nums">
-                    €{(product.price * quantity).toFixed(2)}
+                    £{(selectedPackage.price * quantity).toFixed(2)}
                   </span>
                 </div>
               </div>

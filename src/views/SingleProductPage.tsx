@@ -22,10 +22,11 @@ import {
   Clock,
   Layers,
 } from 'lucide-react';
-import { Product } from '../types';
-import { PRODUCTS } from '../data/products';
+import { Product, PackageOption } from '../types';
+import { PRODUCTS, PACKAGE_OPTIONS } from '../data/products';
 import { useCartStore } from '../store/useCartStore';
 import { ProductCard } from '../components/ProductCard';
+import { PackageSelector } from '../components/PackageSelector';
 import { Link } from '../router';
 
 interface SingleProductPageProps {
@@ -49,6 +50,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
 }) => {
   const { addItem, setIsOpen } = useCartStore();
   const [quantity, setQuantity] = useState(1);
+  const [selectedPackage, setSelectedPackage] = useState<PackageOption>(PACKAGE_OPTIONS[0]);
   const [activeTab, setActiveTab] = useState<'description' | 'specifications' | 'compliance' | 'reviews' | 'shipping'>('description');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [addedAnimation, setAddedAnimation] = useState(false);
@@ -65,14 +67,14 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
   ];
 
   const handleAddToCart = () => {
-    addItem(product, quantity);
+    addItem(product, quantity, product.printType, product.finish, selectedPackage);
     setAddedAnimation(true);
     setIsOpen(true);
     setTimeout(() => setAddedAnimation(false), 2000);
   };
 
   const handleBuyNow = () => {
-    addItem(product, quantity);
+    addItem(product, quantity, product.printType, product.finish, selectedPackage);
     onOpenCheckout();
   };
 
@@ -157,7 +159,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             offers: {
               '@type': 'Offer',
               url: `https://europropmoney.de/products/${product.slug || product.id}`,
-              priceCurrency: 'EUR',
+              priceCurrency: 'GBP',
               price: product.price.toFixed(2),
               availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
               itemCondition: 'https://schema.org/NewCondition',
@@ -413,15 +415,20 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 shadow-2xs">
               <div className="flex items-baseline justify-between gap-4">
                 <div>
-                  <span className="text-3xl font-black text-slate-950 font-mono tabular-nums">
-                    €{product.price.toFixed(2)}
-                  </span>
-                  <span className="text-xs text-slate-500 block font-mono mt-0.5">
-                    Studio Net · Excl. VAT (Reclaimable Business Expense)
+                  <div className="flex items-baseline gap-2.5 flex-wrap">
+                    <span className="text-3xl font-black text-slate-950 font-mono tabular-nums">
+                      {selectedPackage.priceLabel}
+                    </span>
+                    <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+                      {selectedPackage.bundleValue}
+                    </span>
+                  </div>
+                  <span className="text-xs text-slate-500 block font-mono mt-1">
+                    {selectedPackage.name} · Choose package before checking out
                   </span>
                 </div>
 
-                <div className="text-right">
+                <div className="text-right shrink-0">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold font-mono">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
                     In Stock
@@ -433,10 +440,16 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
               </div>
 
               <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600 font-mono">
-                <span>Face Value Equivalent:</span>
-                <span className="text-slate-900 font-bold">{product.faceValue}</span>
+                <span>Base Stack Equivalent:</span>
+                <span className="text-slate-900 font-bold">{product.faceValue} (From £{product.price.toFixed(2)})</span>
               </div>
             </div>
+
+            {/* Package & Bundle Value 4-Option Selector */}
+            <PackageSelector
+              selectedPackageId={selectedPackage.id}
+              onSelect={setSelectedPackage}
+            />
 
             {/* Short Narrative Description */}
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -509,7 +522,7 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                   ) : (
                     <>
                       <ShoppingBag className="w-5 h-5 stroke-[2.5]" />
-                      <span>Add to Cart · €{(product.price * quantity).toFixed(2)}</span>
+                      <span>Add to Cart · £{(selectedPackage.price * quantity).toFixed(2)}</span>
                     </>
                   )}
                 </button>
@@ -969,7 +982,9 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
           />
           <div className="truncate">
             <span className="text-xs font-bold text-slate-900 block truncate">{product.name}</span>
-            <span className="text-xs font-mono font-bold text-amber-700">€{product.price.toFixed(2)}</span>
+            <span className="text-xs font-mono font-bold text-amber-700">
+              {selectedPackage.priceLabel} · {selectedPackage.bundleValue}
+            </span>
           </div>
         </div>
 

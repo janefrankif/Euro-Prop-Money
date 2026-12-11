@@ -2,8 +2,16 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { Product, CartItem, PrintType, FinishType } from '../types';
-import { DISCOUNT_TIERS } from '../data/products';
+import { Product, CartItem, PrintType, FinishType, PackageOption, PackageId } from '../types';
+import { DISCOUNT_TIERS, PACKAGE_OPTIONS } from '../data/products';
+
+export const getCartItemPackage = (item: CartItem): PackageOption => {
+  return item.selectedPackage || PACKAGE_OPTIONS[0];
+};
+
+export const getCartItemUnitPrice = (item: CartItem): number => {
+  return item.selectedPackage ? item.selectedPackage.price : item.product.price;
+};
 
 interface DiscountResult {
   percent: number;
@@ -25,14 +33,28 @@ interface CartStore {
     product: Product,
     quantity?: number,
     selectedPrintType?: PrintType,
-    selectedFinish?: FinishType
+    selectedFinish?: FinishType,
+    selectedPackage?: PackageOption
   ) => void;
-  removeItem: (productId: string, selectedPrintType?: PrintType, selectedFinish?: FinishType) => void;
+  removeItem: (
+    productId: string,
+    selectedPrintType?: PrintType,
+    selectedFinish?: FinishType,
+    packageId?: PackageId
+  ) => void;
   updateQuantity: (
     productId: string,
     quantity: number,
     selectedPrintType?: PrintType,
-    selectedFinish?: FinishType
+    selectedFinish?: FinishType,
+    packageId?: PackageId
+  ) => void;
+  updateItemPackage: (
+    productId: string,
+    selectedPrintType: PrintType,
+    selectedFinish: FinishType,
+    currentPackageId: PackageId,
+    nextPackage: PackageOption
   ) => void;
   clearCart: () => void;
   getItemCount: () => number;
@@ -50,16 +72,18 @@ export const useCartStore = create<CartStore>()(
       isOpen: false,
       setIsOpen: (isOpen) => set({ isOpen }),
 
-      addItem: (product, quantity = 1, selectedPrintType, selectedFinish) => {
+      addItem: (product, quantity = 1, selectedPrintType, selectedFinish, selectedPackage) => {
         const printType = selectedPrintType || product.printType;
         const finish = selectedFinish || product.finish;
+        const pkg = selectedPackage || PACKAGE_OPTIONS[0];
 
         set((state) => {
           const existingIndex = state.items.findIndex(
             (item) =>
               item.product.id === product.id &&
               item.selectedPrintType === printType &&
-              item.selectedFinish === finish
+              item.selectedFinish === finish &&
+              getCartItemPackage(item).id === pkg.id
           );
 
           if (existingIndex > -1) {
@@ -79,6 +103,7 @@ export const useCartStore = create<CartStore>()(
                 quantity,
                 selectedPrintType: printType,
                 selectedFinish: finish,
+                selectedPackage: pkg,
               },
             ],
             isOpen: true,
@@ -86,20 +111,21 @@ export const useCartStore = create<CartStore>()(
         });
       },
 
-      removeItem: (productId, selectedPrintType, selectedFinish) => {
+      removeItem: (productId, selectedPrintType, selectedFinish, packageId) => {
         set((state) => ({
           items: state.items.filter((item) => {
             const matchesId = item.product.id === productId;
             const matchesPrint = !selectedPrintType || item.selectedPrintType === selectedPrintType;
             const matchesFinish = !selectedFinish || item.selectedFinish === selectedFinish;
-            return !(matchesId && matchesPrint && matchesFinish);
+            const matchesPkg = !packageId || getCartItemPackage(item).id === packageId;
+            return !(matchesId && matchesPrint && matchesFinish && matchesPkg);
           }),
         }));
       },
 
-      updateQuantity: (productId, quantity, selectedPrintType, selectedFinish) => {
+      updateQuantity: (productId, quantity, selectedPrintType, selectedFinish, packageId) => {
         if (quantity <= 0) {
-          get().removeItem(productId, selectedPrintType, selectedFinish);
+          get().removeItem(productId, selectedPrintType, selectedFinish, packageId);
           return;
         }
 
@@ -108,12 +134,54 @@ export const useCartStore = create<CartStore>()(
             const matchesId = item.product.id === productId;
             const matchesPrint = !selectedPrintType || item.selectedPrintType === selectedPrintType;
             const matchesFinish = !selectedFinish || item.selectedFinish === selectedFinish;
-            if (matchesId && matchesPrint && matchesFinish) {
+            const matchesPkg = !packageId || getCartItemPackage(item).id === packageId;
+            if (matchesId && matchesPrint && matchesFinish && matchesPkg) {
               return { ...item, quantity };
             }
             return item;
           }),
         }));
+      },
+
+      updateItemPackage: (productId, selectedPrintType, selectedFinish, currentPackageId, nextPackage) => {
+        if (currentPackageId === nextPackage.id) return;
+
+        set((state) => {
+          const targetIdx = state.items.findIndex(
+            (item) =>
+              item.product.id === productId &&
+              item.selectedPrintType === selectedPrintType &&
+              item.selectedFinish === selectedFinish &&
+              getCartItemPackage(item).id === currentPackageId
+          );
+
+          if (targetIdx === -1) return state;
+
+          const existingNextIdx = state.items.findIndex(
+            (item, idx) =>
+              idx !== targetIdx &&
+              item.product.id === productId &&
+              item.selectedPrintType === selectedPrintType &&
+              item.selectedFinish === selectedFinish &&
+              getCartItemPackage(item).id === nextPackage.id
+          );
+
+          const updated = [...state.items];
+          if (existingNextIdx > -1) {
+            updated[existingNextIdx] = {
+              ...updated[existingNextIdx],
+              quantity: updated[existingNextIdx].quantity + updated[targetIdx].quantity,
+            };
+            updated.splice(targetIdx, 1);
+          } else {
+            updated[targetIdx] = {
+              ...updated[targetIdx],
+              selectedPackage: nextPackage,
+            };
+          }
+
+          return { items: updated };
+        });
       },
 
       clearCart: () => set({ items: [] }),
@@ -123,12 +191,14 @@ export const useCartStore = create<CartStore>()(
       },
 
       getTotalUnits: () => {
-        // High volume units for discount tiers
         return get().items.reduce((sum, item) => sum + item.quantity, 0);
       },
 
       getSubtotal: () => {
-        return get().items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+        return get().items.reduce(
+          (sum, item) => sum + getCartItemUnitPrice(item) * item.quantity,
+          0
+        );
       },
 
       getDiscount: () => {

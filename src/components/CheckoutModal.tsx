@@ -19,7 +19,7 @@ import {
   ShoppingBag,
   Clock
 } from 'lucide-react';
-import { useCartStore } from '../store/useCartStore';
+import { useCartStore, getCartItemPackage, getCartItemUnitPrice } from '../store/useCartStore';
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -45,6 +45,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [orderId, setOrderId] = useState<string>('');
   const [orderDate, setOrderDate] = useState<string>('');
   const [termsAccepted, setTermsAccepted] = useState<boolean>(true);
+  const [formError, setFormError] = useState<string | null>(null);
   const [copiedText, setCopiedText] = useState<string | null>(null);
 
   // WooCommerce Billing & Shipping Form fields
@@ -78,12 +79,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     if (subtotal < 150.00) {
-      alert(`Minimum order requirement is €150.00. Please add €${(150.00 - subtotal).toFixed(2)} more in items before placing your order.`);
+      setFormError(`Minimum order requirement is £150.00. Please add £${(150.00 - subtotal).toFixed(2)} more in items before placing your order.`);
       return;
     }
     if (!termsAccepted) {
-      alert('Please agree to the website Terms and Conditions and ECB 2013/10 safe harbor rules.');
+      setFormError('Please agree to the website Terms and Conditions and ECB 2013/10 safe harbor rules.');
       return;
     }
 
@@ -117,15 +119,21 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       subtotal,
       total: grandTotal,
       totalPayable: grandTotal,
-      orderItems: items.map((item) => ({
-        id: item.product.id,
-        name: item.product.name,
-        price: item.product.price,
-        quantity: item.quantity,
-        finish: item.selectedFinish,
-        printType: item.selectedPrintType,
-        total: item.product.price * item.quantity,
-      })),
+      orderItems: items.map((item) => {
+        const pkg = getCartItemPackage(item);
+        const unitPrice = getCartItemUnitPrice(item);
+        return {
+          id: item.product.id,
+          name: `${item.product.name} (${pkg.name} · ${pkg.bundleValue})`,
+          price: unitPrice,
+          quantity: item.quantity,
+          finish: item.selectedFinish,
+          printType: item.selectedPrintType,
+          packageName: pkg.name,
+          bundleValue: pkg.bundleValue,
+          total: unitPrice * item.quantity,
+        };
+      }),
       orderNotes: formData.orderNotes,
     };
 
@@ -156,7 +164,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50 shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold font-mono text-sm">
-              €
+              £
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900 tracking-tight">
@@ -181,13 +189,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
         {/* Modal Scrollable Body */}
         <div className="p-6 overflow-y-auto space-y-6">
-          {!orderConfirmed && subtotal < 150.00 && (
+          {!orderConfirmed && (subtotal < 150.00 || formError) && (
             <div className="p-4 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-900 font-mono flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <div className="font-bold text-amber-950">Minimum Order Requirement: €150.00</div>
+                <div className="font-bold text-amber-950">
+                  {formError ? 'Please Check Order Requirements' : 'Minimum Order Requirement: £150.00'}
+                </div>
                 <p className="text-[11px] text-amber-800">
-                  Your current subtotal is €{subtotal.toFixed(2)}. Please add €{(150.00 - subtotal).toFixed(2)} more in items to meet the €150 minimum order before placing your order.
+                  {formError || `Your current subtotal is £${subtotal.toFixed(2)}. Please add £${(150.00 - subtotal).toFixed(2)} more in items to meet the £150 minimum order before placing your order.`}
                 </p>
               </div>
             </div>
@@ -226,7 +236,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">Total:</span>
-                  <span className="text-amber-700 font-bold text-sm">€{grandTotal.toFixed(2)}</span>
+                  <span className="text-amber-700 font-bold text-sm">£{grandTotal.toFixed(2)}</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">Payment Method:</span>
@@ -527,34 +537,41 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
                     {/* Order items list */}
                     <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
-                      {items.map((item, idx) => (
-                        <div key={idx} className="flex justify-between items-start gap-2 py-1 text-slate-700">
-                          <div className="min-w-0">
-                            <span className="font-semibold text-slate-900 block truncate">
-                              {item.product.name}
-                            </span>
-                            <span className="text-[11px] text-slate-500 font-mono">
-                              {item.selectedPrintType === '2-sided' ? '2-Sided' : '1-Sided'} · {item.selectedFinish === 'crisp-vault' ? 'Crisp' : 'Weathered'} × {item.quantity}
+                      {items.map((item, idx) => {
+                        const pkg = getCartItemPackage(item);
+                        const unitPrice = getCartItemUnitPrice(item);
+                        return (
+                          <div key={idx} className="flex justify-between items-start gap-2 py-1 text-slate-700">
+                            <div className="min-w-0">
+                              <span className="font-semibold text-slate-900 block truncate">
+                                {item.product.name}
+                              </span>
+                              <span className="text-[11px] text-amber-800 font-mono font-semibold block">
+                                {pkg.name} · {pkg.bundleValue}
+                              </span>
+                              <span className="text-[11px] text-slate-500 font-mono">
+                                {item.selectedPrintType === '2-sided' ? '2-Sided' : '1-Sided'} · {item.selectedFinish === 'crisp-vault' ? 'Crisp' : 'Weathered'} × {item.quantity}
+                              </span>
+                            </div>
+                            <span className="font-mono text-slate-900 tabular-nums shrink-0 font-semibold">
+                              £{(unitPrice * item.quantity).toFixed(2)}
                             </span>
                           </div>
-                          <span className="font-mono text-slate-900 tabular-nums shrink-0 font-semibold">
-                            €{(item.product.price * item.quantity).toFixed(2)}
-                          </span>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
 
                     {/* Subtotal */}
                     <div className="pt-2 border-t border-slate-200 flex justify-between font-mono">
                       <span className="text-slate-600">Subtotal:</span>
-                      <span className="font-bold text-slate-900">€{subtotal.toFixed(2)}</span>
+                      <span className="font-bold text-slate-900">£{subtotal.toFixed(2)}</span>
                     </div>
 
                     {/* Volume Discount */}
                     {discount.percent > 0 && (
                       <div className="flex justify-between font-mono text-emerald-700">
                         <span>Volume Discount ({discount.percent}%):</span>
-                        <span className="font-bold">-€{discount.amount.toFixed(2)}</span>
+                        <span className="font-bold">-£{discount.amount.toFixed(2)}</span>
                       </div>
                     )}
 
@@ -572,7 +589,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           />
                           <span className="text-[11px] text-slate-800">Standard European Courier</span>
                         </div>
-                        <span className="font-bold text-slate-900">€20.00</span>
+                        <span className="font-bold text-slate-900">£20.00</span>
                       </label>
 
                       <label className="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200 cursor-pointer">
@@ -586,14 +603,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           />
                           <span className="text-[11px] text-slate-800">24H Express Stage Dispatch</span>
                         </div>
-                        <span className="font-bold text-slate-900">€50.00</span>
+                        <span className="font-bold text-slate-900">£50.00</span>
                       </label>
                     </div>
 
                     {/* Total */}
                     <div className="pt-3 border-t-2 border-slate-300 flex justify-between items-baseline font-mono">
                       <span className="text-sm font-extrabold text-slate-900">Total:</span>
-                      <span className="text-xl font-extrabold text-amber-700">€{grandTotal.toFixed(2)}</span>
+                      <span className="text-xl font-extrabold text-amber-700">£{grandTotal.toFixed(2)}</span>
                     </div>
                   </div>
 
@@ -704,7 +721,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     ) : (
                       <>
                         <Lock className="w-4 h-4" />
-                        <span>Place Order (€{grandTotal.toFixed(2)})</span>
+                        <span>Place Order (£{grandTotal.toFixed(2)})</span>
                       </>
                     )}
                   </button>
