@@ -177,7 +177,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         <div className="text-center py-8">
           <h3 className="text-xl font-bold text-slate-900 mb-2">Ready for Tomorrow&apos;s Call Sheet?</h3>
           <p className="text-xs text-slate-600 max-w-md mx-auto mb-6">
-            Explore our single denomination stacks, tactical heist duffel bags, or the Director&apos;s Euro Prop Money Suitcase.
+            Explore our complete Prop Money Euro lineup from €5 to €500 stacks, ready for 8K film and television sets.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <button

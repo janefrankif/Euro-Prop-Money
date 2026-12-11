@@ -19,7 +19,7 @@ export async function GET() {
     { url: `${baseUrl}/compliance`, priority: '0.8', changefreq: 'monthly' },
   ];
 
-  const categoryFilters = ['single', 'stunt', 'cases'].map((cat) => ({
+  const categoryFilters = ['single', 'prop-money-uk', 'holographic-stickers'].map((cat) => ({
     url: `${baseUrl}/shop?category=${cat}`,
     priority: '0.8',
     changefreq: 'weekly',

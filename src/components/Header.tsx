@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { ShoppingBag, ShieldCheck, Menu, X, Zap, Phone, ChevronDown, Layers, Briefcase, Sparkles, Search } from 'lucide-react';
+import { ShoppingBag, ShieldCheck, Menu, X, Zap, Phone, ChevronDown, Layers, Banknote, Sparkles, Search } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import { SiteLogo } from './SiteLogo';
 import { Link, useRouter } from '../router';
@@ -125,27 +125,27 @@ export const Header: React.FC<HeaderProps> = ({
                     <Layers className="w-3.5 h-3.5" />
                   </div>
                   <div>
-                    <div className="font-bold text-xs uppercase tracking-wide text-slate-900">Single Denominations</div>
+                    <div className="font-bold text-xs uppercase tracking-wide text-slate-900">Prop Money Euro</div>
                     <div className="text-[10px] text-slate-500">€5 to €500 individual stacks</div>
                   </div>
                 </Link>
 
                 <Link
-                  to="/shop?category=bundles"
+                  to="/shop?category=prop-money-uk"
                   onClick={closeMenus}
                   className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-2.5 text-slate-800 hover:text-slate-950"
                 >
                   <div className="w-7 h-7 rounded bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600">
-                    <Briefcase className="w-3.5 h-3.5" />
+                    <Banknote className="w-3.5 h-3.5" />
                   </div>
                   <div>
-                    <div className="font-bold text-xs uppercase tracking-wide text-slate-900">Stacks &amp; Bundles</div>
-                    <div className="text-[10px] text-slate-500">Turnkey bags, cases &amp; packs</div>
+                    <div className="font-bold text-xs uppercase tracking-wide text-slate-900">Prop Money UK</div>
+                    <div className="text-[10px] text-slate-500">£5, £10, £20, £50 GBP stacks</div>
                   </div>
                 </Link>
 
                 <Link
-                  to="/shop?category=special"
+                  to="/shop?category=holographic-stickers"
                   onClick={closeMenus}
                   className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-2.5 text-slate-800 hover:text-slate-950"
                 >
@@ -153,8 +153,8 @@ export const Header: React.FC<HeaderProps> = ({
                     <Sparkles className="w-3.5 h-3.5" />
                   </div>
                   <div>
-                    <div className="font-bold text-xs uppercase tracking-wide text-slate-900">Special Finishes</div>
-                    <div className="text-[10px] text-slate-500">Aged crime &amp; 1-sided stunts</div>
+                    <div className="font-bold text-xs uppercase tracking-wide text-slate-900">Holographic Stickers</div>
+                    <div className="text-[10px] text-slate-500">Gold &amp; silver foil security strips</div>
                   </div>
                 </Link>
               </div>
@@ -312,21 +312,21 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={closeMenus}
                     className="block w-full text-left py-1 text-slate-600 hover:text-slate-900"
                   >
-                    • Single Denominations (€5 - €500)
+                    • Prop Money Euro (€5 - €500)
                   </Link>
                   <Link
-                    to="/shop?category=bundles"
+                    to="/shop?category=prop-money-uk"
                     onClick={closeMenus}
                     className="block w-full text-left py-1 text-slate-600 hover:text-slate-900"
                   >
-                    • Stacks &amp; Bundles (Bags &amp; Cases)
+                    • Prop Money UK (£5 - £50)
                   </Link>
                   <Link
-                    to="/shop?category=special"
+                    to="/shop?category=holographic-stickers"
                     onClick={closeMenus}
                     className="block w-full text-left py-1 text-slate-600 hover:text-slate-900"
                   >
-                    • Special Finishes (Aged &amp; 1-Sided)
+                    • Holographic Stickers
                   </Link>
                 </div>
               )}

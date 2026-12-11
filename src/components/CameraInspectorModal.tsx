@@ -113,18 +113,22 @@ export const CameraInspectorModal: React.FC<CameraInspectorModalProps> = ({ prod
             {/* Simulated Lens Surface */}
             <div
               className={`relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center transition-all duration-300 ${
-                lighting === 'tungsten'
+                product.coreCategory === 'prop-money-uk'
+                  ? 'bg-white'
+                  : lighting === 'tungsten'
                   ? 'bg-amber-950/30'
                   : 'bg-black'
               }`}
             >
               <Image
-                src={product.image}
+                src={viewSide === 'back' && product.gallery?.[0] ? product.gallery[0] : product.image}
                 alt={`${product.name} camera test`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 600px"
                 referrerPolicy="no-referrer"
-                className={`object-cover transition-all duration-500 ease-out ${
+                className={`${
+                  product.coreCategory === 'prop-money-uk' ? 'object-contain p-3' : 'object-cover'
+                } transition-all duration-500 ease-out ${
                   isZoomed ? 'scale-150' : 'scale-100'
                 } ${lighting === 'tungsten' ? 'sepia-[0.35] brightness-95' : 'brightness-100'}`}
               />

@@ -50,7 +50,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <article className="group relative flex flex-col justify-between rounded-xl bg-white border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden hover:-translate-y-0.5">
       {/* Product Image Slot with shareable link */}
-      <div className="relative w-full aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer block">
+      <div
+        className={`relative w-full aspect-[4/3] overflow-hidden cursor-pointer block ${
+          product.coreCategory === 'prop-money-uk' ? 'bg-white' : 'bg-slate-100'
+        }`}
+      >
         <Link 
           to={productUrl}
           onClick={handleOpenProduct}
@@ -64,7 +68,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               referrerPolicy="no-referrer"
               onError={() => setImageError(true)}
-              className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+              className={`${
+                product.coreCategory === 'prop-money-uk'
+                  ? 'object-contain p-2'
+                  : 'object-cover'
+              } object-center group-hover:scale-105 transition-transform duration-500 ease-out`}
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-slate-400 p-4 text-center">
@@ -76,8 +84,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </div>
           )}
 
-          {/* Ambient subtle vignette */}
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent pointer-events-none" />
+          {/* Ambient subtle vignette (skip for pure white studio cutouts) */}
+          {product.coreCategory !== 'prop-money-uk' && (
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent pointer-events-none" />
+          )}
 
           {/* Studio Tag */}
           {product.tag && (
@@ -115,9 +125,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div className="flex flex-col flex-1 p-5">
         {/* Unboxed Metadata with typographic separator */}
         <div className="flex items-center gap-2 text-xs text-slate-500 font-mono mb-2">
-          <span>{product.denomination === 'mixed' ? 'Mixed Denom' : `€${product.denomination} Specimen`}</span>
+          <span>
+            {product.denomination === 'mixed'
+              ? 'Mixed Denom'
+              : product.denomination === 'sticker-pack'
+              ? 'Hologram Foil Sheet'
+              : `${product.currencySymbol || '€'}${product.denomination} Specimen`}
+          </span>
           <span aria-hidden="true">·</span>
-          <span>{product.billsPerUnit.toLocaleString()} Notes</span>
+          <span>
+            {product.billsPerUnit.toLocaleString()} {product.unitLabel || 'Notes'}
+          </span>
           <span aria-hidden="true">·</span>
           <span>{product.printType === '2-sided' ? 'Full 2-Sided' : '1-Sided Stunt'}</span>
         </div>

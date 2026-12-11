@@ -34,14 +34,13 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
       // Category filter
       if (selectedCategory !== 'all') {
         if (selectedCategory === 'stack' && product.category !== 'stack') return false;
-        if (selectedCategory === 'bag-case' && product.category !== 'bag' && product.category !== 'case') return false;
-        if (selectedCategory === 'bundle' && product.category !== 'bundle') return false;
+        if (selectedCategory === 'prop-money-uk' && product.coreCategory !== 'prop-money-uk') return false;
+        if (selectedCategory === 'holographic-stickers' && product.coreCategory !== 'holographic-stickers') return false;
       }
 
       // Denomination filter
       if (selectedDenom !== 'all') {
-        if (selectedDenom === 'mixed' && product.denomination !== 'mixed') return false;
-        if (selectedDenom !== 'mixed' && product.denomination.toString() !== selectedDenom) return false;
+        if (product.denomination.toString() !== selectedDenom) return false;
       }
 
       // Print Type filter
@@ -95,7 +94,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
             <input
               type="text"
-              placeholder="Search denominations, bags, stacks..."
+              placeholder="Search denominations, stacks..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-10 pr-9 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all font-sans"
@@ -117,9 +116,9 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
           <div className="flex flex-wrap items-center gap-1.5 p-1 bg-zinc-900/90 rounded-lg border border-zinc-800">
             {[
               { id: 'all', label: 'All Props' },
-              { id: 'stack', label: 'Banknote Stacks' },
-              { id: 'bag-case', label: 'Heist Bags & Vault Cases' },
-              { id: 'bundle', label: 'Stunt Sets & Kits' },
+              { id: 'stack', label: 'Prop Money Euro' },
+              { id: 'prop-money-uk', label: 'Prop Money UK' },
+              { id: 'holographic-stickers', label: 'Holographic Stickers' },
             ].map((cat) => (
               <button
                 key={cat.id}
@@ -164,7 +163,6 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
                 {[
                   { id: 'all', label: 'All' },
                   { id: '2-sided', label: '2-Sided' },
-                  { id: '1-sided', label: '1-Sided' },
                 ].map((print) => (
                   <button
                     key={print.id}

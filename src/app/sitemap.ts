@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Category Filter Views
-  const categoryFilters = ['single', 'stunt', 'cases'];
+  const categoryFilters = ['single', 'prop-money-uk', 'holographic-stickers'];
   const categoryRoutes: MetadataRoute.Sitemap = categoryFilters.map((cat) => ({
     url: `${baseUrl}/shop?category=${cat}`,
     lastModified: new Date(),

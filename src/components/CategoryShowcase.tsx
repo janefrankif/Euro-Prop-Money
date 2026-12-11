@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Layers, Briefcase, Sparkles, ArrowRight } from 'lucide-react';
+import { Layers, Banknote, Sparkles, ArrowRight } from 'lucide-react';
 import { Link } from '../router';
 
 interface CategoryShowcaseProps {
@@ -13,33 +13,39 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = ({ onSelectCate
   const categories = [
     {
       id: 'single',
-      title: 'Single Denominations',
+      title: 'Prop Money Euro',
       subtitle: '€5, €10, €20, €50, €100, €200, €500',
-      description: 'Individual 100-note banded stacks wrapped in authentic kraft currency straps with legal prop notation. Perfect for single note replacements, targeted money counts, or custom stack builds.',
+      description:
+        'Individual 100-note banded Euro prop stacks wrapped in authentic kraft currency straps with legal prop notation. Engineered for 8K camera clarity and studio close-ups.',
       icon: Layers,
-      highlight: 'From €19.00',
+      highlight: 'From €99.00',
+      badge: 'ECB Safe Harbor',
       actionCategory: 'single',
       image: 'https://lh3.googleusercontent.com/d/1JADWgDXDuLhf3BcX0rx3TTo7YEq4OOqT=s0',
     },
     {
-      id: 'bundles',
-      title: 'Stacks & Bundles',
-      subtitle: 'Production Bundles, Bags & Cases',
-      description: 'Single-denomination bundles (€100k stacks), mixed Director’s packs, and pre-filled tactical duffels or flight cases up to €1,000,000 face value. Built for high-volume scene setups.',
-      icon: Briefcase,
-      highlight: 'Turnkey Heist Sets',
-      actionCategory: 'bundles',
-      image: 'https://lh3.googleusercontent.com/d/1p-5VyjZP2bC7DYQoUwtsPjvutWCI3NrE=s0',
+      id: 'prop-money-uk',
+      title: 'Prop Money UK',
+      subtitle: '£5, £10, £20, £50 British Pound Stacks',
+      description:
+        'Authentic 100-note British Pound Sterling film prop stacks calibrated for London soundstages, crime dramas, and high-stakes casino scenes.',
+      icon: Banknote,
+      highlight: 'From £5 Notes',
+      badge: 'UK Film Standard',
+      actionCategory: 'prop-money-uk',
+      image: '/images/prop-money-uk-stacks.jpg',
     },
     {
-      id: 'special',
-      title: 'Special Finishes',
-      subtitle: 'Camera-Grade, 1-Sided & Aged Props',
-      description: 'Dual-sided prints for macro close-ups, cost-effective 1-sided blank-filler stacks for background table fills, and distressed weathered notes for action crime scenes.',
+      id: 'holographic-stickers',
+      title: 'Holographic Stickers',
+      subtitle: 'Gold & Silver Prismatic Foil Strips',
+      description:
+        'Self-adhesive metallic holographic security strip and patch stickers for hero top bills, delivering crisp optical diffraction on 8K macro camera passes.',
       icon: Sparkles,
-      highlight: 'Close-Up Calibrated',
-      actionCategory: 'special',
-      image: 'https://lh3.googleusercontent.com/d/1X_YWDfnh0PzXeJqlYVdpgl9vC0JiftNN=s0',
+      highlight: 'From €45.00',
+      badge: '8K Macro Foil',
+      actionCategory: 'holographic-stickers',
+      image: '/images/holographic-stickers-sheet.jpg',
     },
   ];
 
@@ -53,10 +59,10 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = ({ onSelectCate
             <span>Art Department Ready</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Euro Prop Money Categories
+            Prop Money &amp; Studio Accessory Categories
           </h2>
           <p className="mt-2 text-sm text-slate-600">
-            Organized strictly around Euro notes across three specialized production tracks engineered for camera visibility and legal safe harbor.
+            Explore our dedicated Prop Money Euro, Prop Money UK, and Holographic Stickers tracks engineered for camera realism and legal safe harbor.
           </p>
         </div>
 
@@ -74,16 +80,16 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = ({ onSelectCate
                 <div>
                   {/* Category Image Header */}
                   <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-slate-950">
-                    <Image 
-                      src={cat.image} 
+                    <Image
+                      src={cat.image}
                       alt={cat.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
                       referrerPolicy="no-referrer"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500" 
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent pointer-events-none" />
-                    
+
                     {/* Badge Overlay */}
                     <div className="absolute top-3 right-3 z-10">
                       <span className="text-[11px] font-mono font-bold text-amber-300 bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-lg border border-amber-500/30 shadow-md">
@@ -93,7 +99,7 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = ({ onSelectCate
 
                     <div className="absolute bottom-3 left-3 right-3 z-10">
                       <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-400 bg-slate-950/85 backdrop-blur-md px-2 py-0.5 rounded border border-emerald-500/30">
-                        ECB Safe Harbor
+                        {cat.badge}
                       </span>
                     </div>
                   </div>

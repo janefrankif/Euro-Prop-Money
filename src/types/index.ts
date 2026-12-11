@@ -1,9 +1,9 @@
-export type Denomination = 5 | 10 | 20 | 50 | 100 | 200 | 500 | 'mixed';
+export type Denomination = 5 | 10 | 20 | 50 | 100 | 200 | 500 | 'mixed' | 'sticker-pack';
 
 export type PrintType = '2-sided' | '1-sided';
 export type FinishType = 'crisp-vault' | 'weathered-stunt' | 'aged-crime';
-export type CoreCategory = 'single' | 'bundles' | 'special';
-export type ProductCategory = 'all' | 'stack' | 'bag' | 'case' | 'bundle' | 'single' | 'bundles' | 'special';
+export type CoreCategory = 'single' | 'prop-money-uk' | 'holographic-stickers';
+export type ProductCategory = 'all' | 'stack' | 'single' | 'prop-money-uk' | 'holographic-stickers';
 
 export interface ProductCompliance {
   standard: string;
@@ -24,10 +24,12 @@ export interface Product {
   name: string;
   slug: string;
   denomination: Denomination;
+  currencySymbol?: '€' | '£';
+  unitLabel?: string;
   faceValue: string;
   price: number;
   coreCategory: CoreCategory;
-  category: 'stack' | 'bag' | 'case' | 'bundle' | 'single' | 'bundles' | 'special';
+  category: 'stack' | 'single' | 'prop-money-uk' | 'holographic-stickers';
   printType: PrintType;
   finish: FinishType;
   billsPerUnit: number;

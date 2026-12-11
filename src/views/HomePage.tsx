@@ -40,10 +40,10 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   // 1. Exactly 4 Most Demanded Featured Products for European Film & AI Sets
   const mostDemandedIds = [
-    'euro-50-stack',       // #1 Most filmed bill in European cinema
-    'euro-100-stack',      // #2 Studio best seller for high-stakes transactions
-    'euro-500-stack',      // #3 Discontinued syndicate banknote legend
-    'euro-directors-case', // #4 Turnkey €1,000,000 hero flight case
+    'euro-50-stack',  // #1 Most filmed bill in European cinema
+    'euro-100-stack', // #2 Studio best seller for high-stakes transactions
+    'euro-200-stack', // #3 Industrial gold high roller denomination
+    'euro-500-stack', // #4 Discontinued syndicate banknote legend
   ];
 
   const featuredProducts = mostDemandedIds
@@ -61,7 +61,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         onOpenCompliance={onOpenCompliance}
       />
 
-      {/* 2. Product Categories (3 Core Production Tracks) */}
+      {/* 2. Product Category Showcase (Single Denominations) */}
       <CategoryShowcase onSelectCategory={(cat) => onNavigateShop(cat)} />
 
       {/* 3. 4 Featured Products - Most Demanded */}
@@ -112,8 +112,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Bottom Catalog Discovery Banner */}
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
             <div className="text-xs text-slate-700 text-center sm:text-left">
-              <span className="font-bold text-slate-900 block sm:inline mr-2">Need individual denominations (€5, €10, €20, €200) or customized director packages?</span>
-              <span className="text-slate-500">Explore our complete catalog with single banded stacks, distressed crime notes, and tactical bags.</span>
+              <span className="font-bold text-slate-900 block sm:inline mr-2">Need specific denominations (€5, €10, €20, €50, €100, €200, €500)?</span>
+              <span className="text-slate-500">Explore our complete catalog of single banded Euro prop banknote stacks.</span>
             </div>
             <Link
               to="/shop"

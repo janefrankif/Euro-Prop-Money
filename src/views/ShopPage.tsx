@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { Search, SlidersHorizontal, X, ArrowUpDown, ShieldCheck, Sparkles, ShoppingBag, Layers, Briefcase, Zap } from 'lucide-react';
-import { Product, CoreCategory } from '../types';
+import { Search, SlidersHorizontal, X, ShoppingBag } from 'lucide-react';
+import { Product } from '../types';
 import { PRODUCTS } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
 import { Link } from '../router';
@@ -29,18 +29,18 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'default' | 'price-asc' | 'price-desc' | 'bills'>('default');
 
-  // Quick filter pills: All, €5, €10, €20, €50, €100, €200, Bundles, Double-Sided, Aged
+  // Quick filter pills: All, Category shortcuts, and key denominations
   const quickPills = [
     { id: 'all', label: 'All Props' },
+    { id: 'cat-prop-money-uk', label: 'Prop Money UK' },
+    { id: 'cat-holographic-stickers', label: 'Holographic Stickers' },
     { id: '5', label: '€5 Notes' },
     { id: '10', label: '€10 Notes' },
     { id: '20', label: '€20 Notes' },
     { id: '50', label: '€50 Stacks' },
     { id: '100', label: '€100 Stacks' },
     { id: '200', label: '€200 Stacks' },
-    { id: 'bundles', label: 'Bundles & Cases' },
-    { id: 'double-sided', label: 'Double-Sided' },
-    { id: 'aged', label: 'Aged & Weathered' },
+    { id: '500', label: '€500 Stacks' },
   ];
 
   const handleQuickPill = (pillId: string) => {
@@ -49,17 +49,16 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       setSelectedCoreCategory('all');
       setSelectedDenom('all');
       setSelectedPrint('all');
-    } else if (pillId === 'bundles') {
-      setSelectedCoreCategory('bundles');
+    } else if (pillId === 'cat-prop-money-uk') {
+      setSelectedCoreCategory('prop-money-uk');
       setSelectedDenom('all');
       setSelectedPrint('all');
-    } else if (pillId === 'double-sided') {
-      setSelectedPrint('2-sided');
+    } else if (pillId === 'cat-holographic-stickers') {
+      setSelectedCoreCategory('holographic-stickers');
       setSelectedDenom('all');
-    } else if (pillId === 'aged') {
       setSelectedPrint('all');
-      setSelectedDenom('all');
-    } else if (['5', '10', '20', '50', '100', '200'].includes(pillId)) {
+    } else if (['5', '10', '20', '50', '100', '200', '500'].includes(pillId)) {
+      setSelectedCoreCategory('single');
       setSelectedDenom(pillId);
     }
   };
@@ -68,25 +67,22 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const filteredProducts = useMemo(() => {
     let result = PRODUCTS.filter((product) => {
       // Quick Pill Filter
-      if (selectedQuickPill === 'aged') {
-        if (!product.isAged && product.finish !== 'weathered-stunt') return false;
-      } else if (selectedQuickPill === 'double-sided') {
-        if (product.printType !== '2-sided') return false;
-      } else if (['5', '10', '20', '50', '100', '200'].includes(selectedQuickPill)) {
+      if (['5', '10', '20', '50', '100', '200', '500'].includes(selectedQuickPill)) {
         if (product.denomination.toString() !== selectedQuickPill) return false;
-      } else if (selectedQuickPill === 'bundles') {
-        if (product.coreCategory !== 'bundles') return false;
+      } else if (selectedQuickPill === 'cat-prop-money-uk') {
+        if (product.coreCategory !== 'prop-money-uk') return false;
+      } else if (selectedQuickPill === 'cat-holographic-stickers') {
+        if (product.coreCategory !== 'holographic-stickers') return false;
       }
 
-      // Core Category filter (Single Denominations, Stacks & Bundles, Special Finishes)
+      // Core Category filter (Prop Money Euro, Prop Money UK, Holographic Stickers)
       if (selectedCoreCategory !== 'all') {
         if (product.coreCategory !== selectedCoreCategory) return false;
       }
 
       // Denomination filter
       if (selectedDenom !== 'all') {
-        if (selectedDenom === 'mixed' && product.denomination !== 'mixed') return false;
-        if (selectedDenom !== 'mixed' && product.denomination.toString() !== selectedDenom) return false;
+        if (product.denomination.toString() !== selectedDenom) return false;
       }
 
       // Print Type filter
@@ -206,11 +202,11 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             <>
               <span>/</span>
               <span className="text-amber-700 capitalize font-medium">
-                {selectedCoreCategory === 'single'
-                  ? 'Single Denominations'
-                  : selectedCoreCategory === 'bundles'
-                  ? 'Stacks & Bundles'
-                  : 'Special Finishes'}
+                {selectedCoreCategory === 'prop-money-uk'
+                  ? 'Prop Money UK'
+                  : selectedCoreCategory === 'holographic-stickers'
+                  ? 'Holographic Stickers'
+                  : 'Prop Money Euro'}
               </span>
             </>
           )}
@@ -221,15 +217,15 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           <div>
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-700 font-semibold mb-2">
               <ShoppingBag className="w-4 h-4 text-amber-600" />
-              <span>Euro Prop Catalog</span>
+              <span>Studio Prop Catalog</span>
               <span aria-hidden="true" className="text-slate-300">·</span>
-              <span>100% ECB Decision 2013/10 Legal</span>
+              <span>100% Legal Motion Picture Props</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Shop Euro Prop Money
+              Shop Prop Money &amp; Studio Accessories
             </h1>
             <p className="mt-2 text-sm text-slate-600 max-w-2xl leading-relaxed">
-              Explore camera-calibrated Euro prop currency bundles across our three core production categories. High-definition 8K non-reflective matte finish with legal safe harbor markings.
+              Explore camera-calibrated Prop Money Euro (€5–€500), Prop Money UK (£5–£50), and Holographic Stickers for 8K film &amp; TV sets.
             </p>
           </div>
 
@@ -238,7 +234,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
               type="text"
-              placeholder="Search props, face values, cases..."
+              placeholder="Search denominations, face values..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full min-h-[48px] sm:min-h-[42px] bg-slate-50 border border-slate-300 rounded-lg pl-10 pr-9 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition-all font-sans shadow-2xs"
@@ -276,15 +272,15 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           </div>
         </div>
 
-        {/* 3 Core Category Tabs & Secondary Controls */}
+        {/* Category Tab & Secondary Controls */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200">
           {/* Core Category Tabs */}
           <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-lg border border-slate-200">
             {[
               { id: 'all', label: 'All Products' },
-              { id: 'single', label: 'Single Denominations' },
-              { id: 'bundles', label: 'Stacks & Bundles' },
-              { id: 'special', label: 'Special Finishes' },
+              { id: 'single', label: 'Prop Money Euro' },
+              { id: 'prop-money-uk', label: 'Prop Money UK' },
+              { id: 'holographic-stickers', label: 'Holographic Stickers' },
             ].map((cat) => (
               <button
                 key={cat.id}
@@ -322,7 +318,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                         : 'text-slate-600 hover:text-slate-900 bg-white border border-slate-200 shadow-2xs'
                     }`}
                   >
-                    {denom === 'all' ? 'All' : `€${denom}`}
+                    {denom === 'all' ? 'All' : `${selectedCoreCategory === 'prop-money-uk' ? '£' : '€'}${denom}`}
                   </button>
                 ))}
               </div>
@@ -335,7 +331,6 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 {[
                   { id: 'all', label: 'All' },
                   { id: '2-sided', label: '2-Sided' },
-                  { id: '1-sided', label: '1-Sided' },
                 ].map((print) => (
                   <button
                     key={print.id}

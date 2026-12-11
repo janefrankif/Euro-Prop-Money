@@ -88,13 +88,13 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
   const getCoreCategoryLabel = (cat: string) => {
     switch (cat) {
       case 'single':
-        return 'Single Denominations';
-      case 'bundles':
-        return 'Full Stacks & Production Bundles';
-      case 'special':
-        return 'Special Finishes & Camera-Grade Props';
+        return 'Prop Money Euro';
+      case 'prop-money-uk':
+        return 'Prop Money UK';
+      case 'holographic-stickers':
+        return 'Holographic Stickers';
       default:
-        return 'Prop Money Stacks';
+        return 'Prop Money Euro';
     }
   };
 
@@ -215,7 +215,11 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
           {/* LEFT COLUMN: Gallery & Lens Inspector (7 Cols on LG) */}
           <div className="lg:col-span-7 flex flex-col gap-4">
             {/* Main Stage Viewport */}
-            <div className="relative rounded-2xl bg-slate-950 border border-slate-300 overflow-hidden shadow-xl aspect-[4/3] group">
+            <div
+              className={`relative rounded-2xl border border-slate-300 overflow-hidden shadow-xl aspect-[4/3] group ${
+                product.coreCategory === 'prop-money-uk' ? 'bg-white' : 'bg-slate-950'
+              }`}
+            >
               {/* Product Image */}
               {!imageError ? (
                 <Image
@@ -234,7 +238,9 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   referrerPolicy="no-referrer"
                   onError={() => setImageError(true)}
-                  className={`object-cover object-center transition-all duration-500 ${
+                  className={`${
+                    product.coreCategory === 'prop-money-uk' ? 'object-contain p-3' : 'object-cover'
+                  } object-center transition-all duration-500 ${
                     lensMode === 'tungsten' ? 'sepia-[0.35] brightness-95 contrast-105' : ''
                   } ${
                     lensMode === 'macro' ? 'scale-125 origin-center' : 'scale-100'
@@ -329,14 +335,18 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                         : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                     }`}
                   >
-                    <div className="relative w-full h-12 rounded-lg overflow-hidden mb-1.5 bg-slate-950">
+                    <div
+                      className={`relative w-full h-12 rounded-lg overflow-hidden mb-1.5 ${
+                        product.coreCategory === 'prop-money-uk' ? 'bg-white border border-slate-200' : 'bg-slate-950'
+                      }`}
+                    >
                       <Image
                         src={thumbImg}
                         alt={view.label}
                         fill
                         sizes="120px"
                         referrerPolicy="no-referrer"
-                        className="object-cover"
+                        className={product.coreCategory === 'prop-money-uk' ? 'object-contain p-0.5' : 'object-cover'}
                       />
                     </div>
                     <span className="text-[10px] font-bold text-slate-900 block truncate">{view.label}</span>
@@ -364,7 +374,11 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2 font-mono text-xs">
                 <span className="px-2.5 py-0.5 rounded bg-amber-50 text-amber-800 font-bold border border-amber-200">
-                  {product.denomination === 'mixed' ? 'MIXED DENOMINATION' : `€${product.denomination} PROP REPLICA`}
+                  {product.denomination === 'mixed'
+                    ? 'MIXED DENOMINATION'
+                    : product.denomination === 'sticker-pack'
+                    ? 'HOLOGRAM FOIL ACCESSORY'
+                    : `${product.currencySymbol || '€'}${product.denomination} PROP REPLICA`}
                 </span>
                 <span className="text-slate-300">·</span>
                 <span className="text-slate-600 font-medium">{product.printType === '2-sided' ? 'Full 2-Sided' : '1-Sided Stunt'}</span>
@@ -552,7 +566,12 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                 </button>
               </div>
               <div>
-                <span className="text-zinc-400">TAGS:</span> Euro Prop Money, Movie Props, {product.denomination === 'mixed' ? 'Mixed Stacks' : `€${product.denomination} Notes`}, Cinema Quality
+                <span className="text-zinc-400">TAGS:</span>{' '}
+                {product.coreCategory === 'prop-money-uk'
+                  ? `Prop Money UK, British Pound Movie Props, £${product.denomination} Notes, Cinema Quality`
+                  : product.coreCategory === 'holographic-stickers'
+                  ? 'Holographic Stickers, Prop Security Foil Strips, Cinema Props'
+                  : `Prop Money Euro, Movie Props, ${product.denomination === 'mixed' ? 'Mixed Stacks' : `€${product.denomination} Notes`}, Cinema Quality`}
               </div>
             </div>
 
@@ -671,7 +690,13 @@ export const SingleProductPage: React.FC<SingleProductPageProps> = ({
                     <tbody className="divide-y divide-slate-200">
                       <tr>
                         <th className="py-3.5 px-4 bg-slate-50 text-slate-600 font-semibold w-1/3">Denomination</th>
-                        <td className="py-3.5 px-4 text-slate-900 font-bold">{product.denomination === 'mixed' ? 'Mixed Pack' : `€${product.denomination} Euro`}</td>
+                        <td className="py-3.5 px-4 text-slate-900 font-bold">
+                          {product.denomination === 'mixed'
+                            ? 'Mixed Pack'
+                            : product.denomination === 'sticker-pack'
+                            ? 'Foil Strip Pack'
+                            : `${product.currencySymbol || '€'}${product.denomination} ${product.currencySymbol === '£' ? 'GBP' : 'Euro'}`}
+                        </td>
                       </tr>
                       <tr>
                         <th className="py-3.5 px-4 bg-slate-50 text-slate-600 font-semibold">Face Value Visual</th>
