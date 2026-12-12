@@ -248,6 +248,30 @@ export function resolveRouteSEO(fullPath: string): SEOConfig & { is404: boolean 
         is404: false,
       };
 
+    case 'cart':
+      return {
+        title: 'Shopping Cart | CINE EURO Prop Money',
+        description: 'Review your studio prop money order items, select package quantities, and proceed to checkout.',
+        canonicalPath: '/cart',
+        keywords: ['prop money cart', 'order euro prop money'],
+        ogImage: DEFAULT_OG_IMAGE,
+        type: 'website',
+        is404: false,
+        noIndex: true,
+      };
+
+    case 'checkout':
+      return {
+        title: 'Checkout | CINE EURO Prop Money',
+        description: 'Enter soundstage delivery details and complete your studio prop money order.',
+        canonicalPath: '/checkout',
+        keywords: ['prop money checkout', 'buy prop money'],
+        ogImage: DEFAULT_OG_IMAGE,
+        type: 'website',
+        is404: false,
+        noIndex: true,
+      };
+
     case '404':
     default:
       return {

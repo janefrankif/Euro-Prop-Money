@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useCartStore, getCartItemPackage, getCartItemUnitPrice } from '../store/useCartStore';
 import { Product } from '../types';
+import { useRouter } from '../router';
 
 interface CartDrawerProps {
   onOpenCheckout: () => void;
@@ -45,6 +46,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     getTotalUnits,
   } = useCartStore();
 
+  const { navigate } = useRouter();
   const [shippingOption, setShippingOption] = useState<'standard' | 'express'>('standard');
 
   const subtotal = getSubtotal();
@@ -349,33 +351,44 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </div>
               </div>
 
-              {/* Action Buttons */}
+              {/* Action Buttons (WooCommerce Mini-Cart Style) */}
               <div className="space-y-2 pt-1">
-                <button
-                  disabled={subtotal < 150.00}
-                  onClick={() => {
-                    if (subtotal < 150.00) return;
-                    setIsOpen(false);
-                    onOpenCheckout();
-                  }}
-                  className={`w-full min-h-[48px] py-3.5 px-4 font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 font-mono shadow-md cursor-pointer ${
-                    subtotal < 150.00
-                      ? 'bg-slate-200 text-slate-400 cursor-not-allowed hover:bg-slate-200 shadow-none'
-                      : 'bg-amber-400 text-slate-950 hover:bg-amber-300 active:scale-[0.99]'
-                  }`}
-                >
-                  <span>Proceed to Checkout {subtotal < 150.00 ? '(Min €150)' : ''}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    onClick={() => {
+                      setIsOpen(false);
+                      navigate('/cart');
+                    }}
+                    className="min-h-[44px] py-2.5 px-3 bg-white text-slate-900 border border-slate-300 rounded-xl hover:bg-slate-100 transition-colors text-xs font-bold font-mono text-center cursor-pointer shadow-2xs"
+                  >
+                    View Cart
+                  </button>
+                  <button
+                    disabled={subtotal < 150.00}
+                    onClick={() => {
+                      if (subtotal < 150.00) return;
+                      setIsOpen(false);
+                      navigate('/checkout');
+                    }}
+                    className={`min-h-[44px] py-2.5 px-3 font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 font-mono shadow-xs cursor-pointer ${
+                      subtotal < 150.00
+                        ? 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
+                        : 'bg-amber-400 text-slate-950 hover:bg-amber-300 active:scale-[0.99]'
+                    }`}
+                  >
+                    <span>Checkout</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
 
                 <button
                   onClick={() => {
                     setIsOpen(false);
                     onOpenQuote();
                   }}
-                  className="w-full min-h-[48px] py-2.5 px-4 bg-white text-slate-700 border border-slate-300 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition-colors text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-2xs font-mono"
+                  className="w-full min-h-[40px] py-2 px-3 bg-slate-50 text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer font-mono"
                 >
-                  <FileText className="w-3.5 h-3.5 text-amber-600" />
+                  <FileText className="w-3 h-3 text-amber-600" />
                   <span>Generate Production PO / Invoice Quote</span>
                 </button>
               </div>

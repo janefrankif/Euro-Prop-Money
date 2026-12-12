@@ -45,13 +45,13 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-xs">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 lg:gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Brand Logo & Wordmark */}
-        <div className="flex items-center gap-3 shrink-0">
+      <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between gap-2 lg:gap-4 px-3 sm:px-6 lg:px-8">
+        {/* Zone 1: Brand Logo & Wordmark (Compact) */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle mobile menu"
-            className="md:hidden min-w-[48px] min-h-[48px] flex items-center justify-center text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -62,17 +62,17 @@ export const Header: React.FC<HeaderProps> = ({
             className="text-left cursor-pointer flex items-center"
             aria-label="Euro Prop Money Home"
           >
-            <SiteLogo size="md" variant="full" />
+            <SiteLogo size="sm" variant="compact" />
           </Link>
         </div>
 
-        {/* Zone 2: Desktop Navigation Links (All Caps Lock) with Shop Category Dropdown */}
-        <nav className="hidden md:flex items-center gap-5 lg:gap-6 text-xs font-bold tracking-wider text-slate-700 uppercase">
+        {/* Zone 2: Compact Desktop Navigation Links with Shop Category Dropdown */}
+        <nav className="hidden md:flex items-center gap-2 lg:gap-3.5 xl:gap-5 text-[11px] xl:text-xs font-bold tracking-wide text-slate-700 uppercase shrink min-w-0">
           {/* HOME */}
           <Link
             to="/"
             onClick={closeMenus}
-            className={`transition-all cursor-pointer whitespace-nowrap py-1 ${
+            className={`transition-colors cursor-pointer whitespace-nowrap px-1 py-1 ${
               currentPage === 'home'
                 ? 'text-amber-600 border-b-2 border-amber-500 font-extrabold'
                 : 'text-slate-700 hover:text-slate-900'
@@ -87,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({
               to="/shop"
               onClick={closeMenus}
               onMouseEnter={() => setShopDropdownOpen(true)}
-              className={`flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap py-1 ${
+              className={`flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap px-1 py-1 ${
                 currentPage === 'shop'
                   ? 'text-amber-600 border-b-2 border-amber-500 font-extrabold'
                   : 'text-slate-700 hover:text-slate-900'
@@ -161,24 +161,24 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          {/* ABOUT US */}
+          {/* ABOUT */}
           <Link
             to="/about"
             onClick={closeMenus}
-            className={`transition-all cursor-pointer whitespace-nowrap py-1 ${
+            className={`transition-colors cursor-pointer whitespace-nowrap px-1 py-1 ${
               currentPage === 'about'
                 ? 'text-amber-600 border-b-2 border-amber-500 font-extrabold'
                 : 'text-slate-700 hover:text-slate-900'
             }`}
           >
-            ABOUT US
+            ABOUT
           </Link>
 
           {/* CONTACT */}
           <Link
             to="/contact"
             onClick={closeMenus}
-            className={`transition-all cursor-pointer whitespace-nowrap py-1 ${
+            className={`transition-colors cursor-pointer whitespace-nowrap px-1 py-1 ${
               currentPage === 'contact'
                 ? 'text-amber-600 border-b-2 border-amber-500 font-extrabold'
                 : 'text-slate-700 hover:text-slate-900'
@@ -191,7 +191,7 @@ export const Header: React.FC<HeaderProps> = ({
           <Link
             to="/blog"
             onClick={closeMenus}
-            className={`transition-all cursor-pointer whitespace-nowrap py-1 ${
+            className={`transition-colors cursor-pointer whitespace-nowrap px-1 py-1 ${
               currentPage === 'blog'
                 ? 'text-amber-600 border-b-2 border-amber-500 font-extrabold'
                 : 'text-slate-700 hover:text-slate-900'
@@ -200,24 +200,24 @@ export const Header: React.FC<HeaderProps> = ({
             BLOG
           </Link>
 
-          {/* ECB LEGAL COMPLIANCE */}
+          {/* ECB COMPLIANCE */}
           <Link
             to="/compliance"
             onClick={closeMenus}
-            className={`flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap py-1 ${
+            className={`flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap px-1 py-1 ${
               currentPage === 'compliance'
                 ? 'text-amber-600 border-b-2 border-amber-500 font-extrabold'
                 : 'text-emerald-700 hover:text-emerald-800'
             }`}
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>ECB LEGAL COMPLIANCE</span>
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <span>ECB COMPLIANCE</span>
           </Link>
         </nav>
 
-        {/* Zone 3: CTA & Cart Drawer Trigger */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-          {/* Live Search Input Bar */}
+        {/* Zone 3: Compact CTA & Actions */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Live Search Input Bar (Compact) */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -227,36 +227,36 @@ export const Header: React.FC<HeaderProps> = ({
                 window.location.href = `/shop?q=${encodeURIComponent(input.trim())}`;
               }
             }}
-            className="hidden lg:flex items-center relative max-w-xs"
+            className="hidden lg:flex items-center relative"
           >
             <input
               type="text"
               name="headerSearch"
-              placeholder="Search (e.g. euro prop money, kaufen)..."
-              className="w-48 xl:w-56 bg-slate-100 border border-slate-300 rounded-lg py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition-all font-sans"
+              placeholder="Search..."
+              className="w-28 lg:w-36 xl:w-44 bg-slate-100 hover:bg-slate-50 focus:bg-white border border-slate-200 focus:border-amber-400 rounded-lg py-1.5 pl-7 pr-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all font-sans"
             />
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2 pointer-events-none" />
           </form>
 
-          {/* Order Now Link */}
+          {/* Order Now Link (Compact) */}
           <Link
             to="/shop"
             onClick={closeMenus}
-            className="hidden sm:flex items-center min-h-[48px] sm:min-h-[44px] gap-1.5 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-950 bg-amber-400 rounded-lg hover:bg-amber-300 transition-all cursor-pointer shadow-xs active:scale-95 whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-950 bg-amber-400 rounded-lg hover:bg-amber-300 transition-all cursor-pointer shadow-2xs active:scale-95 whitespace-nowrap"
           >
             <Zap className="w-3.5 h-3.5" />
             <span>Order Now</span>
           </Link>
 
-          {/* Quick Cart Drawer Trigger with item counter */}
+          {/* Quick Cart Drawer Trigger with item counter (Compact) */}
           <button
             onClick={() => setIsOpen(true)}
             aria-label={`Open shopping cart with ${itemCount} items`}
-            className="relative flex items-center justify-center min-w-[48px] min-h-[48px] gap-2 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-900 bg-slate-100 border border-slate-200 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="relative flex items-center justify-center min-w-[44px] sm:min-w-[48px] h-[38px] sm:h-[40px] gap-1.5 px-2.5 sm:px-3 text-xs font-semibold uppercase tracking-wider text-slate-900 bg-slate-100 border border-slate-200 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ShoppingBag className="w-4 h-4 text-amber-600" />
-            <span className="hidden lg:inline">Cart</span>
-            <span className="inline-flex items-center justify-center min-w-5 h-5 px-1 text-[11px] font-mono font-bold text-slate-950 bg-amber-400 rounded">
+            <span className="hidden sm:inline">Cart</span>
+            <span className="inline-flex items-center justify-center min-w-4 h-4 sm:min-w-5 sm:h-5 px-1 text-[10px] sm:text-[11px] font-mono font-bold text-slate-950 bg-amber-400 rounded">
               {itemCount}
             </span>
           </button>
@@ -266,6 +266,28 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Mobile Menu Dropdown with Real Paths */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3 text-xs font-bold tracking-wider uppercase">
+          {/* Mobile Search */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const input = (e.currentTarget.elements.namedItem('mobileHeaderSearch') as HTMLInputElement)?.value;
+              if (input && input.trim()) {
+                closeMenus();
+                onNavigate('shop');
+                window.location.href = `/shop?q=${encodeURIComponent(input.trim())}`;
+              }
+            }}
+            className="flex items-center relative pb-1"
+          >
+            <input
+              type="text"
+              name="mobileHeaderSearch"
+              placeholder="Search catalog (e.g. euro prop money)..."
+              className="w-full min-h-[44px] bg-slate-100 border border-slate-200 rounded-lg py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 font-sans normal-case"
+            />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+          </form>
+
           <nav className="flex flex-col space-y-1">
             <Link
               to="/"

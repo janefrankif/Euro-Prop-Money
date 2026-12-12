@@ -41,6 +41,8 @@ const ContactPage = dynamic(() => import('./views/ContactPage').then((m) => m.Co
 const BlogPage = dynamic(() => import('./views/BlogPage').then((m) => m.BlogPage));
 const CompliancePage = dynamic(() => import('./views/CompliancePage').then((m) => m.CompliancePage));
 const SingleProductPage = dynamic(() => import('./views/SingleProductPage').then((m) => m.SingleProductPage));
+const CartPage = dynamic(() => import('./views/CartPage').then((m) => m.CartPage));
+const CheckoutPage = dynamic(() => import('./views/CheckoutPage').then((m) => m.CheckoutPage));
 const NotFoundPage = dynamic(() => import('./views/NotFoundPage').then((m) => m.NotFoundPage));
 
 import { Product } from './types';
@@ -78,6 +80,10 @@ function AppContent() {
       navigate('/blog');
     } else if (p === 'compliance') {
       navigate('/compliance');
+    } else if (p === 'cart') {
+      navigate('/cart');
+    } else if (p === 'checkout') {
+      navigate('/checkout');
     } else {
       navigate(`/${p}`);
     }
@@ -172,6 +178,21 @@ function AppContent() {
             onNavigateHome={() => navigate('/')}
             onNavigateShop={() => navigate('/shop')}
             onOpenQuote={() => setIsQuoteOpen(true)}
+          />
+        )}
+
+        {route.view === 'cart' && (
+          <CartPage
+            onNavigateHome={() => navigate('/')}
+            onNavigateShop={() => navigate('/shop')}
+            onOpenCheckout={() => navigate('/checkout')}
+          />
+        )}
+
+        {route.view === 'checkout' && (
+          <CheckoutPage
+            onNavigateHome={() => navigate('/')}
+            onNavigateShop={() => navigate('/shop')}
           />
         )}
 

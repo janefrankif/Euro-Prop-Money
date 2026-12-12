@@ -3,7 +3,7 @@ import { PRODUCTS } from '../data/products';
 import { BLOG_POSTS, BlogPost } from '../data/blog';
 import { resolveKeywordQuery, KeywordTarget } from '../data/keywordMapping';
 
-export type PageView = 'home' | 'shop' | 'product' | 'about' | 'contact' | 'blog' | 'compliance' | '404';
+export type PageView = 'home' | 'shop' | 'product' | 'about' | 'contact' | 'blog' | 'compliance' | 'cart' | 'checkout' | '404';
 
 export interface RouteState {
   view: PageView;
@@ -165,6 +165,16 @@ export function parsePath(fullPath: string): RouteState {
   // 7. ECB Compliance page: /compliance or /legal-compliance
   if (cleanPath === '/compliance' || cleanPath === '/legal-compliance') {
     return { view: 'compliance', path: '/compliance' };
+  }
+
+  // 8. Cart page: /cart
+  if (cleanPath === '/cart') {
+    return { view: 'cart', path: '/cart' };
+  }
+
+  // 9. Checkout page: /checkout
+  if (cleanPath === '/checkout') {
+    return { view: 'checkout', path: '/checkout' };
   }
 
   // Fallback: direct product slug
