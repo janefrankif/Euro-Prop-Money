@@ -33,7 +33,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigateShop,
   onOpenCompliance,
   onOpenQuote,
-  onReadPost,
 }) => {
   // 1. Exactly 4 Most Demanded Featured Products (evenly mixed Euro & UK Prop Notes)
   const mostDemandedIds = [
@@ -155,60 +154,64 @@ export const HomePage: React.FC<HomePageProps> = ({
             {featuredBlogPosts.map((post) => (
               <article
                 key={post.id}
-                onClick={() => onReadPost(post)}
-                className="group rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col justify-between hover:border-amber-400 transition-all duration-200 cursor-pointer hover:-translate-y-1 shadow-sm hover:shadow-md"
+                className="group rounded-2xl bg-white border border-slate-200 overflow-hidden hover:border-amber-400 transition-all duration-200 hover:-translate-y-1 shadow-sm hover:shadow-md flex flex-col"
               >
-                {post.image && (
-                  <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-                    <Image
-                      src={post.image}
-                      alt={post.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      referrerPolicy="no-referrer"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
-                    <div className="absolute bottom-2.5 left-3">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-2 py-0.5 rounded">
-                        {post.category}
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-2">
-                      <span>{post.date}</span>
-                      <span>{post.readTime}</span>
-                    </div>
-
-                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-amber-600 transition-colors mb-2 leading-snug line-clamp-2">
-                      {post.title}
-                    </h3>
-
-                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3">
-                      {post.summary}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 mb-3">
-                      {post.tags.slice(0, 2).map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium"
-                        >
-                          #{tag}
+                <Link
+                  to={`/blog/${post.slug || post.id}`}
+                  className="flex flex-col justify-between h-full cursor-pointer"
+                >
+                  {post.image && (
+                    <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        referrerPolicy="no-referrer"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
+                      <div className="absolute bottom-2.5 left-3">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-2 py-0.5 rounded">
+                          {post.category}
                         </span>
-                      ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-2">
+                        <span>{post.date}</span>
+                        <span>{post.readTime}</span>
+                      </div>
+
+                      <h3 className="text-sm font-bold text-slate-900 group-hover:text-amber-600 transition-colors mb-2 leading-snug line-clamp-2">
+                        {post.title}
+                      </h3>
+
+                      <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3">
+                        {post.summary}
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5 mb-3">
+                        {post.tags.slice(0, 2).map((tag, tIdx) => (
+                          <span
+                            key={tIdx}
+                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium"
+                          >
+                            #{tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-slate-100 text-xs font-bold text-slate-700 group-hover:text-amber-600 flex items-center justify-between transition-colors">
+                      <span>Read Guide</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-amber-600 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
-
-                  <div className="pt-3 border-t border-slate-100 text-xs font-bold text-slate-700 group-hover:text-amber-600 flex items-center justify-between transition-colors">
-                    <span>Read Guide</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-amber-600 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
+                </Link>
               </article>
             ))}
           </div>

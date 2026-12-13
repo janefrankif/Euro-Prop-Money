@@ -11,7 +11,7 @@ interface BlogPageProps {
   onReadPost: (post: BlogPost) => void;
 }
 
-export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, onReadPost }) => {
+export const BlogPage: React.FC<BlogPageProps> = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const categories = ['all', 'Legal Compliance', 'Virtual Production', 'Cinematography', 'Production Logistics'];
@@ -128,75 +128,79 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, onReadPost }
           {filteredPosts.map((post, idx) => (
             <article
               key={post.id}
-              onClick={() => onReadPost(post)}
-              className="group rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col justify-between hover:border-amber-400 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer hover:-translate-y-1 block"
+              className="group rounded-2xl bg-white border border-slate-200 overflow-hidden hover:border-amber-400 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col"
             >
-              <div>
-                {post.image && (
-                  <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
-                    <Image
-                      src={post.image}
-                      alt={post.title}
-                      fill
-                      priority={idx < 2}
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      referrerPolicy="no-referrer"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
-                    <div className="absolute bottom-3 left-3">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-2 py-0.5 rounded">
+              <Link
+                to={`/blog/${post.slug || post.id}`}
+                className="flex flex-col justify-between h-full cursor-pointer"
+              >
+                <div>
+                  {post.image && (
+                    <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-950">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        priority={idx < 2}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        referrerPolicy="no-referrer"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
+                      <div className="absolute bottom-3 left-3">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-2 py-0.5 rounded">
+                          {post.category}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="p-6 sm:p-8">
+                    <div className="flex items-center justify-between text-xs font-mono text-slate-500 mb-4">
+                      <span className="text-amber-600 font-bold uppercase">
                         {post.category}
                       </span>
+                      <div className="flex items-center gap-3">
+                        <span className="flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5" />
+                          {post.date}
+                        </span>
+                        <span>·</span>
+                        <span className="flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5" />
+                          {post.readTime}
+                        </span>
+                      </div>
+                    </div>
+
+                    <h2 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors mb-3 leading-snug">
+                      {post.title}
+                    </h2>
+
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                      {post.summary}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 mb-2">
+                      {post.tags.map((t) => (
+                        <span
+                          key={t}
+                          className="text-[11px] font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200"
+                        >
+                          #{t}
+                        </span>
+                      ))}
                     </div>
                   </div>
-                )}
+                </div>
 
-                <div className="p-6 sm:p-8">
-                  <div className="flex items-center justify-between text-xs font-mono text-slate-500 mb-4">
-                    <span className="text-amber-600 font-bold uppercase">
-                      {post.category}
-                    </span>
-                    <div className="flex items-center gap-3">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5" />
-                        {post.date}
-                      </span>
-                      <span>·</span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" />
-                        {post.readTime}
-                      </span>
-                    </div>
-                  </div>
-
-                  <h2 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors mb-3 leading-snug">
-                    {post.title}
-                  </h2>
-
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                    {post.summary}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-2">
-                    {post.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="text-[11px] font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200"
-                      >
-                        #{t}
-                      </span>
-                    ))}
+                <div className="p-6 sm:p-8 pt-0">
+                  <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-slate-600 group-hover:text-slate-900 transition-colors">
+                    <span>Read Full Industry Guide</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-amber-500" />
                   </div>
                 </div>
-              </div>
-
-              <div className="p-6 sm:p-8 pt-0">
-                <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-slate-600 group-hover:text-slate-900 transition-colors">
-                  <span>Read Full Industry Guide</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-amber-500" />
-                </div>
-              </div>
+              </Link>
             </article>
           ))}
         </div>

@@ -24,9 +24,6 @@ const StudioQuoteModal = dynamic(
   () => import('./components/StudioQuoteModal').then((m) => m.StudioQuoteModal),
   { ssr: false }
 );
-const BlogModal = dynamic(() => import('./components/BlogModal').then((m) => m.BlogModal), {
-  ssr: false,
-});
 const LegalModal = dynamic(() => import('./components/LegalModal').then((m) => m.LegalModal), {
   ssr: false,
 });
@@ -39,6 +36,7 @@ const ShopPage = dynamic(() => import('./views/ShopPage').then((m) => m.ShopPage
 const AboutPage = dynamic(() => import('./views/AboutPage').then((m) => m.AboutPage));
 const ContactPage = dynamic(() => import('./views/ContactPage').then((m) => m.ContactPage));
 const BlogPage = dynamic(() => import('./views/BlogPage').then((m) => m.BlogPage));
+const BlogPostPage = dynamic(() => import('./views/BlogPostPage').then((m) => m.BlogPostPage));
 const CompliancePage = dynamic(() => import('./views/CompliancePage').then((m) => m.CompliancePage));
 const SingleProductPage = dynamic(() => import('./views/SingleProductPage').then((m) => m.SingleProductPage));
 const CartPage = dynamic(() => import('./views/CartPage').then((m) => m.CartPage));
@@ -55,7 +53,6 @@ function AppContent() {
   const isCartOpen = useCartStore((s) => s.isOpen);
 
   const [inspectedProduct, setInspectedProduct] = useState<Product | null>(null);
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState<boolean>(false);
   const [isQuoteOpen, setIsQuoteOpen] = useState<boolean>(false);
   const [isLegalOpen, setIsLegalOpen] = useState<boolean>(false);
@@ -94,8 +91,7 @@ function AppContent() {
   };
 
   const handleReadPost = (post: BlogPost) => {
-    setSelectedPost(null);
-    navigate(`/blog/${post.slug || post.id}`, { scroll: false });
+    navigate(`/blog/${post.slug || post.id}`);
   };
 
   // Determine current active page for header navigation highlight
@@ -169,10 +165,14 @@ function AppContent() {
         )}
 
         {route.view === 'blog' && (
-          <BlogPage
-            onNavigateHome={() => navigate('/')}
-            onReadPost={handleReadPost}
-          />
+          route.blogPost ? (
+            <BlogPostPage post={route.blogPost} />
+          ) : (
+            <BlogPage
+              onNavigateHome={() => navigate('/')}
+              onReadPost={handleReadPost}
+            />
+          )
         )}
 
         {route.view === 'compliance' && (
@@ -266,19 +266,6 @@ function AppContent() {
         <StudioQuoteModal
           isOpen={isQuoteOpen}
           onClose={() => setIsQuoteOpen(false)}
-        />
-      )}
-
-      {/* Full-Length Blog Article Reader Modal */}
-      {(selectedPost || route.blogPost) && (
-        <BlogModal
-          post={selectedPost || route.blogPost || null}
-          onClose={() => {
-            setSelectedPost(null);
-            if (route.blogPost) {
-              navigate('/blog', { scroll: false });
-            }
-          }}
         />
       )}
 
