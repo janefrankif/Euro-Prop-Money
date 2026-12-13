@@ -94,7 +94,8 @@ function AppContent() {
   };
 
   const handleReadPost = (post: BlogPost) => {
-    setSelectedPost(post);
+    setSelectedPost(null);
+    navigate(`/blog/${post.slug || post.id}`, { scroll: false });
   };
 
   // Determine current active page for header navigation highlight
@@ -133,6 +134,7 @@ function AppContent() {
             onInspectProduct={handleInspect}
             onSelectProduct={navigateToProduct}
             initialCategory={route.category || 'all'}
+            initialSearchQuery={route.searchQuery || ''}
             onNavigateHome={() => navigate('/')}
           />
         )}
@@ -274,7 +276,7 @@ function AppContent() {
           onClose={() => {
             setSelectedPost(null);
             if (route.blogPost) {
-              navigate('/blog', { replace: true, scroll: false });
+              navigate('/blog', { scroll: false });
             }
           }}
         />

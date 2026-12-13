@@ -20,7 +20,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenCheckout,
 }) => {
   const { getItemCount, setIsOpen } = useCartStore();
-  const { navigateToCategory } = useRouter();
+  const { navigate } = useRouter();
   const mounted = useIsMounted();
   const itemCount = mounted ? getItemCount() : 0;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -223,8 +223,8 @@ export const Header: React.FC<HeaderProps> = ({
               e.preventDefault();
               const input = (e.currentTarget.elements.namedItem('headerSearch') as HTMLInputElement)?.value;
               if (input && input.trim()) {
-                onNavigate('shop');
-                window.location.href = `/shop?q=${encodeURIComponent(input.trim())}`;
+                closeMenus();
+                navigate(`/shop?q=${encodeURIComponent(input.trim())}`);
               }
             }}
             className="hidden lg:flex items-center relative"
@@ -273,8 +273,7 @@ export const Header: React.FC<HeaderProps> = ({
               const input = (e.currentTarget.elements.namedItem('mobileHeaderSearch') as HTMLInputElement)?.value;
               if (input && input.trim()) {
                 closeMenus();
-                onNavigate('shop');
-                window.location.href = `/shop?q=${encodeURIComponent(input.trim())}`;
+                navigate(`/shop?q=${encodeURIComponent(input.trim())}`);
               }
             }}
             className="flex items-center relative pb-1"

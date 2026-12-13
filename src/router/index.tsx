@@ -1,6 +1,12 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, useMemo } from 'react';
+import React, { Suspense, createContext, useContext, useEffect, useState, useMemo, useCallback } from 'react';
+import NextLink from 'next/link';
+import {
+  useRouter as useNextRouter,
+  usePathname,
+  useSearchParams,
+} from 'next/navigation';
 import { Product } from '../types';
 import {
   PageView,
@@ -46,41 +52,45 @@ const defaultRouterValue: RouterContextType = {
 
 const RouterContext = createContext<RouterContextType>(defaultRouterValue);
 
-export const RouterProvider: React.FC<{ children: React.ReactNode; initialPath?: string }> = ({ 
-  children,
-  initialPath = '/'
-}) => {
-  // Use initialPath for state initialization so SSR and initial client hydration match EXACTLY
-  const [route, setRoute] = useState<RouteState>(() => parsePath(initialPath));
+function extractSearchFromPath(path: string): string {
+  const qIdx = path.indexOf('?');
+  return qIdx >= 0 ? path.slice(qIdx) : '';
+}
+
+const SearchParamsSync: React.FC<{ onChange: (search: string) => void }> = ({ onChange }) => {
+  const searchParams = useSearchParams();
+  const serialized = searchParams ? searchParams.toString() : '';
 
   useEffect(() => {
-    // Handle hash migration safely inside effect after mount
+    onChange(serialized ? `?${serialized}` : '');
+  }, [serialized, onChange]);
+
+  return null;
+};
+
+export const RouterProvider: React.FC<{ children: React.ReactNode; initialPath?: string }> = ({
+  children,
+  initialPath = '/',
+}) => {
+  const nextRouter = useNextRouter();
+  const pathname = usePathname();
+  const [searchString, setSearchString] = useState<string>(() => extractSearchFromPath(initialPath));
+
+  // Handle legacy hash URLs (#/...) by redirecting via Next.js App Router
+  useEffect(() => {
     if (typeof window !== 'undefined' && window.location.hash?.startsWith('#/')) {
       const migrated = window.location.hash.replace('#/', '/');
-      try {
-        window.history.replaceState({}, '', migrated);
-        const parsed = parseCurrentLocation();
-        React.startTransition(() => {
-          setRoute(parsed);
-        });
-      } catch {
-        // Fallback
-      }
+      nextRouter.replace(migrated);
     }
+  }, [nextRouter]);
 
-    const handlePopState = () => {
-      const parsed = parseCurrentLocation();
-      React.startTransition(() => {
-        setRoute(parsed);
-      });
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    };
+  const effectivePathname = pathname || initialPath.split('?')[0] || '/';
+  const route = useMemo(
+    () => parsePath(`${effectivePathname}${searchString}`),
+    [effectivePathname, searchString]
+  );
 
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  // Synchronize document title, meta description, and canonical link dynamically to match SSR metadata
+  // Keep document title, meta description, and canonical link synced during client transitions
   useEffect(() => {
     const targetPath =
       route.keywordTarget && route.view !== 'product' && route.view !== 'compliance'
@@ -104,39 +114,40 @@ export const RouterProvider: React.FC<{ children: React.ReactNode; initialPath?:
     }
   }, [route]);
 
-  const navigate = React.useCallback((to: string, options?: { replace?: boolean; scroll?: boolean }) => {
-    let cleanTo = to.trim();
-    if (!cleanTo.startsWith('/')) {
-      cleanTo = `/${cleanTo}`;
-    }
+  const navigate = useCallback(
+    (to: string, options?: { replace?: boolean; scroll?: boolean }) => {
+      let cleanTo = to.trim();
+      if (!cleanTo.startsWith('/') && !cleanTo.startsWith('http')) {
+        cleanTo = `/${cleanTo}`;
+      }
 
-    if (options?.replace) {
-      window.history.replaceState({}, '', cleanTo);
-    } else {
-      window.history.pushState({}, '', cleanTo);
-    }
+      const scrollOpt = options?.scroll !== false;
+      if (options?.replace) {
+        nextRouter.replace(cleanTo, { scroll: scrollOpt });
+      } else {
+        nextRouter.push(cleanTo, { scroll: scrollOpt });
+      }
+    },
+    [nextRouter]
+  );
 
-    const updated = parseCurrentLocation();
-    React.startTransition(() => {
-      setRoute(updated);
-    });
+  const navigateToProduct = useCallback(
+    (product: Product) => {
+      navigate(`/products/${product.slug || product.id}`);
+    },
+    [navigate]
+  );
 
-    if (options?.scroll !== false) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-  }, []);
-
-  const navigateToProduct = React.useCallback((product: Product) => {
-    navigate(`/products/${product.slug || product.id}`);
-  }, [navigate]);
-
-  const navigateToCategory = React.useCallback((category: string) => {
-    if (category === 'all' || !category) {
-      navigate('/shop');
-    } else {
-      navigate(`/shop?category=${encodeURIComponent(category)}`);
-    }
-  }, [navigate]);
+  const navigateToCategory = useCallback(
+    (category: string) => {
+      if (category === 'all' || !category) {
+        navigate('/shop');
+      } else {
+        navigate(`/shop?category=${encodeURIComponent(category)}`);
+      }
+    },
+    [navigate]
+  );
 
   const value = useMemo(
     () => ({
@@ -148,7 +159,14 @@ export const RouterProvider: React.FC<{ children: React.ReactNode; initialPath?:
     [route, navigate, navigateToProduct, navigateToCategory]
   );
 
-  return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>;
+  return (
+    <RouterContext.Provider value={value}>
+      <Suspense fallback={null}>
+        <SearchParamsSync onChange={setSearchString} />
+      </Suspense>
+      {children}
+    </RouterContext.Provider>
+  );
 };
 
 export function useRouter() {
@@ -156,10 +174,11 @@ export function useRouter() {
   return context || defaultRouterValue;
 }
 
-interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+interface LinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
   to: string;
   replace?: boolean;
   scroll?: boolean;
+  prefetch?: boolean;
   className?: string;
   children: React.ReactNode;
 }
@@ -168,35 +187,25 @@ export const Link: React.FC<LinkProps> = ({
   to,
   replace,
   scroll = true,
+  prefetch,
   className = '',
-  onClick,
   children,
   ...rest
 }) => {
-  const { navigate } = useRouter();
-
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // Preserve standard browser behavior for middle clicks, command/ctrl clicks, or external targets
-    if (
-      !e.defaultPrevented &&
-      e.button === 0 && // Left click only
-      !e.metaKey &&
-      !e.ctrlKey &&
-      !e.altKey &&
-      !e.shiftKey &&
-      (!rest.target || rest.target === '_self')
-    ) {
-      e.preventDefault();
-      onClick?.(e);
-      navigate(to, { replace, scroll });
-    } else {
-      onClick?.(e);
-    }
-  };
+  const href = to.startsWith('/') || to.startsWith('http') || to.startsWith('mailto:') || to.startsWith('tel:')
+    ? to
+    : `/${to}`;
 
   return (
-    <a href={to} onClick={handleClick} className={className} {...rest}>
+    <NextLink
+      href={href}
+      replace={replace}
+      scroll={scroll}
+      prefetch={prefetch}
+      className={className}
+      {...rest}
+    >
       {children}
-    </a>
+    </NextLink>
   );
 };

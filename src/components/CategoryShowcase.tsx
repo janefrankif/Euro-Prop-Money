@@ -74,7 +74,6 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = ({ onSelectCate
               <Link
                 key={cat.id}
                 to={categoryUrl}
-                onClick={() => onSelectCategory(cat.actionCategory)}
                 className="group relative rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col justify-between hover:border-amber-400 transition-all duration-300 cursor-pointer hover:-translate-y-1 shadow-sm hover:shadow-xl block"
               >
                 <div>

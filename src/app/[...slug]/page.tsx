@@ -2,25 +2,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import AppWrapper from '../AppWrapper';
 import { buildMetadata, resolveRouteSEO } from '../../lib/seo';
-import { PRODUCTS } from '../../data/products';
-import { BLOG_POSTS } from '../../data/blog';
-
-export function generateStaticParams() {
-  const baseRoutes = [
-    { slug: ['shop'] },
-    { slug: ['about'] },
-    { slug: ['contact'] },
-    { slug: ['blog'] },
-    { slug: ['compliance'] },
-  ];
-  const productRoutes = PRODUCTS.map((p) => ({
-    slug: ['products', p.slug || p.id],
-  }));
-  const blogRoutes = BLOG_POSTS.map((b) => ({
-    slug: ['blog', b.slug || b.id],
-  }));
-  return [...baseRoutes, ...productRoutes, ...blogRoutes];
-}
 
 export const dynamicParams = true;
 

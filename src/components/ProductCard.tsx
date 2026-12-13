@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { ShoppingBag, Eye, Check, ShieldCheck } from 'lucide-react';
 import { Product } from '../types';
 import { useCartStore } from '../store/useCartStore';
-import { Link, useRouter } from '../router';
+import { Link } from '../router';
 
 interface ProductCardProps {
   product: Product;
@@ -17,28 +17,15 @@ interface ProductCardProps {
 export const ProductCard: React.FC<ProductCardProps> = ({ 
   product, 
   onInspect,
-  onSelectProduct,
   priority = false,
 }) => {
   const [imageError, setImageError] = useState(false);
   const [quantity] = useState(1);
   const [addedAnimation, setAddedAnimation] = useState(false);
-  const { navigateToProduct } = useRouter();
 
   const { addItem } = useCartStore();
 
   const productUrl = `/products/${product.slug || product.id}`;
-
-  const handleOpenProduct = (e: React.MouseEvent) => {
-    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
-      e.preventDefault();
-      if (onSelectProduct) {
-        onSelectProduct(product);
-      } else {
-        navigateToProduct(product);
-      }
-    }
-  };
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -58,7 +45,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       >
         <Link 
           to={productUrl}
-          onClick={handleOpenProduct}
           className="w-full h-full block"
         >
           {!imageError ? (
@@ -144,7 +130,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Product Title */}
         <h3 className="text-[15px] font-semibold text-slate-900 group-hover:text-amber-600 transition-colors line-clamp-1 mb-1.5">
-          <Link to={productUrl} onClick={handleOpenProduct} className="hover:underline inline-flex items-center min-h-[32px]">
+          <Link to={productUrl} className="hover:underline inline-flex items-center min-h-[32px]">
             {product.name}
           </Link>
         </h3>

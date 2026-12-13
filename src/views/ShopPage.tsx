@@ -5,12 +5,13 @@ import { Search, SlidersHorizontal, X, ShoppingBag } from 'lucide-react';
 import { Product } from '../types';
 import { PRODUCTS } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
-import { Link } from '../router';
+import { Link, useRouter } from '../router';
 
 interface ShopPageProps {
   onInspectProduct: (product: Product) => void;
   onSelectProduct?: (product: Product) => void;
   initialCategory?: string;
+  initialSearchQuery?: string;
   onNavigateHome: () => void;
 }
 
@@ -18,16 +19,42 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   onInspectProduct,
   onSelectProduct,
   initialCategory = 'all',
-  onNavigateHome,
+  initialSearchQuery = '',
 }) => {
-  const [userCoreCategory, setUserCoreCategory] = useState<string | null>(null);
-  const selectedCoreCategory = userCoreCategory ?? initialCategory;
-  const setSelectedCoreCategory = (cat: string) => setUserCoreCategory(cat);
-  const [selectedQuickPill, setSelectedQuickPill] = useState<string>('all');
+  const { navigate, navigateToCategory } = useRouter();
+  const [prevInitialCategory, setPrevInitialCategory] = useState<string>(initialCategory);
+  const [prevInitialSearchQuery, setPrevInitialSearchQuery] = useState<string>(initialSearchQuery);
+
+  const [selectedCoreCategory, setSelectedCoreCategory] = useState<string>(initialCategory);
+  const [selectedQuickPill, setSelectedQuickPill] = useState<string>(() => {
+    if (initialCategory === 'prop-money-uk') return 'cat-prop-money-uk';
+    if (initialCategory === 'holographic-stickers') return 'cat-holographic-stickers';
+    return 'all';
+  });
   const [selectedDenom, setSelectedDenom] = useState<string>('all');
   const [selectedPrint, setSelectedPrint] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchQuery, setSearchQuery] = useState<string>(initialSearchQuery);
   const [sortBy, setSortBy] = useState<'default' | 'price-asc' | 'price-desc' | 'bills'>('default');
+
+  if (initialCategory !== prevInitialCategory) {
+    setPrevInitialCategory(initialCategory);
+    setSelectedCoreCategory(initialCategory || 'all');
+    if (initialCategory === 'prop-money-uk') {
+      setSelectedQuickPill('cat-prop-money-uk');
+      setSelectedDenom('all');
+    } else if (initialCategory === 'holographic-stickers') {
+      setSelectedQuickPill('cat-holographic-stickers');
+      setSelectedDenom('all');
+    } else if (initialCategory !== 'single') {
+      setSelectedQuickPill('all');
+      setSelectedDenom('all');
+    }
+  }
+
+  if (initialSearchQuery !== prevInitialSearchQuery) {
+    setPrevInitialSearchQuery(initialSearchQuery);
+    setSearchQuery(initialSearchQuery || '');
+  }
 
   // Quick filter pills: All, Category shortcuts, and key denominations
   const quickPills = [
@@ -49,17 +76,21 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       setSelectedCoreCategory('all');
       setSelectedDenom('all');
       setSelectedPrint('all');
+      navigate('/shop', { scroll: false });
     } else if (pillId === 'cat-prop-money-uk') {
       setSelectedCoreCategory('prop-money-uk');
       setSelectedDenom('all');
       setSelectedPrint('all');
+      navigateToCategory('prop-money-uk');
     } else if (pillId === 'cat-holographic-stickers') {
       setSelectedCoreCategory('holographic-stickers');
       setSelectedDenom('all');
       setSelectedPrint('all');
+      navigateToCategory('holographic-stickers');
     } else if (['5', '10', '20', '50', '100', '200', '500'].includes(pillId)) {
       setSelectedCoreCategory('single');
       setSelectedDenom(pillId);
+      navigateToCategory('single');
     }
   };
 
@@ -122,6 +153,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
     setSelectedPrint('all');
     setSearchQuery('');
     setSortBy('default');
+    navigate('/shop', { scroll: false });
   };
 
   const hasActiveFilters =
@@ -295,6 +327,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 onClick={() => {
                   setSelectedCoreCategory(cat.id);
                   setSelectedQuickPill('all');
+                  navigateToCategory(cat.id);
                 }}
                 className={`min-h-[48px] px-3.5 py-2 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center ${
                   selectedCoreCategory === cat.id
