@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Send, Check, Clock, ShieldCheck, MessageCircle, Calendar, HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, Check, Clock, ShieldCheck, Calendar, HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { WhatsAppLogo } from '../components/WhatsAppLogo';
 import { Link } from '../router';
 
 interface ContactPageProps {
@@ -193,7 +194,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 font-mono font-bold text-emerald-700 hover:text-emerald-800 text-base transition-colors min-h-[48px]"
               >
-                <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0" />
+                <WhatsAppLogo className="w-5 h-5 text-[#25D366]" />
                 <span>+61 480 802 872</span>
               </a>
             </div>

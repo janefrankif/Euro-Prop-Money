@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
-import { ShieldCheck, ArrowUp, Scale, FileText, Lock, RefreshCw, Truck, MapPin, Phone, MessageCircle } from 'lucide-react';
+import { ShieldCheck, ArrowUp, Scale, FileText, Lock, RefreshCw, Truck, MapPin, Phone } from 'lucide-react';
 import { SiteLogo } from './SiteLogo';
+import { WhatsAppLogo } from './WhatsAppLogo';
 import { Link } from '../router';
 
 interface FooterProps {
@@ -56,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({
                 rel="noopener noreferrer"
                 className="min-h-[48px] md:min-h-0 inline-flex items-center gap-1 font-mono font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
               >
-                <MessageCircle className="w-3 h-3 text-emerald-600" />
+                <WhatsAppLogo className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>WhatsApp Live Chat</span>
               </a>
               <span className="inline-flex items-center gap-1 text-slate-500 font-mono">

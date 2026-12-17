@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { MessageCircle, X, Send, Phone, Clock, CheckCheck, Sparkles } from 'lucide-react';
+import { X, Send, Phone, Clock, CheckCheck, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { WhatsAppLogo } from './WhatsAppLogo';
 
 export const WHATSAPP_NUMBER_DISPLAY = '+61 480 802 872';
 export const WHATSAPP_NUMBER_RAW = '61480802872';
@@ -62,8 +63,8 @@ export const WhatsAppLiveChat: React.FC<WhatsAppLiveChatProps> = ({
             <div className="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between gap-3 border-b border-slate-800">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="relative shrink-0">
-                  <div className="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center text-slate-950 shadow-sm">
-                    <MessageCircle className="w-5 h-5 stroke-[2.2]" />
+                  <div className="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center text-white shadow-sm">
+                    <WhatsAppLogo className="w-6 h-6" />
                   </div>
                   <span
                     aria-hidden="true"
@@ -193,22 +194,16 @@ export const WhatsAppLiveChat: React.FC<WhatsAppLiveChatProps> = ({
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Close WhatsApp live chat' : 'Open WhatsApp live chat'}
-        className="group relative flex items-center gap-2.5 min-h-[52px] min-w-[52px] px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-xl hover:shadow-2xl transition-all cursor-pointer active:scale-95 border-2 border-white"
+        className="group relative flex items-center justify-center gap-2.5 w-14 h-14 sm:w-auto sm:h-auto sm:min-h-[52px] sm:px-4 sm:py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs uppercase tracking-wider shadow-xl hover:shadow-2xl transition-all cursor-pointer active:scale-95 border-2 border-white"
       >
-        <span className="relative flex items-center justify-center">
+        <span className="relative flex items-center justify-center shrink-0">
           {isOpen ? (
-            <X className="w-5 h-5 stroke-[2.5]" />
+            <X className="w-6 h-6 stroke-[2.5]" />
           ) : (
-            <MessageCircle className="w-5 h-5 stroke-[2.5]" />
-          )}
-          {!isOpen && (
-            <span
-              aria-hidden="true"
-              className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-slate-950 border border-[#25D366]"
-            />
+            <WhatsAppLogo className="w-7 h-7 sm:w-6 sm:h-6 text-white transition-transform duration-200 group-hover:scale-105" />
           )}
         </span>
-        <span className="hidden sm:inline whitespace-nowrap">
+        <span className="hidden sm:inline whitespace-nowrap drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]">
           {isOpen ? 'Close Chat' : 'WhatsApp Live'}
         </span>
       </button>

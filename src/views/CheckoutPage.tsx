@@ -1,46 +1,58 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import { 
   Building2, 
   Coins, 
   ShieldCheck, 
   Check, 
   Lock, 
-  Copy, 
   AlertCircle,
-  Truck,
-  ArrowRight,
-  ShoppingBag
+  ShoppingBag,
+  Wallet,
+  Clock
 } from 'lucide-react';
 import { useCartStore, getCartItemPackage, getCartItemUnitPrice } from '../store/useCartStore';
-import { Link, useRouter } from '../router';
+import { Link } from '../router';
+import { UsdtTrc20WalletBox } from '../components/UsdtTrc20WalletBox';
+import { usePaymentConfig } from '../hooks/usePaymentConfig';
+import {
+  calculateOrderTotals,
+  getPaymentMethodShortLabel,
+  isValidTronTxHash,
+  type PaymentMethodType,
+} from '../lib/payments';
 
 interface CheckoutPageProps {
   onNavigateHome: () => void;
   onNavigateShop: () => void;
 }
 
-export const CheckoutPage: React.FC<CheckoutPageProps> = ({
-  onNavigateHome,
-  onNavigateShop,
-}) => {
+interface ConfirmedOrderSnapshot {
+  orderId: string;
+  orderDate: string;
+  total: number;
+  subtotal: number;
+  discount: number;
+  paymentMethod: PaymentMethodType;
+  txHash: string;
+  email: string;
+}
+
+export const CheckoutPage: React.FC<CheckoutPageProps> = () => {
   const {
     items,
     getSubtotal,
     clearCart,
   } = useCartStore();
-  const { navigate } = useRouter();
+  const { config: paymentConfig, isLoading: paymentConfigLoading } = usePaymentConfig(true);
 
-  const [paymentMethod, setPaymentMethod] = useState<'bacs' | 'usdt'>('bacs');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('bacs');
   const [shippingMethod, setShippingMethod] = useState<'standard' | 'express'>('standard');
+  const [txHash, setTxHash] = useState('');
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [orderConfirmed, setOrderConfirmed] = useState(false);
-  const [orderId, setOrderId] = useState('');
-  const [orderDate, setOrderDate] = useState('');
-  const [walletCopied, setWalletCopied] = useState(false);
+  const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
@@ -58,20 +70,12 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
     orderNotes: '',
   });
 
-  const subtotal = getSubtotal();
+  const rawSubtotal = getSubtotal();
   const shippingCost = shippingMethod === 'express' ? 50.0 : 20.0;
-  // 15% discount for USDT (TRC20) only
-  const cryptoDiscount = paymentMethod === 'usdt' ? subtotal * 0.15 : 0;
-  const grandTotal = Math.max(0, subtotal - cryptoDiscount + shippingCost);
+  // 15% discount applies strictly to USDT (TRC20) crypto orders only
+  const { subtotal, cryptoDiscount, grandTotal } = calculateOrderTotals(rawSubtotal, shippingCost, paymentMethod);
   const minOrderMet = subtotal >= 150.0;
-
-  const TRC20_WALLET = 'THP1xfW2bVjWJdD953F8aD36H7d93zG8kQ';
-
-  const copyWallet = () => {
-    navigator.clipboard.writeText(TRC20_WALLET);
-    setWalletCopied(true);
-    setTimeout(() => setWalletCopied(false), 2000);
-  };
+  const orderConfirmed = confirmedOrder !== null;
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,6 +87,11 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
     }
     if (!termsAccepted) {
       setFormError('Please agree to the website Terms and Conditions before placing your order.');
+      return;
+    }
+    const cleanTxHash = paymentMethod === 'usdt' ? txHash.trim() : '';
+    if (cleanTxHash && !isValidTronTxHash(cleanTxHash)) {
+      setFormError('Please enter a valid 64-character TRON (TRC20) transaction hash, or leave the TxID field blank.');
       return;
     }
 
@@ -111,6 +120,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       postcode: formData.postcode,
       country: formData.country,
       paymentMethod,
+      ...(cleanTxHash ? { txHash: cleanTxHash } : {}),
       shippingMethod,
       shippingCost,
       subtotal,
@@ -135,21 +145,36 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       orderNotes: formData.orderNotes,
     };
 
+    const snapshot: ConfirmedOrderSnapshot = {
+      orderId: generatedId,
+      orderDate: formattedDate,
+      total: grandTotal,
+      subtotal,
+      discount: cryptoDiscount,
+      paymentMethod,
+      txHash: cleanTxHash,
+      email: formData.email,
+    };
+
     try {
-      await fetch('/api/send-email', {
+      const response = await fetch('/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      if (response.status >= 400 && response.status < 500) {
+        const data = await response.json().catch(() => null);
+        setFormError(data?.message || data?.error || 'Please review your order details and try again.');
+        setIsSubmitting(false);
+        return;
+      }
     } catch (err) {
       console.warn('Failed to send order email:', err);
-    } finally {
-      setOrderId(generatedId);
-      setOrderDate(formattedDate);
-      setIsSubmitting(false);
-      setOrderConfirmed(true);
-      clearCart();
     }
+
+    setConfirmedOrder(snapshot);
+    setIsSubmitting(false);
+    clearCart();
   };
 
   return (
@@ -169,7 +194,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
         </h1>
 
         {/* ORDER RECEIVED (THANK YOU) SCREEN */}
-        {orderConfirmed ? (
+        {confirmedOrder ? (
           <div className="space-y-6">
             {/* Success Banner */}
             <div className="p-5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3.5">
@@ -181,7 +206,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   Thank you. Your order has been received.
                 </h2>
                 <p className="text-xs text-emerald-800 mt-1 leading-relaxed">
-                  A confirmation email with full invoice and bank instructions has been sent to <strong>{formData.email}</strong>.
+                  A confirmation email with your order summary and payment instructions has been sent to <strong>{confirmedOrder.email}</strong>.
                 </p>
               </div>
             </div>
@@ -190,20 +215,20 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white border border-slate-200 rounded-xl p-4 text-xs font-mono shadow-xs">
               <div>
                 <span className="text-slate-500 block text-[10px] uppercase font-bold">Order number:</span>
-                <span className="text-slate-900 font-bold text-sm">{orderId}</span>
+                <span className="text-slate-900 font-bold text-sm">{confirmedOrder.orderId}</span>
               </div>
               <div>
                 <span className="text-slate-500 block text-[10px] uppercase font-bold">Date:</span>
-                <span className="text-slate-900 font-semibold">{orderDate}</span>
+                <span className="text-slate-900 font-semibold">{confirmedOrder.orderDate}</span>
               </div>
               <div>
                 <span className="text-slate-500 block text-[10px] uppercase font-bold">Total:</span>
-                <span className="text-amber-700 font-bold text-sm">€{grandTotal.toFixed(2)}</span>
+                <span className="text-amber-700 font-bold text-sm">€{confirmedOrder.total.toFixed(2)}</span>
               </div>
               <div>
                 <span className="text-slate-500 block text-[10px] uppercase font-bold">Payment method:</span>
                 <span className="text-slate-900 font-semibold">
-                  {paymentMethod === 'bacs' ? 'Direct bank transfer' : 'USDT (TRC20)'}
+                  {getPaymentMethodShortLabel(confirmedOrder.paymentMethod)}
                 </span>
               </div>
             </div>
@@ -211,20 +236,36 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             {/* Payment Details Section */}
             <div className="bg-white border-2 border-amber-400 rounded-xl p-6 shadow-xs space-y-4">
               <div className="flex items-center gap-2.5 pb-3 border-b border-slate-200">
-                <div className="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center">
-                  {paymentMethod === 'bacs' ? <Building2 className="w-4 h-4" /> : <Coins className="w-4 h-4" />}
+                <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                  confirmedOrder.paymentMethod === 'usdt'
+                    ? 'bg-emerald-600 text-white'
+                    : confirmedOrder.paymentMethod === 'paypal'
+                      ? 'bg-sky-600 text-white'
+                      : 'bg-amber-400 text-slate-950'
+                }`}>
+                  {confirmedOrder.paymentMethod === 'usdt' ? (
+                    <Coins className="w-4 h-4" />
+                  ) : confirmedOrder.paymentMethod === 'paypal' ? (
+                    <Wallet className="w-4 h-4" />
+                  ) : (
+                    <Building2 className="w-4 h-4" />
+                  )}
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide font-mono">
-                    {paymentMethod === 'bacs' ? 'Our Bank Details (Direct Bank Transfer)' : 'USDT (TRC20) Deposit Wallet Address'}
+                    {confirmedOrder.paymentMethod === 'usdt'
+                      ? 'USDT (TRC20) Deposit Wallet'
+                      : confirmedOrder.paymentMethod === 'paypal'
+                        ? 'PayPal Payment Selected'
+                        : 'Our Bank Details (Direct Bank Transfer)'}
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Please use your Order Number ({orderId}) as the payment reference.
+                    Please use your Order Number ({confirmedOrder.orderId}) as the payment reference.
                   </p>
                 </div>
               </div>
 
-              {paymentMethod === 'bacs' ? (
+              {confirmedOrder.paymentMethod === 'bacs' ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
                   <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
                     <span className="text-[10px] text-slate-500 uppercase block font-bold">Account Holder</span>
@@ -243,23 +284,22 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                     <span className="font-bold text-slate-900">DEUTDEDDBER</span>
                   </div>
                 </div>
+              ) : confirmedOrder.paymentMethod === 'usdt' ? (
+                <UsdtTrc20WalletBox
+                  walletAddress={paymentConfig.usdtTrc20Wallet}
+                  isLoading={paymentConfigLoading}
+                  amountEur={confirmedOrder.total}
+                  orderId={confirmedOrder.orderId}
+                  txHash={confirmedOrder.txHash}
+                />
               ) : (
-                <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-3 font-mono text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-emerald-950 font-bold">TRC20 Deposit Address:</span>
-                    <button
-                      onClick={copyWallet}
-                      className="px-2.5 py-1 bg-white border border-emerald-300 rounded text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 flex items-center gap-1 cursor-pointer transition-colors"
-                    >
-                      {walletCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                      <span>{walletCopied ? 'Copied' : 'Copy Address'}</span>
-                    </button>
+                <div className="p-4 bg-sky-50 border border-sky-200 rounded-xl space-y-2 text-xs text-slate-700 leading-relaxed">
+                  <div className="flex items-center gap-2 font-bold text-sky-950 font-mono text-sm">
+                    <Clock className="w-4 h-4 text-sky-700 shrink-0" />
+                    <span>PayPal instructions will be provided after review</span>
                   </div>
-                  <div className="p-2.5 bg-white rounded border border-emerald-300 break-all font-mono text-xs font-bold text-slate-900">
-                    {TRC20_WALLET}
-                  </div>
-                  <p className="text-[11px] text-emerald-800 font-sans">
-                    Send exactly <strong>€{grandTotal.toFixed(2)}</strong> equivalent in USDT on the <strong>TRC20</strong> network. Your 15% discount has been applied.
+                  <p>
+                    Your order <strong>{confirmedOrder.orderId}</strong> has been registered with <strong>PayPal</strong> as your chosen payment method. No PayPal payment details are stored on this page — our dispatch team will send your PayPal payment instructions directly to <strong>{confirmedOrder.email}</strong>.
                   </p>
                 </div>
               )}
@@ -594,6 +634,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                         onChange={() => setPaymentMethod('bacs')}
                         className="text-amber-500 focus:ring-amber-400 cursor-pointer"
                       />
+                      <Building2 className="w-4 h-4 text-amber-600 shrink-0" />
                       <span className="text-xs font-bold text-slate-900">Direct Bank Transfer</span>
                     </label>
                     {paymentMethod === 'bacs' && (
@@ -603,7 +644,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                     )}
                   </div>
 
-                  {/* 2. USDT TRC20 (15% Off) */}
+                  {/* 2. Crypto — USDT (TRC20 Only, 15% Off) */}
                   <div className={`p-3 rounded-lg border transition-colors ${
                     paymentMethod === 'usdt' ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/50'
                   }`}>
@@ -616,16 +657,50 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                         onChange={() => setPaymentMethod('usdt')}
                         className="text-emerald-500 focus:ring-emerald-400 cursor-pointer"
                       />
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-slate-900">USDT (TRC20)</span>
+                      <Coins className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-bold text-slate-900">Crypto — USDT (TRC20)</span>
+                        <span className="text-[10px] bg-slate-900 text-white font-bold px-1.5 py-0.5 rounded font-mono">
+                          TRC20 ONLY
+                        </span>
                         <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded font-mono">
                           15% OFF
                         </span>
                       </div>
                     </label>
                     {paymentMethod === 'usdt' && (
+                      <div className="mt-3">
+                        <UsdtTrc20WalletBox
+                          walletAddress={paymentConfig.usdtTrc20Wallet}
+                          isLoading={paymentConfigLoading}
+                          amountEur={grandTotal}
+                          compact
+                          txHash={txHash}
+                          onTxHashChange={setTxHash}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 3. PayPal (No payment details integrated) */}
+                  <div className={`p-3 rounded-lg border transition-colors ${
+                    paymentMethod === 'paypal' ? 'border-sky-400 bg-sky-50/40' : 'border-slate-200 bg-slate-50/50'
+                  }`}>
+                    <label className="flex items-center gap-2.5 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="checkoutPayment"
+                        value="paypal"
+                        checked={paymentMethod === 'paypal'}
+                        onChange={() => setPaymentMethod('paypal')}
+                        className="text-sky-600 focus:ring-sky-500 cursor-pointer"
+                      />
+                      <Wallet className="w-4 h-4 text-sky-600 shrink-0" />
+                      <span className="text-xs font-bold text-slate-900">PayPal</span>
+                    </label>
+                    {paymentMethod === 'paypal' && (
                       <p className="mt-2 text-[11px] text-slate-600 leading-relaxed font-sans pl-6">
-                        Pay with USDT on the TRC20 network and receive an automatic 15% discount on your subtotal. Deposit wallet details will be provided on the order confirmation screen.
+                        Pay using PayPal. Select this option to submit your order — PayPal payment instructions will be shared directly by our team after your order is reviewed.
                       </p>
                     )}
                   </div>

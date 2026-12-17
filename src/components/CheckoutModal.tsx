@@ -8,18 +8,20 @@ import {
   Lock, 
   Building2, 
   Coins, 
-  Truck, 
   Printer, 
-  ArrowLeft, 
-  CheckCircle2, 
-  Copy, 
   AlertCircle,
-  FileText,
-  ChevronRight,
-  ShoppingBag,
-  Clock
+  Clock,
+  Wallet
 } from 'lucide-react';
 import { useCartStore, getCartItemPackage, getCartItemUnitPrice } from '../store/useCartStore';
+import { UsdtTrc20WalletBox } from './UsdtTrc20WalletBox';
+import { usePaymentConfig } from '../hooks/usePaymentConfig';
+import {
+  calculateOrderTotals,
+  getPaymentMethodShortLabel,
+  isValidTronTxHash,
+  type PaymentMethodType,
+} from '../lib/payments';
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -28,7 +30,16 @@ interface CheckoutModalProps {
   onOpenLegal?: (tab: 'terms' | 'privacy' | 'refund' | 'shipping' | 'compliance') => void;
 }
 
-type PaymentMethodType = 'bacs' | 'usdt';
+interface ConfirmedOrderSnapshot {
+  orderId: string;
+  orderDate: string;
+  total: number;
+  subtotal: number;
+  discount: number;
+  paymentMethod: PaymentMethodType;
+  txHash: string;
+  email: string;
+}
 
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({ 
   isOpen, 
@@ -37,16 +48,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onOpenLegal,
 }) => {
   const { items, getSubtotal, clearCart } = useCartStore();
+  const { config: paymentConfig, isLoading: paymentConfigLoading } = usePaymentConfig(isOpen);
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>('bacs');
   const [shippingMethod, setShippingMethod] = useState<'standard' | 'express'>('standard');
+  const [txHash, setTxHash] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-  const [orderConfirmed, setOrderConfirmed] = useState<boolean>(false);
-  const [orderId, setOrderId] = useState<string>('');
-  const [orderDate, setOrderDate] = useState<string>('');
+  const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
   const [termsAccepted, setTermsAccepted] = useState<boolean>(true);
   const [formError, setFormError] = useState<string | null>(null);
-  const [copiedText, setCopiedText] = useState<string | null>(null);
 
   // WooCommerce Billing & Shipping Form fields
   const [formData, setFormData] = useState({
@@ -64,19 +74,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     orderNotes: 'Deliver to Stage 4 Security Office. Attn: Art Department Key Prop Master.',
   });
 
-  const subtotal = getSubtotal();
-  const cryptoDiscount = paymentMethod === 'usdt' ? subtotal * 0.15 : 0;
-  const discountedSubtotal = Math.max(0, subtotal - cryptoDiscount);
+  const rawSubtotal = getSubtotal();
   const shippingCost = shippingMethod === 'express' ? 50.00 : 20.00;
-  const grandTotal = discountedSubtotal + shippingCost;
+  const { subtotal, cryptoDiscount, grandTotal } = calculateOrderTotals(rawSubtotal, shippingCost, paymentMethod);
+  const orderConfirmed = confirmedOrder !== null;
 
   if (!isOpen) return null;
-
-  const handleCopy = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedText(label);
-    setTimeout(() => setCopiedText(null), 2500);
-  };
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,6 +90,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     }
     if (!termsAccepted) {
       setFormError('Please agree to the website Terms and Conditions and ECB 2013/10 safe harbor rules.');
+      return;
+    }
+    const cleanTxHash = paymentMethod === 'usdt' ? txHash.trim() : '';
+    if (cleanTxHash && !isValidTronTxHash(cleanTxHash)) {
+      setFormError('Please enter a valid 64-character TRON (TRC20) transaction hash, or leave the TxID field blank.');
       return;
     }
 
@@ -115,6 +123,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       postcode: formData.postcode,
       country: formData.country,
       paymentMethod,
+      ...(cleanTxHash ? { txHash: cleanTxHash } : {}),
       shippingMethod,
       shippingCost,
       subtotal,
@@ -139,21 +148,36 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       orderNotes: formData.orderNotes,
     };
 
+    const snapshot: ConfirmedOrderSnapshot = {
+      orderId: generatedId,
+      orderDate: formattedDate,
+      total: grandTotal,
+      subtotal,
+      discount: cryptoDiscount,
+      paymentMethod,
+      txHash: cleanTxHash,
+      email: formData.email,
+    };
+
     try {
-      await fetch('/api/send-email', {
+      const response = await fetch('/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      if (response.status >= 400 && response.status < 500) {
+        const data = await response.json().catch(() => null);
+        setFormError(data?.message || data?.error || 'Please review your order details and try again.');
+        setIsSubmitting(false);
+        return;
+      }
     } catch (err) {
       console.warn('Failed to send order email:', err);
-    } finally {
-      setOrderId(generatedId);
-      setOrderDate(formattedDate);
-      setIsSubmitting(false);
-      setOrderConfirmed(true);
-      clearCart();
     }
+
+    setConfirmedOrder(snapshot);
+    setIsSubmitting(false);
+    clearCart();
   };
 
   return (
@@ -207,10 +231,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
           )}
 
-          {orderConfirmed ? (
+          {confirmedOrder ? (
             /* =========================================================================
                WOOCOMMERCE "ORDER RECEIVED" (THANK YOU) PAGE
-               Payment details are provided HERE after order has been registered!
                ========================================================================= */
             <div className="space-y-6">
               {/* Order Success Notice Banner */}
@@ -223,7 +246,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     Thank you. Your order has been received.
                   </h3>
                   <p className="text-xs text-emerald-800 mt-1 leading-relaxed">
-                    Your production order has been registered in our studio dispatch queue. A confirmation email and production invoice have been sent to <strong>{formData.email}</strong>.
+                    Your production order has been registered in our studio dispatch queue. A confirmation email and production invoice have been sent to <strong>{confirmedOrder.email}</strong>.
                   </p>
                 </div>
               </div>
@@ -232,62 +255,102 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-mono">
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">Order Number:</span>
-                  <span className="text-slate-900 font-bold text-sm">{orderId}</span>
+                  <span className="text-slate-900 font-bold text-sm">{confirmedOrder.orderId}</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">Date:</span>
-                  <span className="text-slate-900 font-semibold">{orderDate}</span>
+                  <span className="text-slate-900 font-semibold">{confirmedOrder.orderDate}</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">Total:</span>
-                  <span className="text-amber-700 font-bold text-sm">€{grandTotal.toFixed(2)}</span>
+                  <span className="text-amber-700 font-bold text-sm">€{confirmedOrder.total.toFixed(2)}</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px] uppercase font-bold">Payment Method:</span>
                   <span className="text-slate-900 font-semibold">
-                    {paymentMethod === 'bacs' ? 'Direct Bank Transfer' : 'USDT (Tether)'}
+                    {getPaymentMethodShortLabel(confirmedOrder.paymentMethod)}
                   </span>
                 </div>
               </div>
 
-              {/* PAYMENT DETAILS SECTION (Payment details provided upon new order processing) */}
+              {/* PAYMENT DETAILS SECTION */}
               <div className="bg-slate-50 border-2 border-amber-400/80 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200 gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center">
-                      {paymentMethod === 'bacs' ? <Building2 className="w-4 h-4" /> : <Coins className="w-4 h-4" />}
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                      confirmedOrder.paymentMethod === 'usdt'
+                        ? 'bg-emerald-600 text-white'
+                        : confirmedOrder.paymentMethod === 'paypal'
+                          ? 'bg-sky-600 text-white'
+                          : 'bg-amber-400 text-slate-950'
+                    }`}>
+                      {confirmedOrder.paymentMethod === 'usdt' ? (
+                        <Coins className="w-4 h-4" />
+                      ) : confirmedOrder.paymentMethod === 'paypal' ? (
+                        <Wallet className="w-4 h-4" />
+                      ) : (
+                        <Building2 className="w-4 h-4" />
+                      )}
                     </div>
                     <div>
                       <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider font-mono">
-                        {paymentMethod === 'bacs' ? 'Direct Bank Transfer' : 'USDT (Tether Crypto)'}
+                        {confirmedOrder.paymentMethod === 'usdt'
+                          ? 'USDT (TRC20) Crypto'
+                          : confirmedOrder.paymentMethod === 'paypal'
+                            ? 'PayPal'
+                            : 'Direct Bank Transfer'}
                       </h4>
                       <p className="text-[11px] text-slate-500">
-                        Payment details will be provided for your new order requisition
+                        Reference Order {confirmedOrder.orderId}
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded">
-                    {paymentMethod === 'bacs' ? 'SEPA / Swift Wire' : 'TRC20 Wallet'}
+                  <span className="text-xs font-mono font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded shrink-0">
+                    {confirmedOrder.paymentMethod === 'usdt'
+                      ? 'TRC20 Only'
+                      : confirmedOrder.paymentMethod === 'paypal'
+                        ? 'PayPal'
+                        : 'SEPA / Swift Wire'}
                   </span>
                 </div>
 
-                <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2 text-xs leading-relaxed text-slate-700">
-                  <div className="flex items-center gap-2 font-bold text-slate-900 font-mono text-sm">
-                    <Clock className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>Payment details will be provided upon new order</span>
+                {confirmedOrder.paymentMethod === 'usdt' ? (
+                  <UsdtTrc20WalletBox
+                    walletAddress={paymentConfig.usdtTrc20Wallet}
+                    isLoading={paymentConfigLoading}
+                    amountEur={confirmedOrder.total}
+                    orderId={confirmedOrder.orderId}
+                    txHash={confirmedOrder.txHash}
+                  />
+                ) : confirmedOrder.paymentMethod === 'paypal' ? (
+                  <div className="p-4 bg-white border border-sky-200 rounded-xl space-y-2 text-xs leading-relaxed text-slate-700">
+                    <div className="flex items-center gap-2 font-bold text-sky-950 font-mono text-sm">
+                      <Clock className="w-4 h-4 text-sky-600 shrink-0" />
+                      <span>PayPal instructions will be provided upon review</span>
+                    </div>
+                    <p>
+                      You selected <strong>PayPal</strong> for Order <strong className="text-sky-800">{confirmedOrder.orderId}</strong>. No PayPal payment details are stored here — our Vault Dispatch team will send PayPal payment instructions directly to <strong>{confirmedOrder.email}</strong>.
+                    </p>
                   </div>
-                  <p>
-                    Specific settlement details (banking IBAN/BIC/SWIFT for bank wire or dedicated USDT deposit wallet address) for Order <strong className="text-amber-700">{orderId}</strong> will be provided directly by our Vault Dispatch team upon reviewing your requisition.
-                  </p>
-                  <p className="text-slate-500 text-[11px]">
-                    An email with order summary and dispatch instructions has been transmitted to <strong className="text-slate-700">{formData.email}</strong> and dispatched to <strong className="text-slate-700">dispatch@europropmoney.de</strong>.
-                  </p>
-                </div>
+                ) : (
+                  <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2 text-xs leading-relaxed text-slate-700">
+                    <div className="flex items-center gap-2 font-bold text-slate-900 font-mono text-sm">
+                      <Clock className="w-4 h-4 text-amber-600 shrink-0" />
+                      <span>Payment details will be provided upon new order</span>
+                    </div>
+                    <p>
+                      Specific bank transfer settlement details (IBAN/BIC/SWIFT) for Order <strong className="text-amber-700">{confirmedOrder.orderId}</strong> will be provided directly by our Vault Dispatch team upon reviewing your requisition.
+                    </p>
+                    <p className="text-slate-500 text-[11px]">
+                      An email with order summary and dispatch instructions has been transmitted to <strong className="text-slate-700">{confirmedOrder.email}</strong> and dispatched to <strong className="text-slate-700">dispatch@europropmoney.de</strong>.
+                    </p>
+                  </div>
+                )}
 
                 <div className="p-3.5 bg-amber-50/70 border border-amber-200 rounded-xl text-xs text-amber-900 leading-relaxed flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <span>
-                    <strong>Next Step:</strong> Please check your email for Order ID <strong>{orderId}</strong>. Our on-set dispatch desk will provide your payment details upon order processing.
+                    <strong>Next Step:</strong> Please check your email for Order ID <strong>{confirmedOrder.orderId}</strong>. Our on-set dispatch desk processes shipment immediately upon payment verification.
                   </span>
                 </div>
               </div>
@@ -652,7 +715,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       )}
                     </div>
 
-                    {/* 2. USDT (Tether Crypto — TRC20 Only, 15% Off) */}
+                    {/* 2. Crypto — USDT (TRC20 Only, 15% Off) */}
                     <div className={`rounded-xl border transition-all ${
                       paymentMethod === 'usdt' ? 'border-emerald-400 bg-white shadow-xs' : 'border-slate-200 bg-slate-50/50'
                     }`}>
@@ -665,11 +728,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           onChange={() => setPaymentMethod('usdt')}
                           className="text-emerald-500 focus:ring-emerald-400 cursor-pointer"
                         />
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Coins className="w-4 h-4 text-emerald-600" />
-                          <span className="text-xs font-bold text-slate-900">USDT (Tether Crypto)</span>
-                          <span className="text-[10px] font-mono bg-emerald-100 text-emerald-800 font-semibold px-1.5 py-0.5 rounded">
-                            TRC20
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <Coins className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <span className="text-xs font-bold text-slate-900">Crypto — USDT (TRC20)</span>
+                          <span className="text-[10px] font-mono bg-slate-900 text-white font-bold px-1.5 py-0.5 rounded">
+                            TRC20 ONLY
                           </span>
                           <span className="text-[10px] font-mono bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded">
                             15% OFF
@@ -678,8 +741,41 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       </label>
 
                       {paymentMethod === 'usdt' && (
+                        <div className="px-3 pb-3 border-t border-slate-100 pt-2.5">
+                          <UsdtTrc20WalletBox
+                            walletAddress={paymentConfig.usdtTrc20Wallet}
+                            isLoading={paymentConfigLoading}
+                            amountEur={grandTotal}
+                            compact
+                            txHash={txHash}
+                            onTxHashChange={setTxHash}
+                          />
+                        </div>
+                      )}
+                    </div>
+
+                    {/* 3. PayPal (No payment details integrated) */}
+                    <div className={`rounded-xl border transition-all ${
+                      paymentMethod === 'paypal' ? 'border-sky-400 bg-white shadow-xs' : 'border-slate-200 bg-slate-50/50'
+                    }`}>
+                      <label className="min-h-[48px] flex items-center gap-3 p-3 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="paypal"
+                          checked={paymentMethod === 'paypal'}
+                          onChange={() => setPaymentMethod('paypal')}
+                          className="text-sky-600 focus:ring-sky-500 cursor-pointer"
+                        />
+                        <div className="flex items-center gap-2">
+                          <Wallet className="w-4 h-4 text-sky-600 shrink-0" />
+                          <span className="text-xs font-bold text-slate-900">PayPal</span>
+                        </div>
+                      </label>
+
+                      {paymentMethod === 'paypal' && (
                         <div className="px-3.5 pb-3.5 text-[11px] text-slate-600 leading-relaxed border-t border-slate-100 pt-2.5">
-                          Pay with USDT (Tether) on the <strong>TRC20</strong> network and save <strong>15%</strong> automatically on your order subtotal. Designated TRC20 deposit wallet details will be provided upon your new order submission.
+                          Pay using PayPal. Select this option to submit your order — PayPal payment instructions will be shared directly by our team after your order is reviewed.
                         </div>
                       )}
                     </div>

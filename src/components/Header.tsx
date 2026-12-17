@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ShoppingBag, ShieldCheck, Menu, X, Zap, Phone, ChevronDown, Layers, Banknote, Sparkles, Search } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import { SiteLogo } from './SiteLogo';
+import { WhatsAppLogo } from './WhatsAppLogo';
 import { Link, useRouter } from '../router';
 
 import { useIsMounted } from '../hooks/useIsMounted';
@@ -415,6 +416,7 @@ export const Header: React.FC<HeaderProps> = ({
               rel="noopener noreferrer"
               className="w-full py-2.5 min-h-[48px] bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 text-center"
             >
+              <WhatsAppLogo className="w-4 h-4 text-[#25D366]" />
               <span>WhatsApp Live Chat: +61 480 802 872</span>
             </a>
           </div>

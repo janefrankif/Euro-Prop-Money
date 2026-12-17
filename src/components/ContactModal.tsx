@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, Phone, Mail, MapPin, Send, Check, Clock, ShieldCheck, MessageCircle, Calendar } from 'lucide-react';
+import { X, Phone, Mail, MapPin, Send, Check, Clock, ShieldCheck, Calendar } from 'lucide-react';
+import { WhatsAppLogo } from './WhatsAppLogo';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -115,7 +116,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 font-bold text-white hover:text-emerald-400 text-xs transition-colors"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                  <WhatsAppLogo className="w-4 h-4 text-[#25D366]" />
                   <span>+61 480 802 872</span>
                 </a>
               </div>
