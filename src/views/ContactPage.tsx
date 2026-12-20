@@ -140,11 +140,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
               <h3 className="text-lg font-bold text-slate-900 mb-1">Direct Call &amp; Set Phone</h3>
               <p className="text-xs text-slate-600 mb-4">Direct voice call connection to our on-call prop coordinator.</p>
               <a
-                href="tel:+61480802872"
+                href="tel:+447456042074"
                 className="text-base font-mono font-bold text-amber-600 hover:text-amber-700 transition-colors inline-flex items-center gap-1.5 min-h-[48px]"
               >
                 <Phone className="w-4 h-4 shrink-0" />
-                <span>+61 480 802 872</span>
+                <span>+44 7456 042074</span>
               </a>
             </div>
             <div className="pt-4 mt-6 border-t border-slate-200 text-[11px] text-slate-500">
@@ -189,13 +189,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
               <h3 className="text-lg font-bold text-slate-900 mb-1">WhatsApp Live Chat</h3>
               <p className="text-xs text-slate-600 mb-4">Message us directly on WhatsApp or call this number anytime.</p>
               <a
-                href="https://wa.me/61480802872"
+                href="https://wa.me/447456042074"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 font-mono font-bold text-emerald-700 hover:text-emerald-800 text-base transition-colors min-h-[48px]"
               >
                 <WhatsAppLogo className="w-5 h-5 text-[#25D366]" />
-                <span>+61 480 802 872</span>
+                <span>+44 7456 042074</span>
               </a>
             </div>
             <div className="pt-4 mt-6 border-t border-slate-200 flex items-center gap-2 text-[11px] font-mono">

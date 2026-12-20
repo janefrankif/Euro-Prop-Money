@@ -5,9 +5,9 @@ import { X, Send, Phone, Clock, CheckCheck, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { WhatsAppLogo } from './WhatsAppLogo';
 
-export const WHATSAPP_NUMBER_DISPLAY = '+61 480 802 872';
-export const WHATSAPP_NUMBER_RAW = '61480802872';
-export const DIRECT_CALL_HREF = 'tel:+61480802872';
+export const WHATSAPP_NUMBER_DISPLAY = '+44 7456 042074';
+export const WHATSAPP_NUMBER_RAW = '447456042074';
+export const DIRECT_CALL_HREF = 'tel:+447456042074';
 
 const QUICK_PROMPTS = [
   'Hi, I would like to order Euro prop money stacks.',

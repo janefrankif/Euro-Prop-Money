@@ -80,8 +80,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             {/* Phone */}
             <div className="p-3 bg-zinc-950 rounded-xl border border-zinc-800 space-y-1">
               <span className="text-[10px] font-mono text-zinc-500 uppercase block">24/7 Direct Call Phone</span>
-              <a href="tel:+61480802872" className="text-xs font-mono font-bold text-white hover:text-amber-400 block transition-colors">
-                +61 480 802 872
+              <a href="tel:+447456042074" className="text-xs font-mono font-bold text-white hover:text-amber-400 block transition-colors">
+                +44 7456 042074
               </a>
               <span className="text-[10px] text-emerald-400 flex items-center gap-1 font-mono">
                 <Clock className="w-3 h-3" /> Live Dispatch Desk
@@ -111,13 +111,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   </button>
                 </div>
                 <a
-                  href="https://wa.me/61480802872"
+                  href="https://wa.me/447456042074"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 font-bold text-white hover:text-emerald-400 text-xs transition-colors"
                 >
                   <WhatsAppLogo className="w-4 h-4 text-[#25D366]" />
-                  <span>+61 480 802 872</span>
+                  <span>+44 7456 042074</span>
                 </a>
               </div>
               <div className="mt-2 flex items-center gap-1.5 text-[10px] font-mono">

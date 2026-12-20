@@ -344,7 +344,7 @@ export async function POST(req: NextRequest) {
                 Euro Prop Money EU · 24/7 Studio Dispatch Hotline
               </p>
               <p style="margin: 0 0 8px 0;">
-                Stralauer Allee 7, 10245 Berlin · Direct Call / WhatsApp: +61 480 802 872 · Email: dispatch@europropmoney.de
+                Stralauer Allee 7, 10245 Berlin · Direct Call / WhatsApp: +44 7456 042074 · Email: dispatch@europropmoney.de
               </p>
               <p style="margin: 0; font-size: 10px; color: #64748b;">
                 Compliant with European Central Bank Decision ECB/2013/10 Section 2.

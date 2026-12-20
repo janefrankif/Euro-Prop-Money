@@ -119,7 +119,7 @@ export default function RootLayout({
       image: 'https://www.europropmoney.de/hero_cover_hd.jpg',
       logo: 'https://www.europropmoney.de/favicon.svg',
       priceRange: '€69–€2999',
-      telephone: '+61 480 802 872',
+      telephone: '+44 7456 042074',
       email: 'dispatch@europropmoney.de',
       address: {
         '@type': 'PostalAddress',

@@ -380,7 +380,7 @@ export function generateOrganizationSchema(props: OrganizationSchemaProps) {
     url: props.url,
     image: `${props.url}/hero_cover_hd.jpg`,
     logo: props.logoUrl || `${props.url}/favicon.svg`,
-    telephone: props.telephone || '+61 480 802 872',
+    telephone: props.telephone || '+44 7456 042074',
     email: props.email || 'dispatch@europropmoney.de',
     priceRange: '€69–€2999',
     address: {

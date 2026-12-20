@@ -45,14 +45,14 @@ export const Footer: React.FC<FooterProps> = ({
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] pt-0.5">
               <a
-                href="tel:+61480802872"
+                href="tel:+447456042074"
                 className="min-h-[48px] md:min-h-0 inline-flex items-center gap-1 font-mono font-bold text-slate-800 hover:text-amber-700 transition-colors"
               >
                 <Phone className="w-3 h-3 text-amber-600" />
-                <span>+61 480 802 872</span>
+                <span>+44 7456 042074</span>
               </a>
               <a
-                href="https://wa.me/61480802872"
+                href="https://wa.me/447456042074"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="min-h-[48px] md:min-h-0 inline-flex items-center gap-1 font-mono font-bold text-emerald-700 hover:text-emerald-800 transition-colors"

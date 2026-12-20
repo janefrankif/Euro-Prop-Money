@@ -404,20 +404,20 @@ export const Header: React.FC<HeaderProps> = ({
               <span>Order Now</span>
             </Link>
             <a
-              href="tel:+61480802872"
+              href="tel:+447456042074"
               className="w-full py-2.5 min-h-[48px] bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 text-center"
             >
               <Phone className="w-3.5 h-3.5 text-amber-600" />
-              <span>Direct Call: +61 480 802 872</span>
+              <span>Direct Call: +44 7456 042074</span>
             </a>
             <a
-              href="https://wa.me/61480802872"
+              href="https://wa.me/447456042074"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-2.5 min-h-[48px] bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 text-center"
             >
               <WhatsAppLogo className="w-4 h-4 text-[#25D366]" />
-              <span>WhatsApp Live Chat: +61 480 802 872</span>
+              <span>WhatsApp Live Chat: +44 7456 042074</span>
             </a>
           </div>
         </div>
