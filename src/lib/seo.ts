@@ -55,12 +55,14 @@ export function resolveRouteSEO(fullPath: string): SEOConfig & { is404: boolean 
     const brandSuffix = ' | CINE EURO';
     const baseTitle =
       kt.metaTitle.length + brandSuffix.length <= 60 ? `${kt.metaTitle}${brandSuffix}` : kt.metaTitle;
+    const isDedicatedPage =
+      (route.view === 'product' && Boolean(route.product)) || kt.targetView === 'compliance';
     const canonicalPath =
       route.view === 'product' && route.product
         ? `/products/${route.product.slug}`
         : kt.targetView === 'compliance'
         ? '/compliance'
-        : `/shop?q=${encodeURIComponent(kt.keyword)}`;
+        : '/shop';
 
     return {
       title: fitTitle(baseTitle),
@@ -68,6 +70,7 @@ export function resolveRouteSEO(fullPath: string): SEOConfig & { is404: boolean 
       canonicalPath,
       keywords: [kt.keyword, 'prop money uk', 'prop money euro', 'ecb 2013/10 prop money'],
       ogImage: route.product?.image || DEFAULT_OG_IMAGE,
+      noIndex: !isDedicatedPage,
       type: 'website',
       is404: false,
     };

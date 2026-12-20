@@ -261,10 +261,22 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               <span>100% Legal Motion Picture Props</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Shop Prop Money &amp; Studio Accessories
+              {selectedCoreCategory === 'single'
+                ? 'Prop Money Euro (€5–€500 Stacks)'
+                : selectedCoreCategory === 'prop-money-uk'
+                ? 'Prop Money UK (£5–£50 Banknotes)'
+                : selectedCoreCategory === 'holographic-stickers'
+                ? 'Holographic Foil Security Stickers'
+                : 'Shop Prop Money & Studio Accessories'}
             </h1>
             <p className="mt-2 text-sm text-slate-600 max-w-2xl leading-relaxed">
-              Explore camera-calibrated Prop Money Euro (€5–€500), Prop Money UK (£5–£50), and Holographic Stickers for 8K film &amp; TV sets.
+              {selectedCoreCategory === 'single'
+                ? 'ECB 2013/10 compliant Euro prop currency stacks printed on non-reflective 120gsm matte stock for close-up 8K ARRI and RED shoots.'
+                : selectedCoreCategory === 'prop-money-uk'
+                ? 'Bank of England guideline compliant British Pound prop stacks (£5, £10, £20, £50) engineered for sharp film & TV lighting with 24H courier dispatch.'
+                : selectedCoreCategory === 'holographic-stickers'
+                ? 'Precision die-cut £10 and £20 holographic security foil strips designed for hero top prop banknotes without harsh studio lens flare.'
+                : 'Explore camera-calibrated Prop Money Euro (€5–€500), Prop Money UK (£5–£50), and Holographic Stickers for 8K film & TV sets.'}
             </p>
           </div>
 

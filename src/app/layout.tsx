@@ -104,11 +104,6 @@ export default function RootLayout({
       '@id': 'https://www.europropmoney.de/#website',
       name: 'CINE EURO · Euro Prop Money EU',
       url: 'https://www.europropmoney.de',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: 'https://www.europropmoney.de/shop?q={search_term_string}',
-        'query-input': 'required name=search_term_string',
-      },
     },
     {
       '@context': 'https://schema.org',

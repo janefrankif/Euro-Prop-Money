@@ -118,6 +118,22 @@ export const HomePage: React.FC<HomePageProps> = ({
               Explore Full Shop
             </Link>
           </div>
+
+          {/* Direct crawlable links to every product page for faster discovery */}
+          <nav aria-label="Browse all denominations" className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold mr-1">
+              All Stacks:
+            </span>
+            {PRODUCTS.map((p) => (
+              <Link
+                key={p.id}
+                to={`/products/${p.slug || p.id}`}
+                className="text-[11px] font-mono text-slate-700 hover:text-amber-700 bg-white border border-slate-200 hover:border-amber-400 rounded-lg px-2.5 py-1 transition-colors"
+              >
+                {p.faceValue}
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
 
@@ -215,6 +231,27 @@ export const HomePage: React.FC<HomePageProps> = ({
               </article>
             ))}
           </div>
+
+          {/* Direct crawlable links to remaining blog guides */}
+          {BLOG_POSTS.length > 4 && (
+            <div className="mt-8 pt-6 border-t border-slate-200">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold block mb-3">
+                More Production &amp; Compliance Guides
+              </span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {BLOG_POSTS.slice(4).map((post) => (
+                  <Link
+                    key={post.id}
+                    to={`/blog/${post.slug || post.id}`}
+                    className="group flex items-center justify-between gap-3 rounded-xl bg-white border border-slate-200 hover:border-amber-400 px-4 py-3 text-xs font-semibold text-slate-800 hover:text-amber-700 transition-colors"
+                  >
+                    <span className="line-clamp-1">{post.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0 text-amber-600 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

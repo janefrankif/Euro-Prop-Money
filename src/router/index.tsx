@@ -105,12 +105,26 @@ export const RouterProvider: React.FC<{ children: React.ReactNode; initialPath?:
       metaDesc.setAttribute('content', seo.description);
     }
 
+    const robotsEl = document.querySelector('meta[name="robots"]');
+    if (robotsEl) {
+      robotsEl.setAttribute('content', seo.noIndex ? 'noindex, follow' : 'index, follow');
+    }
+
     const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl && seo.canonicalPath && !seo.noIndex) {
+    if (seo.noIndex) {
+      canonicalEl?.remove();
+    } else if (seo.canonicalPath) {
       const canonicalHref = `https://www.europropmoney.de${
         seo.canonicalPath.startsWith('/') ? seo.canonicalPath : `/${seo.canonicalPath}`
       }`;
-      canonicalEl.setAttribute('href', canonicalHref);
+      if (canonicalEl) {
+        canonicalEl.setAttribute('href', canonicalHref);
+      } else {
+        const newCanonical = document.createElement('link');
+        newCanonical.setAttribute('rel', 'canonical');
+        newCanonical.setAttribute('href', canonicalHref);
+        document.head.appendChild(newCanonical);
+      }
     }
   }, [route]);
 
