@@ -11,7 +11,7 @@ import {
   Printer, 
   AlertCircle,
   Clock,
-  Wallet
+  CreditCard
 } from 'lucide-react';
 import { useCartStore, getCartItemPackage, getCartItemUnitPrice } from '../store/useCartStore';
 import { UsdtTrc20WalletBox } from './UsdtTrc20WalletBox';
@@ -280,14 +280,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                       confirmedOrder.paymentMethod === 'usdt'
                         ? 'bg-emerald-600 text-white'
-                        : confirmedOrder.paymentMethod === 'paypal'
-                          ? 'bg-sky-600 text-white'
+                        : confirmedOrder.paymentMethod === 'card'
+                          ? 'bg-blue-600 text-white'
                           : 'bg-amber-400 text-slate-950'
                     }`}>
                       {confirmedOrder.paymentMethod === 'usdt' ? (
                         <Coins className="w-4 h-4" />
-                      ) : confirmedOrder.paymentMethod === 'paypal' ? (
-                        <Wallet className="w-4 h-4" />
+                      ) : confirmedOrder.paymentMethod === 'card' ? (
+                        <CreditCard className="w-4 h-4" />
                       ) : (
                         <Building2 className="w-4 h-4" />
                       )}
@@ -296,8 +296,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider font-mono">
                         {confirmedOrder.paymentMethod === 'usdt'
                           ? 'USDT (TRC20) Crypto'
-                          : confirmedOrder.paymentMethod === 'paypal'
-                            ? 'PayPal'
+                          : confirmedOrder.paymentMethod === 'card'
+                            ? 'Credit / Debit Card'
                             : 'Direct Bank Transfer'}
                       </h4>
                       <p className="text-[11px] text-slate-500">
@@ -308,8 +308,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <span className="text-xs font-mono font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded shrink-0">
                     {confirmedOrder.paymentMethod === 'usdt'
                       ? 'TRC20 Only'
-                      : confirmedOrder.paymentMethod === 'paypal'
-                        ? 'PayPal'
+                      : confirmedOrder.paymentMethod === 'card'
+                        ? 'Payment Link'
                         : 'SEPA / Swift Wire'}
                   </span>
                 </div>
@@ -322,14 +322,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     orderId={confirmedOrder.orderId}
                     txHash={confirmedOrder.txHash}
                   />
-                ) : confirmedOrder.paymentMethod === 'paypal' ? (
-                  <div className="p-4 bg-white border border-sky-200 rounded-xl space-y-2 text-xs leading-relaxed text-slate-700">
-                    <div className="flex items-center gap-2 font-bold text-sky-950 font-mono text-sm">
-                      <Clock className="w-4 h-4 text-sky-600 shrink-0" />
-                      <span>PayPal instructions will be provided upon review</span>
+                ) : confirmedOrder.paymentMethod === 'card' ? (
+                  <div className="p-4 bg-white border border-blue-200 rounded-xl space-y-2 text-xs leading-relaxed text-slate-700">
+                    <div className="flex items-center gap-2 font-bold text-blue-950 font-mono text-sm">
+                      <Clock className="w-4 h-4 text-blue-600 shrink-0" />
+                      <span>Secure payment link will be emailed upon review</span>
                     </div>
                     <p>
-                      You selected <strong>PayPal</strong> for Order <strong className="text-sky-800">{confirmedOrder.orderId}</strong>. No PayPal payment details are stored here — our Vault Dispatch team will send PayPal payment instructions directly to <strong>{confirmedOrder.email}</strong>.
+                      You selected <strong>Credit / Debit Card</strong> for Order <strong className="text-blue-800">{confirmedOrder.orderId}</strong>. For your security, no card details are collected here — our Vault Dispatch team will email a secure payment link directly to <strong>{confirmedOrder.email}</strong>.
                     </p>
                   </div>
                 ) : (
@@ -754,28 +754,31 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       )}
                     </div>
 
-                    {/* 3. PayPal (No payment details integrated) */}
+                    {/* 3. Credit / Debit Card (Payment Link — no card details collected) */}
                     <div className={`rounded-xl border transition-all ${
-                      paymentMethod === 'paypal' ? 'border-sky-400 bg-white shadow-xs' : 'border-slate-200 bg-slate-50/50'
+                      paymentMethod === 'card' ? 'border-blue-400 bg-white shadow-xs' : 'border-slate-200 bg-slate-50/50'
                     }`}>
                       <label className="min-h-[48px] flex items-center gap-3 p-3 cursor-pointer">
                         <input
                           type="radio"
                           name="paymentMethod"
-                          value="paypal"
-                          checked={paymentMethod === 'paypal'}
-                          onChange={() => setPaymentMethod('paypal')}
-                          className="text-sky-600 focus:ring-sky-500 cursor-pointer"
+                          value="card"
+                          checked={paymentMethod === 'card'}
+                          onChange={() => setPaymentMethod('card')}
+                          className="text-blue-600 focus:ring-blue-500 cursor-pointer"
                         />
-                        <div className="flex items-center gap-2">
-                          <Wallet className="w-4 h-4 text-sky-600 shrink-0" />
-                          <span className="text-xs font-bold text-slate-900">PayPal</span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <CreditCard className="w-4 h-4 text-blue-600 shrink-0" />
+                          <span className="text-xs font-bold text-slate-900">Credit / Debit Card</span>
+                          <span className="text-[10px] font-mono font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded uppercase">
+                            Payment Link
+                          </span>
                         </div>
                       </label>
 
-                      {paymentMethod === 'paypal' && (
+                      {paymentMethod === 'card' && (
                         <div className="px-3.5 pb-3.5 text-[11px] text-slate-600 leading-relaxed border-t border-slate-100 pt-2.5">
-                          Pay using PayPal. Select this option to submit your order — PayPal payment instructions will be shared directly by our team after your order is reviewed.
+                          No card details are entered here. Submit your order and our dispatch team will email you a secure hosted payment link to complete your card payment.
                         </div>
                       )}
                     </div>

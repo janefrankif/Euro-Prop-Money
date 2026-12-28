@@ -73,8 +73,6 @@ export function getPublicPaymentConfig(): PublicPaymentConfig {
     blockchain: CRYPTO_PAYMENT_CONFIG.blockchain,
     cryptoDiscountRate: CRYPTO_PAYMENT_CONFIG.discountRate,
     acceptedCryptoMethods: ['USDT (TRC20)'],
-    paypalEnabled: true,
-    paypalDetailsIntegrated: false,
   };
 }
 

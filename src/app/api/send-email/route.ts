@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error: 'Validation Error',
-          message: 'Unsupported payment method. Accepted methods: Direct Bank Transfer, USDT (TRC20), or PayPal.',
+          message: 'Unsupported payment method. Accepted methods: Direct Bank Transfer, USDT (TRC20), or Credit / Debit Card.',
         },
         { status: 400 }
       );
@@ -244,11 +244,10 @@ export async function POST(req: NextRequest) {
           </p>
         `;
       }
-    } else if (paymentMethod === 'paypal') {
-      // No PayPal payment details integrated
+    } else if (paymentMethod === 'card') {
       customerPaymentInstructionsHtml = `
         <p style="margin: 0; font-size: 12px; color: #334155; line-height: 1.5;">
-          You selected <strong>PayPal</strong> for Order ID <strong>#${safeOrderId}</strong>. PayPal payment instructions will be shared directly by our Vault Dispatch team upon reviewing your order.
+          You selected <strong>Credit / Debit Card</strong> for Order ID <strong>#${safeOrderId}</strong>. A secure hosted payment link will be emailed directly to you by our Vault Dispatch team after reviewing your order. Please never share card details by email.
         </p>
       `;
     } else {
@@ -290,8 +289,8 @@ export async function POST(req: NextRequest) {
                 Thank you for your order with Euro Prop Money. Your studio requisition <strong>#${safeOrderId}</strong> has been received by our Berlin Central Vault Dispatch Desk.
               </p>
 
-              <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid ${paymentMethod === 'usdt' ? '#059669' : paymentMethod === 'paypal' ? '#0284c7' : '#f59e0b'}; padding: 16px; border-radius: 6px; margin: 20px 0;">
-                <h4 style="margin: 0 0 6px 0; font-size: 13px; font-family: monospace; text-transform: uppercase; color: ${paymentMethod === 'usdt' ? '#047857' : paymentMethod === 'paypal' ? '#0369a1' : '#b45309'};">
+              <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid ${paymentMethod === 'usdt' ? '#059669' : paymentMethod === 'card' ? '#2563eb' : '#f59e0b'}; padding: 16px; border-radius: 6px; margin: 20px 0;">
+                <h4 style="margin: 0 0 6px 0; font-size: 13px; font-family: monospace; text-transform: uppercase; color: ${paymentMethod === 'usdt' ? '#047857' : paymentMethod === 'card' ? '#1d4ed8' : '#b45309'};">
                   Settlement Method: ${safePaymentLabel}
                 </h4>
                 ${customerPaymentInstructionsHtml}

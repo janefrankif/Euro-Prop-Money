@@ -129,14 +129,14 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <div className="space-y-2">
                 <h5 className="font-bold text-slate-900">1. Production Authorization & Buyer Representation</h5>
                 <p>
-                  By placing an order via Bank Transfer, USDT (TRC20), or PayPal, the purchaser certifies that all ordered materials are strictly procured for legitimate entertainment, artistic, promotional, or educational purposes. The purchaser agrees not to deface, remove, or conceal the indelible "FOR MOTION PICTURE USE ONLY" markings.
+                  By placing an order via Bank Transfer, USDT (TRC20), or Credit / Debit Card, the purchaser certifies that all ordered materials are strictly procured for legitimate entertainment, artistic, promotional, or educational purposes. The purchaser agrees not to deface, remove, or conceal the indelible "FOR MOTION PICTURE USE ONLY" markings.
                 </p>
               </div>
 
               <div className="space-y-2">
                 <h5 className="font-bold text-slate-900">2. Order Acceptance & Payment Settlement</h5>
                 <p>
-                  Orders placed through this WooCommerce storefront are registered immediately. Payment instructions for Bank Transfer, USDT (TRC20), or PayPal are provided on the Order Received screen or by email from our dispatch team. Production dispatch occurs upon payment receipt.
+                  Orders placed through this WooCommerce storefront are registered immediately. Payment instructions for Bank Transfer, USDT (TRC20), or Credit / Debit Card (secure payment link) are provided on the Order Received screen or by email from our dispatch team. Production dispatch occurs upon payment receipt.
                 </p>
               </div>
 
@@ -181,7 +181,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <div className="space-y-2">
                 <h5 className="font-bold text-slate-900">2. Payment Confidentiality</h5>
                 <p>
-                  We do not store credit card credentials on our servers. Bank transfer, USDT (TRC20), and PayPal settlement instructions are provided directly to the purchaser upon order registration, maintaining financial privacy.
+                  We do not collect or store credit card credentials on our servers. Bank transfer, USDT (TRC20), and secure card payment link instructions are provided directly to the purchaser upon order registration, maintaining financial privacy.
                 </p>
               </div>
 

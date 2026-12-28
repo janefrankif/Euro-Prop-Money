@@ -9,8 +9,8 @@ import {
   Lock, 
   AlertCircle,
   ShoppingBag,
-  Wallet,
-  Clock
+  Clock,
+  CreditCard
 } from 'lucide-react';
 import { useCartStore, getCartItemPackage, getCartItemUnitPrice } from '../store/useCartStore';
 import { Link } from '../router';
@@ -239,14 +239,14 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = () => {
                 <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                   confirmedOrder.paymentMethod === 'usdt'
                     ? 'bg-emerald-600 text-white'
-                    : confirmedOrder.paymentMethod === 'paypal'
-                      ? 'bg-sky-600 text-white'
+                    : confirmedOrder.paymentMethod === 'card'
+                      ? 'bg-blue-600 text-white'
                       : 'bg-amber-400 text-slate-950'
                 }`}>
                   {confirmedOrder.paymentMethod === 'usdt' ? (
                     <Coins className="w-4 h-4" />
-                  ) : confirmedOrder.paymentMethod === 'paypal' ? (
-                    <Wallet className="w-4 h-4" />
+                  ) : confirmedOrder.paymentMethod === 'card' ? (
+                    <CreditCard className="w-4 h-4" />
                   ) : (
                     <Building2 className="w-4 h-4" />
                   )}
@@ -255,8 +255,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = () => {
                   <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide font-mono">
                     {confirmedOrder.paymentMethod === 'usdt'
                       ? 'USDT (TRC20) Deposit Wallet'
-                      : confirmedOrder.paymentMethod === 'paypal'
-                        ? 'PayPal Payment Selected'
+                      : confirmedOrder.paymentMethod === 'card'
+                        ? 'Credit / Debit Card (Payment Link)'
                         : 'Our Bank Details (Direct Bank Transfer)'}
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -293,13 +293,13 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = () => {
                   txHash={confirmedOrder.txHash}
                 />
               ) : (
-                <div className="p-4 bg-sky-50 border border-sky-200 rounded-xl space-y-2 text-xs text-slate-700 leading-relaxed">
-                  <div className="flex items-center gap-2 font-bold text-sky-950 font-mono text-sm">
-                    <Clock className="w-4 h-4 text-sky-700 shrink-0" />
-                    <span>PayPal instructions will be provided after review</span>
+                <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl space-y-2 text-xs text-slate-700 leading-relaxed">
+                  <div className="flex items-center gap-2 font-bold text-blue-950 font-mono text-sm">
+                    <Clock className="w-4 h-4 text-blue-700 shrink-0" />
+                    <span>Secure payment link will be emailed after review</span>
                   </div>
                   <p>
-                    Your order <strong>{confirmedOrder.orderId}</strong> has been registered with <strong>PayPal</strong> as your chosen payment method. No PayPal payment details are stored on this page — our dispatch team will send your PayPal payment instructions directly to <strong>{confirmedOrder.email}</strong>.
+                    Your order <strong>{confirmedOrder.orderId}</strong> has been registered for <strong>Credit / Debit Card</strong> payment. For your security, no card details are collected on this page — our dispatch team will email a secure payment link directly to <strong>{confirmedOrder.email}</strong>.
                   </p>
                 </div>
               )}
@@ -682,25 +682,28 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = () => {
                     )}
                   </div>
 
-                  {/* 3. PayPal (No payment details integrated) */}
+                  {/* 3. Credit / Debit Card (Payment Link — no card details collected) */}
                   <div className={`p-3 rounded-lg border transition-colors ${
-                    paymentMethod === 'paypal' ? 'border-sky-400 bg-sky-50/40' : 'border-slate-200 bg-slate-50/50'
+                    paymentMethod === 'card' ? 'border-blue-400 bg-blue-50/40' : 'border-slate-200 bg-slate-50/50'
                   }`}>
                     <label className="flex items-center gap-2.5 cursor-pointer">
                       <input
                         type="radio"
                         name="checkoutPayment"
-                        value="paypal"
-                        checked={paymentMethod === 'paypal'}
-                        onChange={() => setPaymentMethod('paypal')}
-                        className="text-sky-600 focus:ring-sky-500 cursor-pointer"
+                        value="card"
+                        checked={paymentMethod === 'card'}
+                        onChange={() => setPaymentMethod('card')}
+                        className="text-blue-600 focus:ring-blue-500 cursor-pointer"
                       />
-                      <Wallet className="w-4 h-4 text-sky-600 shrink-0" />
-                      <span className="text-xs font-bold text-slate-900">PayPal</span>
+                      <CreditCard className="w-4 h-4 text-blue-600 shrink-0" />
+                      <span className="text-xs font-bold text-slate-900">Credit / Debit Card</span>
+                      <span className="text-[10px] font-mono font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded uppercase">
+                        Payment Link
+                      </span>
                     </label>
-                    {paymentMethod === 'paypal' && (
+                    {paymentMethod === 'card' && (
                       <p className="mt-2 text-[11px] text-slate-600 leading-relaxed font-sans pl-6">
-                        Pay using PayPal. Select this option to submit your order — PayPal payment instructions will be shared directly by our team after your order is reviewed.
+                        No card details are entered here. Submit your order and our dispatch team will email you a secure hosted payment link to complete your card payment.
                       </p>
                     )}
                   </div>

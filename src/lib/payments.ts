@@ -1,6 +1,6 @@
-export type PaymentMethodType = 'bacs' | 'usdt' | 'paypal';
+export type PaymentMethodType = 'bacs' | 'usdt' | 'card';
 
-export const ALLOWED_PAYMENT_METHODS: readonly PaymentMethodType[] = ['bacs', 'usdt', 'paypal'] as const;
+export const ALLOWED_PAYMENT_METHODS: readonly PaymentMethodType[] = ['bacs', 'usdt', 'card'] as const;
 
 export const CRYPTO_PAYMENT_CONFIG = {
   asset: 'USDT',
@@ -19,8 +19,6 @@ export interface PublicPaymentConfig {
   blockchain: 'TRON';
   cryptoDiscountRate: number;
   acceptedCryptoMethods: string[];
-  paypalEnabled: boolean;
-  paypalDetailsIntegrated: false;
 }
 
 export function isValidPaymentMethod(value: unknown): value is PaymentMethodType {
@@ -32,7 +30,7 @@ export function normalizePaymentMethod(value: unknown): PaymentMethodType | null
   const normalized = value.trim().toLowerCase();
   if (normalized === 'bacs') return 'bacs';
   if (normalized === 'usdt' || normalized === 'usdt_trc20' || normalized === 'usdt-trc20') return 'usdt';
-  if (normalized === 'paypal') return 'paypal';
+  if (normalized === 'card' || normalized === 'credit_card' || normalized === 'credit-card') return 'card';
   return null;
 }
 
@@ -40,8 +38,8 @@ export function getPaymentMethodLabel(method: PaymentMethodType): string {
   switch (method) {
     case 'usdt':
       return 'USDT (TRC20 — TRON Network Only)';
-    case 'paypal':
-      return 'PayPal';
+    case 'card':
+      return 'Credit / Debit Card (Secure Payment Link)';
     case 'bacs':
     default:
       return 'Direct Bank Transfer';
@@ -52,8 +50,8 @@ export function getPaymentMethodShortLabel(method: PaymentMethodType): string {
   switch (method) {
     case 'usdt':
       return 'USDT (TRC20)';
-    case 'paypal':
-      return 'PayPal';
+    case 'card':
+      return 'Card (Payment Link)';
     case 'bacs':
     default:
       return 'Direct bank transfer';

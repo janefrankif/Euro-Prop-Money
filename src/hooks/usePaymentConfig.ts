@@ -11,8 +11,6 @@ const DEFAULT_CONFIG: PublicPaymentConfig = {
   blockchain: 'TRON',
   cryptoDiscountRate: 0.15,
   acceptedCryptoMethods: ['USDT (TRC20)'],
-  paypalEnabled: true,
-  paypalDetailsIntegrated: false,
 };
 
 export function usePaymentConfig(enabled = true) {

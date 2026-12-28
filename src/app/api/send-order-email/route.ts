@@ -35,7 +35,7 @@ export interface SendOrderEmailPayload {
   state?: string;
   postcode: string;
   country?: string;
-  paymentMethod: 'bacs' | 'usdt' | 'paypal' | string;
+  paymentMethod: 'bacs' | 'usdt' | 'card' | string;
   txHash?: string;
   shippingMethod?: 'standard' | 'express' | string;
   shippingCost?: number;
@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
     const paymentMethod = normalizePaymentMethod(body.paymentMethod ?? 'bacs');
     if (!paymentMethod) {
       return NextResponse.json(
-        { error: 'Unsupported payment method. Accepted methods: Direct Bank Transfer, USDT (TRC20), or PayPal.' },
+        { error: 'Unsupported payment method. Accepted methods: Direct Bank Transfer, USDT (TRC20), or Credit / Debit Card.' },
         { status: 400 }
       );
     }
@@ -224,10 +224,10 @@ export async function POST(req: NextRequest) {
           </p>
         `;
       }
-    } else if (paymentMethod === 'paypal') {
+    } else if (paymentMethod === 'card') {
       customerPaymentInstructionsHtml = `
         <p style="margin: 0; font-size: 12px; color: #334155; line-height: 1.5;">
-          PayPal has been selected for Order ID <strong>#${safeOrderId}</strong>. PayPal payment instructions will be shared directly by our Vault Dispatch team upon reviewing your order.
+          You selected <strong>Credit / Debit Card</strong> for Order ID <strong>#${safeOrderId}</strong>. A secure payment link will be sent directly to your email by our Vault Dispatch team upon reviewing your order. Do not reply to any email with card details.
         </p>
       `;
     } else {
